@@ -1,0 +1,8 @@
+/target
+/dist
+/data
+/Aura.exe
+/google.json
+/Aura-lama.exe
+*.pdb
+/filters-cache
