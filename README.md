@@ -15,23 +15,23 @@ SmartScreen có thể cảnh báo — chọn **More info → Run anyway** nếu 
 Aura tự kiểm tra bản mới trên GitHub và hỏi trước khi cài, không tự cài lặng.
 
 **Điểm nổi bật:** tab ngang gọn tối đa diện tích duyệt web · Aura Shields chặn quảng cáo/theo dõi
-(EasyList + EasyPrivacy + ABPVN) · tiện ích Chrome Web Store MV2/MV3 kèm side panel · đồng bộ
+(EasyList + EasyPrivacy + ABPVN) · tiện ích mở rộng MV2/MV3 kèm side panel · đồng bộ
 Aura Sync mã hóa đầu-cuối · quản lý mật khẩu · lưu web thành ứng dụng desktop (PWA) · cá nhân hóa
-Aura Pearl với màu nền sáng/tối tùy chỉnh · gợi ý tìm kiếm Google khi gõ.
+Aura Pearl với màu nền sáng/tối tùy chỉnh · gợi ý tìm kiếm trực tuyến khi gõ.
 
 Ảnh chụp màn hình (trang chủ, tùy biến giao diện, menu dấu trang, cài đặt) nằm ở
 [`docs/screenshots/`](docs/screenshots/) — trong kho GitHub ảnh được lưu dạng `.png.b64`
 (kênh đẩy hiện tại chỉ nhận text), giải mã base64 để xem; bản PNG gốc nằm trong gói mã nguồn trên Drive.
 
 Aura là trình duyệt cá nhân hóa: giao diện tiếng Việt, tab ngang gọn để tối đa diện tích duyệt web,
-hồ sơ riêng kèm proxy từng hồ sơ, gợi ý tìm kiếm Google khi gõ, Aura Shields chặn quảng cáo/theo dõi
+hồ sơ riêng kèm proxy từng hồ sơ, gợi ý tìm kiếm trực tuyến khi gõ, Aura Shields chặn quảng cáo/theo dõi
 (EasyList + EasyPrivacy + ABPVN) với panel chỉnh riêng từng trang, chế độ chống nhận diện Chuẩn/Farbling,
-tiện ích Chrome Web Store (MV2/MV3, side panel), đồng bộ Aura Sync mã hóa đầu-cuối, quản lý mật khẩu,
-chụp màn hình, danh sách đọc sau và nhóm tab. Trang web được dựng bằng Microsoft WebView2 (Chromium).
+tiện ích mở rộng (MV2/MV3, side panel), đồng bộ Aura Sync mã hóa đầu-cuối, quản lý mật khẩu,
+chụp màn hình, danh sách đọc sau và nhóm tab.
 
 Tính năng nổi bật (1.3.2):
 
-- **Dấu trang kiểu Brave**: chuột phải vào dấu trang/thư mục trên thanh dấu trang và trình quản lý
+- **Dấu trang đầy đủ**: chuột phải vào dấu trang/thư mục trên thanh dấu trang và trình quản lý
   để mở, mở tất cả, mở cửa sổ mới/riêng tư/nhóm tab, sửa, cắt/sao chép/dán, xóa, thêm trang/thư mục,
   sắp xếp theo tên, hiện/ẩn thanh dấu trang. Chuột phải vào trang/tab để thêm dấu trang.
 - **Lưu web thành ứng dụng desktop (PWA)**: nút cài ứng dụng trên thanh địa chỉ khi trang có manifest,
@@ -42,7 +42,7 @@ Tính năng nổi bật (1.3.2):
   sáng/tối/tự động theo lịch, tiện ích và bố cục tab mới, xuất/nhập giao diện (`aura-theme.json`).
 - **Cài đặt đầy đủ**: xóa dữ liệu duyệt web theo khoảng thời gian và loại dữ liệu, hành vi khởi động,
   công cụ tìm kiếm tự thêm, thư mục tải xuống/hỏi nơi lưu, thu phóng trang mặc định, tăng tốc phần cứng,
-  chạy nền ở khay hệ thống, đặt lại cài đặt, trình duyệt mặc định, nhập dấu trang/lịch sử từ Chrome/Brave/Edge.
+  chạy nền ở khay hệ thống, đặt lại cài đặt, trình duyệt mặc định, nhập dấu trang/lịch sử từ trình duyệt khác.
 - **Tự cập nhật qua GitHub**: Aura kiểm tra bản mới nhất tại
   [github.com/uservkt2006/aura-browser](https://github.com/uservkt2006/aura-browser) khi khởi động và khi
   bấm *Kiểm tra bản cập nhật* trong mục Giới thiệu; tải về kiểm tra SHA-256 rồi hỏi trước khi cài,
@@ -80,23 +80,23 @@ build `aura` trước, chép exe thành `dist/Aura.exe`, rồi build `aura-setup
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `src/` | Trình duyệt: cửa sổ, tab, giao diện, cài đặt, trang chủ, tiện ích |
-| `src/engine.rs` | Tích hợp WebView2 |
+| `src/engine.rs` | Tích hợp thành phần hiển thị web |
 | `src/filters.rs` | Bộ lọc quảng cáo/theo dõi (EasyList/EasyPrivacy/ABPVN) |
-| `src/crx.rs`, `src/ext.rs` | Tiện ích Chrome Web Store |
+| `src/crx.rs`, `src/ext.rs` | Tiện ích mở rộng |
 | `src/aurasync.rs` | Aura Sync mã hóa đầu-cuối |
 | `src/vault.rs`, `src/pw.rs` | Kho mật khẩu |
 | `setup/` | Bộ cài đặt và gỡ cài đặt |
 | `assets/` | Icon, logo, font Be Vietnam Pro, bảng chuỗi `lang.txt`, danh sách lọc |
 
-Đăng nhập Google (tùy chọn) cần file `google.json` OAuth client riêng, đặt cạnh `Aura.exe`
+Đăng nhập tài khoản trực tuyến (tùy chọn) cần file cấu hình OAuth client riêng (`google.json`), đặt cạnh `Aura.exe`
 hoặc thư mục dữ liệu; file này bị git-ignore và không bao giờ được commit.
-Không có file này trình duyệt vẫn chạy bình thường, chỉ tắt đăng nhập Google.
+Không có file này trình duyệt vẫn chạy bình thường, chỉ tắt đăng nhập tài khoản trực tuyến.
 
 Một số file nhị phân (icon, font, QR) trong kho GitHub được lưu dạng base64 ở `assets/binary/*.b64`
 để đẩy qua kênh text; xem `assets/binary/README.md` để giải mã về đúng vị trí trước khi build.
 
 Aura Sync mặc định dùng máy chủ `sync.tmtools.io.vn` của nhà phát triển; dữ liệu đồng bộ được
-mã hóa đầu-cuối bằng mã đồng bộ của bạn (máy chủ chỉ giữ bản mã). Gợi ý tìm kiếm Google trực tuyến
+mã hóa đầu-cuối bằng mã đồng bộ của bạn (máy chủ chỉ giữ bản mã). Gợi ý tìm kiếm trực tuyến
 khi gõ có thể tắt trong Cài đặt → Chung. Danh sách lọc Shields đóng gói sẵn để chạy ngoại tuyến và
 tự cập nhật hằng tuần từ nguồn chính thức (xem NOTICE.md).
 
@@ -106,7 +106,7 @@ Mã nguồn Aura theo giấy phép [MIT](LICENSE) © 2026 madriztra (tác giả 
 Aura là bản fork cá nhân hóa). Xem thêm [NOTICE.md](NOTICE.md) về giấy phép của
 danh sách lọc quảng cáo và font chữ đi kèm.
 
-Aura dựng trang bằng Microsoft WebView2 của Microsoft, theo điều khoản riêng của Microsoft.
+Thành phần hiển thị web tích hợp của hệ điều hành thuộc về nhà cung cấp của nó, theo điều khoản riêng.
 
 ## Nhà phát triển & ủng hộ (donate)
 
