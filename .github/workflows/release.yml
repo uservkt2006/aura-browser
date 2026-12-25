@@ -1,0 +1,62 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Determine version and check existing release
+        id: ver
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+          gh release view "v$version" --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { "exists=true" >> $env:GITHUB_OUTPUT } else { "exists=false" >> $env:GITHUB_OUTPUT }
+          exit 0
+      - name: Decode binary assets
+        if: steps.ver.outputs.exists != 'true'
+        shell: pwsh
+        run: |
+          Get-ChildItem assets\binary\*.b64 | ForEach-Object {
+            $out = $_.Name -replace '\.b64$',''
+            [IO.File]::WriteAllBytes("$env:TEMP\$out", [Convert]::FromBase64String((Get-Content $_.FullName -Raw)))
+          }
+          Copy-Item $env:TEMP\aura.ico, $env:TEMP\icon.png, $env:TEMP\logo.png assets\
+          Copy-Item $env:TEMP\donate-qr.png assets\
+          New-Item -ItemType Directory -Force assets\fonts | Out-Null
+          Copy-Item $env:TEMP\BeVietnamPro-*.ttf assets\fonts\
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.ver.outputs.exists != 'true'
+      - name: Test and build
+        if: steps.ver.outputs.exists != 'true'
+        shell: pwsh
+        run: .\build.ps1 -Test
+      - name: Prepare release assets and checksum
+        if: steps.ver.outputs.exists != 'true'
+        shell: pwsh
+        run: |
+          Copy-Item dist\Aura-Setup.exe "dist\Aura-Setup-${{ steps.ver.outputs.version }}.exe"
+          $hash = (Get-FileHash dist\Aura-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  Aura-Setup.exe" | Out-File -Encoding ascii dist\SHA256SUMS.txt
+          Get-Content dist\SHA256SUMS.txt
+      - name: Publish release
+        if: steps.ver.outputs.exists != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Aura ${{ steps.ver.outputs.version }}
+          body_path: RELEASE-NOTES.md
+          files: |
+            dist/Aura-Setup.exe
+            dist/Aura-Setup-${{ steps.ver.outputs.version }}.exe
+            dist/SHA256SUMS.txt
