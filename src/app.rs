@@ -252,6 +252,9 @@ pub enum Ev {
     /// Panel Shields theo trang: 0 shield, 1 quảng cáo, 2 cookie, 3 https,
     /// 4 chế độ vân tay, 5 đặt lại mặc định.
     ShieldSite(u8),
+    /// Thông tin trang: 0..3 quyền camera/mic/vị trí/thông báo (xoay Hỏi→Cho phép→Chặn), 4 xóa dữ liệu trang này, 5 mở Shields, 6 số cookie đếm được.
+    SitePerm(u8),
+    SiteCookies(usize),
     /// Cập nhật bộ lọc quảng cáo xong: thành công hay không.
     FiltersUpdated(bool),
     /// Đóng cửa sổ ngay (sau khi xóa dữ liệu lúc thoát).
@@ -368,6 +371,7 @@ pub enum Modal {
     PickThemeFile,
     PickDownloadDir,
     ConfirmReset,
+    SiteInfo,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -381,7 +385,7 @@ enum Hit {
     /// Nút đầu trang Mật khẩu/Đọc sau theo mã; hàng và nút hành động từng hàng.
     PwBtn(u8), PwRow(usize), PwAct(usize, u8),
     ReadBtn(u8), ReadRow(usize), ReadAct(usize, u8),
-    InstallApp, AppRow(usize), AppAct(usize, u8),
+    InstallApp, AppRow(usize), AppAct(usize, u8), SiteInfo,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -928,6 +932,7 @@ impl App {
         engine::set_privacy_cfg(set.privacy_shield, set.block_3p_cookies, set.https_upgrade, set.fingerprint_guard, set.shield_mode);
         engine::load_filters(&dir);
         engine::set_site_overrides(set.shield_sites.clone());
+        engine::set_site_perms(set.site_perms.clone());
         let marks = load(&dir, "bookmark.json").unwrap_or_else(|| {
             [("Google", "https://www.google.com/"), ("YouTube", "https://www.youtube.com/"), ("Gmail", "https://mail.google.com/")]
                 .map(|(t, u)| Bookmark { url: u.into(), title: t.into(), ..Default::default() })
@@ -1214,6 +1219,33 @@ impl App {
         }
     }
 
+    /// Popup thông tin trang: xoay quyền / xóa cookie trang / mở Shields.
+    fn site_perm(&mut self, action: u8) {
+        let (host, url) = {
+            let t = &self.tabs[self.active];
+            (store::host_of(&t.url).to_ascii_lowercase(), t.url.clone())
+        };
+        if host.is_empty() {
+            return;
+        }
+        match action {
+            0..=3 => {
+                let e = self.set.site_perms.entry(host.clone()).or_insert([-1; 4]);
+                e[action as usize] = match e[action as usize] { -1 => 1, 1 => 0, _ => -1 };
+                if *e == [-1; 4] {
+                    self.set.site_perms.remove(&host);
+                }
+                self.save_settings();
+            }
+            4 => {
+                if let Some(v) = &self.tabs[self.active].view {
+                    v.clear_site_cookies(&url);
+                }
+            }
+            _ => self.modals.push(Modal::ShieldPanel),
+        }
+    }
+
     pub fn start(&mut self, url: Option<String>) {
         self.start_urls(url.into_iter().collect());
     }
@@ -1318,7 +1350,7 @@ impl App {
     /// 2 = tombol perbesar, 3 = tombol lain.
     pub fn strip_at(&self, x: i32, y: i32) -> u8 {
         // Di layar penuh jendela tidak digeser atau diubah ukurannya; semua klik milik aplikasi.
-        if self.full() || y >= self.s(if self.set.side_tabs { 48 } else { 40 }) {
+        if self.full() || y >= self.s(if self.set.side_tabs { 40 } else { 34 }) {
             return 0;
         }
         match self.find(x, y) {
@@ -1351,7 +1383,7 @@ impl App {
         } else if self.app_mode.is_some() {
             self.s(44)
         } else {
-            self.s(92) - self.lift() + if self.bar_on() { self.s(34) } else { 0 } + if self.news.is_some() { self.s(NOTICE) } else { 0 }
+            self.s(74) - self.lift() + if self.bar_on() { self.s(32) } else { 0 } + if self.news.is_some() { self.s(NOTICE) } else { 0 }
         }
     }
 
@@ -1368,7 +1400,7 @@ impl App {
 
     /// Dengan tab vertikal, toolbar naik mengisi tempat bar tab.
     fn lift(&self) -> i32 {
-        if self.set.side_tabs && self.app_mode.is_none() { self.s(40) } else { 0 }
+        if self.set.side_tabs && self.app_mode.is_none() { self.s(34) } else { 0 }
     }
     /// Lebar bar tab samping. Di jendela sempit hanya ikonnya.
     fn side_w(&self, w: i32) -> i32 {
@@ -1851,6 +1883,7 @@ impl App {
         engine::set_pw_cfg(self.set.pw_offer && !self.private, self.set.pw_autofill && !self.private);
         engine::set_privacy_cfg(self.set.privacy_shield, self.set.block_3p_cookies, self.set.https_upgrade, self.set.fingerprint_guard, self.set.shield_mode);
         engine::set_site_overrides(self.set.shield_sites.clone());
+        engine::set_site_perms(self.set.site_perms.clone());
         if !self.private && !self.secondary {
             Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "pengaturan.json", &self.set);
         }
@@ -3174,6 +3207,8 @@ impl App {
             Ev::ForceQuit => self.finish_quit(),
             Ev::DestroyNow => self.modals.push(Modal::Destroy),
             Ev::ShieldSite(action) => self.shield_site(action),
+            Ev::SitePerm(action) => self.site_perm(action),
+            Ev::SiteCookies(n) => self.site_cookies(n),
             Ev::FiltersUpdated(ok) => {
                 let was_busy = self.filters_busy;
                 self.filters_busy = false;
@@ -3740,7 +3775,7 @@ impl App {
             + shield_w
             + install_w
             + if self.pw_key_shown() { self.s(30) } else { 0 };
-        let (x, w) = (o.left + self.s(34), o.right - o.left - reserve - self.offer_w);
+        let (x, w) = (o.left + self.s(32), o.right - o.left - reserve - self.offer_w);
         let _ = h;
         unsafe {
             // EDIT cao bằng cả khung địa chỉ + EM_SETRECT thụt trên theo chiều
@@ -4205,7 +4240,7 @@ impl App {
             },
             (2, Some(Hit::Row(i) | Hit::RowDel(i))) => self.modals.push(Modal::RowMenu(i)),
             (2, Some(Hit::Ext(i, ext::OPEN))) => self.modals.push(Modal::ExtOne(i)),
-            (2, _) if self.bar_on() && y >= self.s(88) - self.lift() && y < self.s(88) - self.lift() + self.s(32) => {
+            (2, _) if self.bar_on() && y >= self.s(74) - self.lift() && y < self.s(74) - self.lift() + self.s(32) => {
                 self.modals.push(Modal::BarMenu(String::new()));
             }
             (2, _) if self.cur().page == Page::Bookmarks && y >= self.content.top => {
@@ -4276,6 +4311,7 @@ impl App {
             Hit::Burn => self.command(Cmd::Burn),
             Hit::Shield => self.handle(Ev::Section(3)),
             Hit::ShieldPanel => self.modals.push(Modal::ShieldPanel),
+            Hit::SiteInfo => self.modals.push(Modal::SiteInfo),
             Hit::Nav(i) => {
                 self.section = i;
                 self.scroll = 0;

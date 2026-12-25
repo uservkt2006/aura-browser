@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/uservkt2006/aura-browser/releases/latest/download/Aura-Setup.exe">
-    <img alt="Tải Aura cho Windows" src="https://img.shields.io/badge/T%E1%BA%A3i_Aura_cho_Windows-1.3.1-b98a44?style=for-the-badge">
+    <img alt="Tải Aura cho Windows" src="https://img.shields.io/badge/T%E1%BA%A3i_Aura_cho_Windows-1.3.2-b98a44?style=for-the-badge">
   </a>
 </p>
 
@@ -29,7 +29,7 @@ hồ sơ riêng kèm proxy từng hồ sơ, gợi ý tìm kiếm Google khi gõ,
 tiện ích Chrome Web Store (MV2/MV3, side panel), đồng bộ Aura Sync mã hóa đầu-cuối, quản lý mật khẩu,
 chụp màn hình, danh sách đọc sau và nhóm tab. Trang web được dựng bằng Microsoft WebView2 (Chromium).
 
-Tính năng nổi bật (1.3.1):
+Tính năng nổi bật (1.3.2):
 
 - **Dấu trang kiểu Brave**: chuột phải vào dấu trang/thư mục trên thanh dấu trang và trình quản lý
   để mở, mở tất cả, mở cửa sổ mới/riêng tư/nhóm tab, sửa, cắt/sao chép/dán, xóa, thêm trang/thư mục,

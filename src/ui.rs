@@ -177,6 +177,9 @@ enum Kind {
     /// phải dưới thanh công cụ, không cướp focus, không chặn trang.
     /// Nút: 0 Không bao giờ, 1 đóng (X/tự hết hạn), 2 Lưu, 3 hiện/ẩn mật khẩu.
     PwBubble { update: bool, host: String, user: HWND, pass: HWND, show: bool },
+    /// Popup thông tin trang kiểu Brave (bấm biểu tượng khóa): domain + X,
+    /// kết nối / cookie / cài đặt trang, mở rộng tại chỗ (view 0..3).
+    SiteInfo { host: String, secure: bool, view: u8, cookies: Option<usize> },
 }
 
 pub struct Pop {
@@ -402,9 +405,11 @@ impl App {
     }
 
     pub(super) fn omni_rect(&self, w: i32) -> RECT {
-        let x = self.s(166);
+        // Nhịp Brave: hàng tab 34 + hàng công cụ 40; khung địa chỉ cao 30,
+        // lề trên/dưới đều 5 trong hàng công cụ (tâm 54).
+        let x = self.s(150);
         let w = self.bar_w(w);
-        rect(x, self.s(49) - self.lift(), (w - x - self.s(202) - self.dl_pill_w(w) - self.ext_w()).max(self.s(60)), self.s(34))
+        rect(x, self.s(39) - self.lift(), (w - x - self.s(188) - self.dl_pill_w(w) - self.ext_w()).max(self.s(60)), self.s(30))
     }
 
     pub(super) fn button(&mut self, c: &Canvas, r: RECT, glyph: &str, h: Hit, enabled: bool, color: Option<u32>) {
@@ -838,6 +843,11 @@ impl App {
         let ac = self.ac();
         let base = if self.private { lerp(k.bar, 0x241c12, 0.55) } else { k.bar };
         c.fill(&rect(0, 0, w, h), base);
+        // Hàng công cụ + dấu trang sáng hơn hàng tab (kiểu Brave): tab đang mở
+        // cùng màu này và chạm đáy hàng tab nên nối liền, không trôi thành viên thuốc.
+        let tool = if self.private { lerp(k.hover, 0x241c12, 0.45) } else { lerp(k.bar, k.field, 0.55) };
+        let tool_y = s(34) - self.lift();
+        c.fill(&rect(0, tool_y, w, (h - tool_y).max(0)), tool);
 
         // kartu pemberitahuan versi baru
         if let Some(v) = self.news.as_ref().map(|n| n.version.clone()) {
@@ -860,7 +870,7 @@ impl App {
         // tombol jendela
         let zoomed = unsafe { IsZoomed(self.hwnd) }.as_bool();
         for (i, (g, hit)) in [("\u{E8BB}", Hit::Close), (if zoomed || self.full() { "\u{E923}" } else { "\u{E922}" }, Hit::Max), ("\u{E921}", Hit::Min)].into_iter().enumerate() {
-            let r = rect(w - s(46) * (i as i32 + 1), 0, s(46), s(36));
+            let r = rect(w - s(46) * (i as i32 + 1), 0, s(46), s(34));
             let v = self.glow(hit);
             if v > 0.0 {
                 c.fill(&r, lerp(base, if hit == Hit::Close { 0xb3543f } else { k.hover }, v));
@@ -897,17 +907,17 @@ impl App {
                 match *sl {
                     Slot::Head(g) => {
                         let hw = self.head_w(&c, g);
-                        self.paint_group_head(&c, g, rect(x, s(6), hw - s(4), s(33)), 0);
+                        self.paint_group_head(&c, g, rect(x, s(4), hw - s(4), s(27)), 0);
                         x += hw;
                     }
                     Slot::Tab(i) => {
                         let tw = if self.tabs[i].pinned { pin_w } else { self.tab_w };
-                        self.paint_tab(&c, i, rect(x, s(6), (tw - s(4)).max(1), s(33)), tw, 0);
+                        self.paint_tab(&c, i, rect(x, s(3), (tw - s(4)).max(1), s(31)), tw, 0);
                         x += tw;
                     }
                 }
             }
-            self.button(&c, rect(x + s(4), s(6), s(33), s(33)), "\u{E710}", Hit::NewTab, true, None);
+            self.button(&c, rect(x + s(3), s(4), s(27), s(27)), "\u{E710}", Hit::NewTab, true, None);
         }
 
         let t = &self.tabs[self.active];
@@ -916,12 +926,12 @@ impl App {
         let fwd = if page == Page::Web { t.fwd } else { !t.url.is_empty() };
         let url = t.url.clone();
         // Dengan tab vertikal toolbar menempati baris paling atas, di kiri tombol jendela.
-        let (full_w, w, y) = (w, self.bar_w(w), s(49) - self.lift());
-        self.button(&c, rect(s(10), y, s(34), s(34)), "\u{E72B}", Hit::Back, back, None);
-        self.button(&c, rect(s(47), y, s(34), s(34)), "\u{E72A}", Hit::Forward, fwd, None);
+        let (full_w, w, y) = (w, self.bar_w(w), s(38) - self.lift());
+        self.button(&c, rect(s(8), y, s(32), s(32)), "\u{E72B}", Hit::Back, back, None);
+        self.button(&c, rect(s(42), y, s(32), s(32)), "\u{E72A}", Hit::Forward, fwd, None);
         let g = if loading && page == Page::Web { "\u{E711}" } else { "\u{E72C}" };
-        self.button(&c, rect(s(84), y, s(34), s(34)), g, Hit::Reload, true, None);
-        self.button(&c, rect(s(121), y, s(34), s(34)), "\u{E80F}", Hit::Home, true, None);
+        self.button(&c, rect(s(76), y, s(32), s(32)), g, Hit::Reload, true, None);
+        self.button(&c, rect(s(110), y, s(32), s(32)), "\u{E80F}", Hit::Home, true, None);
 
         let o = self.omni_rect(full_w);
         let focused = unsafe { GetFocus() } == self.edit;
@@ -940,7 +950,18 @@ impl App {
             Page::Web => ("\u{E7BA}", 0xb07f2e),
             _ => ("\u{E721}", k.dim),
         };
-        c.text(g, &rect(o.left + s(9), o.top + s(1), s(22), s(34)), &self.fonts.icon, fg, CENTER);
+        // Biểu tượng khóa/trang: bấm mở popup thông tin trang kiểu Brave.
+        if page == Page::Web {
+            let lr = rect(o.left + s(3), o.top + s(2), s(26), s(26));
+            let lg = self.glow(Hit::SiteInfo);
+            if lg > 0.0 {
+                c.round(&lr, s(13), ((lg * 255.0) as u32) << 24 | k.hover);
+            }
+            c.text(g, &lr, &self.fonts.icon, fg, CENTER);
+            self.hits.push((lr, Hit::SiteInfo));
+        } else {
+            c.text(g, &rect(o.left + s(5), o.top, s(22), s(30)), &self.fonts.icon, fg, CENTER);
+        }
         if page == Page::Web {
             // Nút Shields + huy hiệu số quảng cáo/theo dõi đã chặn ở trang này.
             let n = engine::blocked_for(self.tabs[self.active].id);
@@ -949,7 +970,7 @@ impl App {
             let label = if n > 0 { n.to_string() } else { String::new() };
             let pw = s(30) + if label.is_empty() { 0 } else { c.text_width(&label, &self.fonts.small) + s(4) };
             let right = o.right - s(if self.private { 64 } else { 94 }) - if self.install_shown() { s(30) } else { 0 };
-            let pill = rect(right - pw, o.top + s(4), pw, s(26));
+            let pill = rect(right - pw, o.top + s(3), pw, s(24));
             let g = self.glow(Hit::ShieldPanel);
             let on = eff.0 && eff.1;
             if on {
@@ -957,30 +978,30 @@ impl App {
             } else {
                 c.round(&pill, s(13), op(lerp(k.hover, k.dim, 0.35 + g * 0.3)));
             }
-            c.text("\u{EA18}", &rect(pill.left + s(2), pill.top, s(26), s(26)), &self.fonts.icon,
+            c.text("\u{EA18}", &rect(pill.left + s(2), pill.top, s(26), s(24)), &self.fonts.icon,
                    if on { ac } else { k.dim }, CENTER);
             if !label.is_empty() {
-                c.text(&label, &rect(pill.left + s(26), pill.top, pw - s(28), s(26)), &self.fonts.semi,
+                c.text(&label, &rect(pill.left + s(26), pill.top, pw - s(28), s(24)), &self.fonts.semi,
                        if on { k.text } else { k.text }, LEFT);
             }
             self.hits.push((pill, Hit::ShieldPanel));
             let x = o.right - s(if self.private { 34 } else { 64 }) - if self.install_shown() { s(30) } else { 0 };
             let on = self.tabs[self.active].translated || self.tabs[self.active].translating;
-            self.button(&c, rect(x, o.top + s(3), s(28), s(28)), "\u{F2B7}", Hit::Translate, true, Some(if on { ac } else { k.dim }));
+            self.button(&c, rect(x, o.top + s(2), s(26), s(26)), "\u{F2B7}", Hit::Translate, true, Some(if on { ac } else { k.dim }));
             // Chìa khóa mật khẩu: chỉ hiện khi có đăng nhập đã lưu khớp trang này.
             if self.pw_key_shown() {
-                self.button(&c, rect(o.right - s(94) - if self.install_shown() { s(30) } else { 0 }, o.top + s(3), s(28), s(28)), "\u{E8D7}", Hit::PwKey, true, Some(ac));
+                self.button(&c, rect(o.right - s(94) - if self.install_shown() { s(30) } else { 0 }, o.top + s(2), s(26), s(26)), "\u{E8D7}", Hit::PwKey, true, Some(ac));
             }
             // Nút cài ứng dụng (PWA): đậm màu nhấn khi trang có manifest.
             if self.install_shown() {
                 let has_manifest = self.pwa.contains_key(&self.tabs[self.active].id);
-                self.button(&c, rect(o.right - s(64), o.top + s(3), s(28), s(28)), "\u{E896}", Hit::InstallApp, true, Some(if has_manifest { ac } else { k.dim }));
+                self.button(&c, rect(o.right - s(64), o.top + s(2), s(26), s(26)), "\u{E896}", Hit::InstallApp, true, Some(if has_manifest { ac } else { k.dim }));
             }
         }
         if page == Page::Web && !self.private {
             let marked = self.marks.iter().any(|m| m.url == url);
             let (g, col) = if marked { ("\u{E735}", ac) } else { ("\u{E734}", k.dim) };
-            self.button(&c, rect(o.right - s(34), o.top + s(3), s(28), s(28)), g, Hit::Star, true, Some(col));
+            self.button(&c, rect(o.right - s(34), o.top + s(2), s(26), s(26)), g, Hit::Star, true, Some(col));
         }
 
         let offer = std::mem::take(&mut self.offer_w);
@@ -989,7 +1010,7 @@ impl App {
             // Di jendela sempit alamatnya lebih penting daripada tombolnya.
             if o.right - o.left > bw + s(170) {
                 let key_w = if self.pw_key_shown() { s(30) } else { 0 } + if self.install_shown() { s(30) } else { 0 };
-                let r = rect(o.right - s(68) - key_w - bw, o.top + s(4), bw, s(26));
+                let r = rect(o.right - s(68) - key_w - bw, o.top + s(3), bw, s(24));
                 let hit = Hit::Ext(0, super::ext::INSTALL);
                 let main = label != "Terpasang";
                 if main {
@@ -1009,26 +1030,26 @@ impl App {
         // Đồng hồ bộ nhớ: viên thuốc đầy theo mức RAM đang dùng
         let pw = self.dl_pill_w(w);
         if self.ext_w() > 0 {
-            let px = w - s(192) - pw - s(40);
+            let px = w - s(188) - pw - s(38);
             let bar = self.ext_bar();
             let n = bar.len() as i32;
             for (idx, (i, on)) in bar.into_iter().enumerate() {
                 let bx = px - (n - idx as i32) * s(34);
-                self.paint_ext_pin(&c, rect(bx, y, s(34), s(34)), i, on);
+                self.paint_ext_pin(&c, rect(bx, y, s(32), s(32)), i, on);
             }
-            self.button(&c, rect(px, y, s(34), s(34)), "\u{EA86}", Hit::Ext(0, super::ext::PUZZLE), true, None);
+            self.button(&c, rect(px, y, s(32), s(32)), "\u{EA86}", Hit::Ext(0, super::ext::PUZZLE), true, None);
         }
         if pw > 0 {
-            self.paint_dl_pill(&c, rect(w - s(192) - pw, y + s(1), pw - s(8), s(32)));
+            self.paint_dl_pill(&c, rect(w - s(188) - pw, y + s(1), pw - s(8), s(30)));
         }
-        let m = rect(w - s(192), y + s(1), s(98), s(32));
+        let m = rect(w - s(188), y + s(1), s(98), s(30));
         let g = self.glow(Hit::Meter);
         c.round(&m, s(16), op(lerp(k.hover, ac, g * 0.6)));
         c.round(&inset(&m, 1), s(15), op(lerp(k.field, k.hover, g)));
         let heat = self.heat();
         let hot = lerp(0x7f9162, 0xc19a55, heat * 2.0);
         let hot = if heat > 0.5 { lerp(0xc19a55, 0xb3543f, heat * 2.0 - 1.0) } else { hot };
-        let d = rect(m.left + s(7), m.top + s(6), s(20), s(20));
+        let d = rect(m.left + s(7), m.top + s(5), s(20), s(20));
         c.arc(&d, s(2), op(k.hover), 0.0, 360.0);
         c.arc(&d, s(2), op(hot), -90.0, (360.0 * heat).max(8.0));
         c.text("\u{E950}", &d, &self.fonts.tiny, hot, CENTER);
@@ -1038,10 +1059,10 @@ impl App {
             Some(_) => tr("Đang ngủ…").into(),
             None => format!("{} MB", self.mem_total()),
         };
-        c.text(&label, &rect(m.left + s(32), m.top, s(64), s(32)), &self.fonts.small, k.text, LEFT);
+        c.text(&label, &rect(m.left + s(32), m.top, s(64), s(30)), &self.fonts.small, k.text, LEFT);
         self.hits.push((m, Hit::Meter));
         // Ảnh hồ sơ + chấm xanh khi proxy của hồ sơ đang bật; bấm mở menu hồ sơ.
-        let av = rect(w - s(84), y + s(2), s(30), s(30));
+        let av = rect(w - s(82), y + s(1), s(30), s(30));
         let ahit = Hit::Set(BUTTON, 12);
         let ag = self.glow(ahit);
         if ag > 0.0 {
@@ -1054,7 +1075,7 @@ impl App {
             c.round(&dot, s(4), 0xff7f_9162);
         }
         self.hits.push((av, ahit));
-        self.button(&c, rect(w - s(44), y, s(34), s(34)), "\u{E712}", Hit::Menu, true, None);
+        self.button(&c, rect(w - s(42), y, s(34), s(32)), "\u{E712}", Hit::Menu, true, None);
 
         let w = full_w;
         if self.bar_on() {
@@ -1070,18 +1091,18 @@ impl App {
                 let bw = self.mark_w(&c, &e) - s(4);
                 // Sisakan tempat untuk panah bila sisanya tidak muat.
                 if x + bw > w - s(8) || x + left - s(4) > w - s(8) && x + bw > w - s(46) {
-                    let r = rect(w - s(42), s(90) - self.lift(), s(32), s(28));
+                    let r = rect(w - s(42), s(77) - self.lift(), s(32), s(26));
                     self.button(&c, r, "\u{E76C}", Hit::MoreMarks(n), true, None);
                     break;
                 }
                 left -= bw + s(4);
-                let r = rect(x, s(90) - self.lift(), bw, s(28));
+                let r = rect(x, s(77) - self.lift(), bw, s(26));
                 let g = self.glow(hit);
                 if g > 0.0 {
                     c.round(&r, s(9), ((g * 255.0) as u32) << 24 | k.hover);
                 }
-                self.mark_badge(&c, e, x + s(9), r.top + s(6), s(16));
-                c.text(name, &rect(x + s(32), r.top, bw - s(38), s(28)), &self.fonts.small, lerp(k.dim, k.text, 0.5 + g * 0.5), LEFT);
+                self.mark_badge(&c, e, x + s(8), r.top + s(5), s(16));
+                c.text(name, &rect(x + s(30), r.top, bw - s(36), s(26)), &self.fonts.small, lerp(k.dim, k.text, 0.5 + g * 0.5), LEFT);
                 self.hits.push((r, hit));
                 x += bw + s(6);
             }
@@ -1119,7 +1140,7 @@ impl App {
         let Some(col) = self.groups.get(g as usize - 1).map(|g| Self::GROUP_COLS[(g.color as usize - 1) % 6]) else { return };
         let label = self.group_label(g);
         c.round(&r, s(9), 0x3300_0000 | (col & 0xff_ffff));
-        c.round(&rect(r.left + s(9), r.top + s(12), s(9), s(9)), s(4), 0xff00_0000 | col);
+        c.round(&rect(r.left + s(9), r.top + (r.bottom - r.top - s(9)) / 2, s(9), s(9)), s(4), 0xff00_0000 | col);
         c.text(&label, &RECT { left: r.left + s(24), top: r.top, right: r.right - s(6), bottom: r.bottom }, &self.fonts.ui, k.text, LEFT);
         self.hits.push((RECT { top: r.top + dy, bottom: r.bottom + dy, ..r }, Hit::Group(g)));
     }
@@ -1136,13 +1157,20 @@ impl App {
         let t = &self.tabs[i];
         let (id, on) = (t.id, i == self.active);
         let v = self.glow(Hit::Tab(id)).max(self.glow(Hit::TabClose(id))).max(self.glow(Hit::TabAudio(id)));
-        if on {
-            c.round(&r, s(11), op(lerp(k.hover, ac, 0.22)));
-            c.round(&inset(&r, 1), s(10), op(k.hover));
+        if on && dy == 0 {
+            // Tab đang mở nối liền hàng công cụ: cùng màu, bo góc trên, đáy
+            // vuông chạm đáy hàng tab; hai vai cong nhỏ kiểu Brave.
+            let tool = lerp(k.bar, k.field, 0.55);
+            c.round(&rect(r.left, r.top, r.right - r.left, r.bottom - r.top + s(8)), s(9), op(tool));
+            c.fill(&rect(r.left, r.bottom - s(8), r.right - r.left, s(8)), tool);
+            c.fill(&rect(r.left - s(6), r.bottom - s(6), s(6), s(6)), tool);
+            c.fill(&rect(r.right, r.bottom - s(6), s(6), s(6)), tool);
+        } else if on {
+            c.round(&r, s(9), op(lerp(k.bar, k.field, 0.55)));
         } else if v > 0.0 {
-            c.round(&r, s(11), ((v * 255.0) as u32) << 24 | k.field);
+            c.round(&rect(r.left, r.top + s(2), r.right - r.left, r.bottom - r.top - s(5)), s(8), ((v * 200.0) as u32) << 24 | k.field);
         } else if dy == 0 && i + 1 < self.tabs.len() && i + 1 != self.active {
-            c.fill(&rect(r.right + s(1), r.top + s(10), 1, s(13)), k.hover);
+            c.fill(&rect(r.right + s(1), r.top + s(9), 1, s(13)), k.hover);
         }
         if let Some(end) = t.burn {
             // Thanh đếm ngược Tab Tạm: ngắn dần tới lúc tab tự đóng
@@ -1153,9 +1181,6 @@ impl App {
             c.round(&rect(r.left + s(10), r.bottom - s(3), full, s(2)), s(1), op(k.field));
             c.round(&rect(r.left + s(10), r.bottom - s(3), len, s(2)), s(1), op(ac));
             c.round(&rect(r.left + s(8) + len, r.bottom - s(5), s(6), s(6)), s(3), op(ac));
-        } else if on {
-            let (m, half) = ((r.left + r.right) / 2, s(13).min(tw / 4));
-            c.round(&rect(m - half, r.bottom - s(3), half * 2, s(3)), s(2), op(ac));
         }
         if t.group != 0 {
             if let Some(col) = self.groups.get(t.group as usize - 1).map(|g| g.color) {
@@ -1167,7 +1192,7 @@ impl App {
         let mut x = r.left + s(11);
         let mut right = r.right - s(6);
         if tw >= s(40) {
-            let iy = r.top + s(8);
+            let iy = r.top + (r.bottom - r.top - s(16)) / 2;
             let ir = rect(x, iy, s(16), s(16));
             if t.loading {
                 c.arc(&ir, s(2), op(ac), self.spin, 260.0);
@@ -1200,7 +1225,7 @@ impl App {
         let sleeping = t.page == Page::Web && t.view.as_ref().is_none_or(|v| v.suspended) && !t.creating;
         let audio = (t.audio || t.muted).then_some(t.muted);
         if close {
-            let cr = rect(right - s(21), r.top + s(6), s(21), s(21));
+            let cr = rect(right - s(21), r.top + (r.bottom - r.top - s(21)) / 2, s(21), s(21));
             if on || v > 0.0 {
                 let g = self.glow(Hit::TabClose(id));
                 if g > 0.0 {
@@ -1212,14 +1237,14 @@ impl App {
             right -= s(25);
         }
         if let (Some(m), true) = (audio, tw >= s(110)) {
-            let ar = rect(right - s(20), r.top + s(6), s(20), s(21));
+            let ar = rect(right - s(20), r.top + (r.bottom - r.top - s(21)) / 2, s(20), s(21));
             c.text(if m { "\u{E74F}" } else { "\u{E767}" }, &ar, &self.fonts.icon, ac, CENTER);
             self.hits.push((down(ar), Hit::TabAudio(id)));
             right -= s(24);
         }
         if right > x + s(12) {
             let fg = if on { k.text } else if sleeping { lerp(k.bar, k.dim, 0.6) } else { lerp(k.dim, k.text, v) };
-            c.text(t.label(), &RECT { left: x, top: r.top + s(1), right, bottom: r.bottom + s(1) }, &self.fonts.ui, fg, LEFT);
+            c.text(t.label(), &RECT { left: x, top: r.top, right, bottom: r.bottom }, &self.fonts.ui, fg, LEFT);
         }
     }
 
@@ -3307,6 +3332,7 @@ impl App {
                     ];
                     self.open_menu(v, 300, 19, None);
                 }
+                Modal::SiteInfo => self.open_site_info(),
                 Modal::ClearDialog => self.open_clear_dialog(),
                 Modal::ConfirmReset => self.open_ask(
                     "Đặt lại mọi cài đặt Aura về mặc định? Dấu trang, lịch sử, mật khẩu và ứng dụng đã cài được giữ nguyên.".into(),
@@ -3429,6 +3455,71 @@ impl App {
         self.show_pop(Pop { kind: Kind::AddMark { title, url, edit, folder }, sel: 1, tag: 0, w, h, born: Instant::now(), anchor: POINT::default() }, p);
         let _ = unsafe { SetFocus(Some(title)) };
         unsafe { let _ = SendMessageW(title, 0x00B1, Some(WPARAM(0)), Some(LPARAM(-1))); }
+    }
+
+    fn site_h(&self, view: u8) -> i32 {
+        self.s(56 + 3 * 46 + 12) + match view { 1 => self.s(118), 2 => self.s(118), 3 => self.s(4 * 44 + 46), _ => 0 }
+    }
+
+    pub(super) fn open_site_info(&mut self) {
+        if self.pop_closed.is_some_and(|(t, at)| t == 21 && at.elapsed() < Duration::from_millis(250)) {
+            self.pop_closed = None;
+            return;
+        }
+        let t = &self.tabs[self.active];
+        if t.page != Page::Web {
+            return;
+        }
+        let (host, secure, url) = (store::host_of(&t.url).to_string(), t.url.starts_with("https://"), t.url.clone());
+        if let Some(v) = &t.view {
+            v.cookie_count(&url);
+        }
+        let (w, h) = (self.s(360), self.site_h(0));
+        let mut r = RECT::default();
+        let _ = unsafe { GetClientRect(self.hwnd, &mut r) };
+        let o = self.omni_rect(r.right);
+        let mut p = POINT { x: o.left, y: o.bottom + self.s(6) };
+        let _ = unsafe { ClientToScreen(self.hwnd, &mut p) };
+        self.show_pop(Pop { kind: Kind::SiteInfo { host, secure, view: 0, cookies: None }, sel: -1, tag: 21, w, h, born: Instant::now(), anchor: POINT::default() }, p);
+    }
+
+    /// Số cookie đếm xong từ engine: cập nhật popup nếu đang mở.
+    pub(super) fn site_cookies(&mut self, n: usize) {
+        if let Some(Pop { kind: Kind::SiteInfo { cookies, .. }, .. }) = &mut self.pop {
+            *cookies = Some(n);
+            let _ = unsafe { InvalidateRect(Some(self.menu), None, false) };
+        }
+    }
+
+    /// Vùng bấm popup thông tin trang: 0 X, 1 kết nối, 2 cookie, 3 cài đặt,
+    /// 4.. tùy phần mở rộng (xóa cookie / 4 quyền + Shields).
+    fn site_rects(&self, p: &Pop) -> Vec<RECT> {
+        let s = |n: i32| self.s(n);
+        let view = match &p.kind { Kind::SiteInfo { view, .. } => *view, _ => 0 };
+        // Tuần tự như Brave: phần mở rộng nằm ngay dưới hàng của nó, đẩy các
+        // hàng sau xuống. Chỉ số giữ nguyên: 0 X, 1..3 hàng chính, 4.. mở rộng.
+        let mut v = vec![rect(p.w - s(48), s(12), s(32), s(32))];
+        let mut extra: Vec<RECT> = Vec::new();
+        let mut y = s(56);
+        for i in 1..=3u8 {
+            v.push(rect(s(8), y, p.w - s(16), s(46)));
+            y += s(46);
+            if view == i {
+                match i {
+                    1 => y += s(118),
+                    2 => { extra.push(rect(s(20), y + s(64), p.w - s(40), s(40))); y += s(118); }
+                    _ => {
+                        for j in 0..4 {
+                            extra.push(rect(s(8), y + j * s(44), p.w - s(16), s(44)));
+                        }
+                        extra.push(rect(s(8), y + s(4 * 44), p.w - s(16), s(46)));
+                        y += s(4 * 44 + 46);
+                    }
+                }
+            }
+        }
+        v.extend(extra);
+        v
     }
 
     pub(super) fn open_clear_dialog(&mut self) {
@@ -3788,6 +3879,10 @@ impl App {
                 let b = self.clear_rects(p);
                 (0..b.len()).find(|i| hit(&b[*i], x, y)).map_or(-1, |i| i as i32)
             }
+            Kind::SiteInfo { .. } => {
+                let b = self.site_rects(p);
+                (0..b.len()).find(|i| hit(&b[*i], x, y)).map_or(-1, |i| i as i32)
+            }
             Kind::PwBubble { .. } => {
                 let b = self.pw_bubble_rects(p);
                 // X và mắt xét trước để không bị nút dưới che.
@@ -3829,6 +3924,51 @@ impl App {
                 let _ = unsafe { InvalidateRect(Some(self.menu), None, false) };
                 return;
             }
+        }
+        if let Some(Kind::SiteInfo { view, .. }) = self.pop.as_ref().map(|p| &p.kind) {
+            let view = *view;
+            match at {
+                0 => { self.close_pop(); self.pop_closed = None; }
+                1..=3 => {
+                    let nv = if view == at as u8 { 0 } else { at as u8 };
+                    let h = self.site_h(nv);
+                    if let Some(p) = &mut self.pop {
+                        if let Kind::SiteInfo { view, .. } = &mut p.kind { *view = nv; }
+                        p.h = h;
+                        p.sel = at;
+                    }
+                    unsafe {
+                        let mut r = RECT::default();
+                        let _ = GetWindowRect(self.menu, &mut r);
+                        let _ = SetWindowPos(self.menu, Some(HWND_TOP), r.left, r.top, self.s(360), h, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+                        let _ = InvalidateRect(Some(self.menu), None, false);
+                    }
+                    if nv == 2 {
+                        let url = self.tabs[self.active].url.clone();
+                        if let Some(v) = &self.tabs[self.active].view {
+                            v.cookie_count(&url);
+                        }
+                    }
+                }
+                _ => {
+                    // Phần mở rộng: cookie -> xóa; cài đặt -> quyền/Shields.
+                    let act = match (view, at) {
+                        (2, 4) => Some(4u8),
+                        (3, 4..=7) => Some((at - 4) as u8),
+                        (3, 8) => Some(5u8),
+                        _ => None,
+                    };
+                    if let Some(a) = act {
+                        if a == 5 {
+                            self.close_pop();
+                            self.pop_closed = None;
+                        }
+                        post(Ev::SitePerm(a));
+                        let _ = unsafe { InvalidateRect(Some(self.menu), None, false) };
+                    }
+                }
+            }
+            return;
         }
         if matches!(self.pop.as_ref().map(|p| &p.kind), Some(Kind::ClearData)) {
             match at {
@@ -4027,6 +4167,7 @@ impl App {
                 Kind::Ask(.., cancel) => p.sel = if *cancel { 1 - p.sel.clamp(0, 1) } else { 1 },
                 Kind::AddMark { .. } | Kind::Rename { .. } | Kind::ExtSites { .. } => p.sel = 1 - p.sel.clamp(0, 1),
                 Kind::ClearData => { let d = if matches!(VIRTUAL_KEY(vk), VK_LEFT | VK_UP) { 12 } else { 1 }; p.sel = (p.sel + d).rem_euclid(13); }
+                Kind::SiteInfo { .. } => { let n = 9; p.sel = (p.sel + if VIRTUAL_KEY(vk) == VK_UP { -1 } else { 1 }).rem_euclid(n); }
                 Kind::PwBubble { user, pass, .. } => {
                     if VIRTUAL_KEY(vk) == VK_TAB {
                         let cur = unsafe { GetFocus() };
@@ -4163,6 +4304,81 @@ impl App {
                     if it.on {
                         c.text("\u{E73E}", &rect(r.right - s(34), r.top, s(22), s(38)), &self.fonts.icon, self.ac(), CENTER);
                     }
+                }
+            }
+
+            Kind::SiteInfo { host, secure, view, cookies } => {
+                // Kiểu Brave, tông Pearl: domain + X, ba hàng mở rộng tại chỗ.
+                let rs = self.site_rects(p);
+                c.text(host, &rect(s(20), s(12), p.w - s(76), s(32)), &self.fonts.title, k.text, LEFT);
+                if p.sel == 0 {
+                    c.round(&rs[0], s(10), op(k.hover));
+                }
+                c.text("\u{E8BB}", &rs[0], &self.fonts.icon, k.dim, CENTER);
+                let rows: [(&str, String, &str); 3] = [
+                    ("\u{E72E}", if *secure { "Kết nối này an toàn".into() } else { "Kết nối không an toàn".into() }, "\u{E76C}"),
+                    ("\u{E9CE}", "Cookie và dữ liệu trang web".into(), "\u{E76C}"),
+                    ("\u{E713}", "Cài đặt trang web".into(), "\u{E8A7}"),
+                ];
+                for (i, (glyph, label, chev)) in rows.iter().enumerate() {
+                    let r = rs[i + 1];
+                    if p.sel == (i + 1) as i32 {
+                        c.round(&r, s(12), 0x33 << 24 | self.ac() & 0xffffff);
+                    }
+                    c.text(glyph, &rect(r.left + s(10), r.top, s(28), s(46)), &self.fonts.icon, if i == 0 && *secure { self.ac() } else { k.dim }, CENTER);
+                    c.text(label, &rect(r.left + s(48), r.top, r.right - r.left - s(88), s(46)), &self.fonts.ui, k.text, LEFT);
+                    let open = *view == (i + 1) as u8;
+                    c.text(if open { "\u{E70D}" } else { chev }, &rect(r.right - s(40), r.top, s(28), s(46)), &self.fonts.icon, k.dim, CENTER);
+                }
+                // Chi tiết phần đang mở, ngay dưới hàng của nó.
+                let dy = rs[*view as usize].bottom;
+                match view {
+                    1 => {
+                        let lines: [&str; 3] = if *secure {
+                            ["Thông tin bạn gửi tới trang này được mã hóa qua HTTPS.", "Chứng chỉ của trang đã được máy web kiểm tra khi tải.", "WebView2 không cung cấp chi tiết chứng chỉ cho Aura hiển thị thêm."]
+                        } else {
+                            ["Trang này không dùng HTTPS; thông tin gửi đi có thể bị đọc.", "Đừng nhập mật khẩu hay thông tin thanh toán ở đây.", "Bật Nâng cấp HTTPS trong Aura Shields để thử bản an toàn."]
+                        };
+                        let mut ly = dy + s(2);
+                        for l in lines.iter() {
+                            let lh = c.para_height(l, p.w - s(76), &self.fonts.small).max(s(18));
+                            c.para(l, &rect(s(56), ly, p.w - s(76), lh), &self.fonts.small, k.dim);
+                            ly += lh + s(4);
+                        }
+                    }
+                    2 => {
+                        let label = match cookies {
+                            Some(n) => format!("Trang này đang có {n} cookie trên máy bạn."),
+                            None => "Đang đếm cookie của trang này…".into(),
+                        };
+                        c.para(&label, &rect(s(56), dy + s(4), p.w - s(76), s(36)), &self.fonts.small, k.dim);
+                        c.para("Xóa chỉ gỡ cookie của đúng trang này, không đụng trang khác.", &rect(s(56), dy + s(28), p.w - s(76), s(36)), &self.fonts.small, k.dim);
+                        let b = rs[4];
+                        c.round(&b, s(20), op(lerp(k.hover, self.ac(), if p.sel == 4 { 0.45 } else { 0.22 })));
+                        c.text("Xóa cookie của trang này", &b, &self.fonts.semi, k.text, CENTER);
+                    }
+                    3 => {
+                        let perms = self.set.site_perms.get(&host.to_ascii_lowercase()).copied().unwrap_or([-1; 4]);
+                        let names = [("\u{E722}", "Camera"), ("\u{E720}", "Micro"), ("\u{E81D}", "Vị trí"), ("\u{E8BD}", "Thông báo")];
+                        for (i, (glyph, name)) in names.iter().enumerate() {
+                            let r = rs[4 + i];
+                            if p.sel == (4 + i) as i32 {
+                                c.round(&r, s(12), 0x33 << 24 | self.ac() & 0xffffff);
+                            }
+                            c.text(glyph, &rect(r.left + s(10), r.top, s(28), s(44)), &self.fonts.icon, k.dim, CENTER);
+                            c.text(name, &rect(r.left + s(48), r.top, s(140), s(44)), &self.fonts.ui, k.text, LEFT);
+                            let state = match perms[i] { 1 => "Cho phép", 0 => "Chặn", _ => "Hỏi mỗi lần" };
+                            c.text(state, &RECT { right: r.right - s(16), ..r }, &self.fonts.semi, if perms[i] == 1 { self.ac() } else { k.dim }, RIGHT);
+                        }
+                        let r = rs[8];
+                        if p.sel == 8 {
+                            c.round(&r, s(12), 0x33 << 24 | self.ac() & 0xffffff);
+                        }
+                        c.text("\u{EA18}", &rect(r.left + s(10), r.top, s(28), s(46)), &self.fonts.icon, self.ac(), CENTER);
+                        c.text("Aura Shields cho trang này", &rect(r.left + s(48), r.top, r.right - r.left - s(88), s(46)), &self.fonts.ui, k.text, LEFT);
+                        c.text("\u{E8A7}", &rect(r.right - s(40), r.top, s(28), s(46)), &self.fonts.icon, k.dim, CENTER);
+                    }
+                    _ => {}
                 }
             }
             Kind::Rename { group, .. } => {

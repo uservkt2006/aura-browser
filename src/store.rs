@@ -143,6 +143,10 @@ pub struct Settings {
     /// Ghi đè Aura Shield theo host trang (panel Shields). Chỉ lưu mục khác mặc định.
     #[serde(default)]
     pub shield_sites: std::collections::HashMap<String, SiteShield>,
+    /// Quyền theo trang (popup thông tin trang): host -> [camera, micro, vị trí,
+    /// thông báo], mỗi mục -1 = hỏi mỗi lần, 0 = chặn, 1 = cho phép.
+    #[serde(default)]
+    pub site_perms: std::collections::HashMap<String, [i8; 4]>,
     /// Xóa cookie/cache/lịch sử khi đóng trình duyệt.
     #[serde(default)]
     pub clear_on_close: bool,
@@ -320,6 +324,7 @@ impl Default for Settings {
             auto_time_mode: false,
             zoom_by_host: Default::default(),
             shield_sites: Default::default(),
+            site_perms: Default::default(),
             clear_on_close: false,
             filters_updated: 0,
             aura_sync: false,
@@ -1115,6 +1120,17 @@ mod tests {
         // Berkas dari versi lama tanpa folder tetap terbaca, dan yang tanpa folder ditulis seperti dulu.
         let old: Bookmark = serde_json::from_str(r#"{"url":"u","title":"t"}"#).unwrap();
         assert!(old.folder.is_empty() && !serde_json::to_string(&old).unwrap().contains("folder"));
+    }
+
+    #[test]
+    fn quyen_theo_trang() {
+        // Cài đặt cũ không có site_perms vẫn đọc được; quyền lưu/đọc nguyên vẹn.
+        let old: Settings = serde_json::from_str("{}").unwrap_or_default();
+        assert!(old.site_perms.is_empty());
+        let mut s = Settings::default();
+        s.site_perms.insert("example.com".into(), [1, 0, -1, 1]);
+        let back: Settings = serde_json::from_str(&serde_json::to_string(&s).unwrap()).unwrap();
+        assert_eq!(back.site_perms["example.com"], [1, 0, -1, 1]);
     }
 
     #[test]

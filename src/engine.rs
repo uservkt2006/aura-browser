@@ -33,6 +33,9 @@ thread_local! {
     /// Bộ lọc EasyList/EasyPrivacy/ABPVN đã nạp (None = chưa nạp, dùng danh sách cứng cũ).
     static FILTERS: std::cell::RefCell<Option<std::rc::Rc<Filters>>> = const { std::cell::RefCell::new(None) };
     /// Ghi đè Shields theo host trang, từ panel Shields.
+    /// Quyền theo host từ popup thông tin trang: [camera, micro, vị trí, thông báo] -1/0/1.
+    static SITE_PERMS: std::cell::RefCell<std::collections::HashMap<String, [i8; 4]>> =
+        std::cell::RefCell::new(std::collections::HashMap::new());
     static SITE_OVERRIDES: std::cell::RefCell<std::collections::HashMap<String, SiteShield>> =
         std::cell::RefCell::new(std::collections::HashMap::new());
     /// Số yêu cầu bị chặn theo tab, cho huy hiệu trên thanh công cụ.
@@ -117,6 +120,15 @@ pub fn filters_info() -> Option<(usize, usize, Vec<(String, String)>)> {
 pub fn set_site_overrides(map: std::collections::HashMap<String, SiteShield>) {
     SITE_OVERRIDES.with(|c| *c.borrow_mut() = map);
     COSMETIC_JS.with(|c| *c.borrow_mut() = None);
+}
+
+pub fn set_site_perms(map: std::collections::HashMap<String, [i8; 4]>) {
+    SITE_PERMS.with(|c| *c.borrow_mut() = map);
+}
+
+/// Quyền đã lưu cho host + loại (0 camera, 1 micro, 2 vị trí, 3 thông báo); -1 = hỏi.
+pub fn site_perm(host: &str, kind: usize) -> i8 {
+    SITE_PERMS.with(|c| c.borrow().get(host).map_or(-1, |v| v[kind.min(3)]))
 }
 
 pub fn blocked_for(tab: u64) -> u64 {
@@ -697,6 +709,33 @@ impl View {
             web.add_WindowCloseRequested(
                 &WindowCloseRequestedEventHandler::create(Box::new(move |_, _| {
                     post(Ev::CloseTab(id));
+                    Ok(())
+                })),
+                t,
+            )?;
+            web.add_PermissionRequested(
+                &PermissionRequestedEventHandler::create(Box::new(move |_, a| {
+                    // Quyền theo trang đã chọn trong popup thông tin trang thì áp
+                    // ngay; chưa chọn (-1) để WebView2 hỏi mặc định.
+                    if let Some(a) = a {
+                        let mut kind = COREWEBVIEW2_PERMISSION_KIND::default();
+                        let _ = a.PermissionKind(&mut kind);
+                        let idx = match kind {
+                            COREWEBVIEW2_PERMISSION_KIND_CAMERA => Some(0),
+                            COREWEBVIEW2_PERMISSION_KIND_MICROPHONE => Some(1),
+                            COREWEBVIEW2_PERMISSION_KIND_GEOLOCATION => Some(2),
+                            COREWEBVIEW2_PERMISSION_KIND_NOTIFICATIONS => Some(3),
+                            _ => None,
+                        };
+                        if let Some(i) = idx {
+                            let host = host_of(&read(|p| a.Uri(p))).to_ascii_lowercase();
+                            match site_perm(&host, i) {
+                                1 => { let _ = a.SetState(COREWEBVIEW2_PERMISSION_STATE_ALLOW); }
+                                0 => { let _ = a.SetState(COREWEBVIEW2_PERMISSION_STATE_DENY); }
+                                _ => {}
+                            }
+                        }
+                    }
                     Ok(())
                 })),
                 t,
@@ -1395,6 +1434,44 @@ impl View {
     pub fn downloads(&self) {
         if let Ok(w) = self.web.cast::<ICoreWebView2_9>() {
             let _ = unsafe { w.OpenDefaultDownloadDialog() };
+        }
+    }
+    /// Đếm cookie của đúng URL trang này; kết quả về qua Ev::SiteCookies.
+    pub fn cookie_count(&self, url: &str) {
+        unsafe {
+            if let Ok(cm) = self.web.cast::<ICoreWebView2_2>().and_then(|w| w.CookieManager()) {
+                let h = GetCookiesCompletedHandler::create(Box::new(move |_, list| {
+                    let mut n = 0u32;
+                    if let Some(list) = list {
+                        let _ = list.Count(&mut n);
+                    }
+                    post(Ev::SiteCookies(n as usize));
+                    Ok(())
+                }));
+                let _ = cm.GetCookies(&HSTRING::from(url), &h);
+            }
+        }
+    }
+    /// Xóa cookie của đúng URL trang này (không đụng trang khác).
+    pub fn clear_site_cookies(&self, url: &str) {
+        unsafe {
+            if let Ok(cm) = self.web.cast::<ICoreWebView2_2>().and_then(|w| w.CookieManager()) {
+                let cm2 = cm.clone();
+                let h = GetCookiesCompletedHandler::create(Box::new(move |_, list| {
+                    if let Some(list) = list {
+                        let mut n = 0u32;
+                        let _ = list.Count(&mut n);
+                        for i in 0..n {
+                            if let Ok(c) = list.GetValueAtIndex(i) {
+                                let _ = cm2.DeleteCookie(&c);
+                            }
+                        }
+                    }
+                    post(Ev::SiteCookies(0));
+                    Ok(())
+                }));
+                let _ = cm.GetCookies(&HSTRING::from(url), &h);
+            }
         }
     }
     pub fn clear_data(&self) {
