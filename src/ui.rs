@@ -203,6 +203,43 @@ pub(super) const fn op(c: u32) -> u32 {
     0xff00_0000 | c
 }
 
+/// Độ sáng cảm nhận 0..1 (tuyến tính hoá sRGB rút gọn).
+pub(super) fn luminance(c: u32) -> f32 {
+    let f = |v: u32| {
+        let x = v as f32 / 255.0;
+        if x <= 0.04045 { x / 12.92 } else { ((x + 0.055) / 1.055).powf(2.4) }
+    };
+    0.2126 * f(c >> 16 & 255) + 0.7152 * f(c >> 8 & 255) + 0.0722 * f(c & 255)
+}
+
+/// Chữ đọc rõ nhất trên nền `bg`: nâu đen ấm hoặc kem, chọn theo tương phản.
+pub(super) fn readable_on(bg: u32) -> u32 {
+    let l = luminance(bg);
+    let dark = (l + 0.05) / (luminance(0x2a2114) + 0.05);
+    let light = (luminance(0xf7f3ea) + 0.05) / (l + 0.05);
+    if dark >= light { 0x2a2114 } else { 0xf7f3ea }
+}
+
+/// Làm dịu màu nhấn bão hoà về tông Aura Pearl: giảm bão hoà, pha chút ấm,
+/// kéo độ sáng về vùng êm. Màu người dùng chọn vẫn giữ sắc, hết chói gắt
+/// (xanh lá tươi thành xanh rêu ngọc, đỏ tươi thành đất nung...).
+pub(super) fn soften(c: u32, dark: bool) -> u32 {
+    let (r, g, b) = ((c >> 16 & 255) as f32, (c >> 8 & 255) as f32, (c & 255) as f32);
+    let gray = (r + g + b) / 3.0;
+    // Màu càng bão hoà càng giảm mạnh; màu Pearl sẵn chỉ chạm nhẹ.
+    let sat = (r.max(g).max(b) - r.min(g).min(b)) / 255.0;
+    let t = if sat > 0.45 { 0.64 } else if sat > 0.25 { 0.42 } else { 0.18 };
+    let mix = |v: f32| v + (gray - v) * t;
+    let (r, g, b) = (mix(r), mix(g), mix(b));
+    // Pha ấm Pearl rất nhẹ.
+    let (r, g, b) = (r * 0.94 + 185.0 * 0.06, g * 0.94 + 138.0 * 0.06, b * 0.94 + 68.0 * 0.06);
+    let lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0;
+    let target = if dark { 0.62 } else { 0.50 };
+    let f = if lum > 0.01 { (target / lum).clamp(0.55, 1.65) } else { 1.0 };
+    let ch = |v: f32| ((v * f).clamp(0.0, 255.0)) as u32;
+    ch(r) << 16 | ch(g) << 8 | ch(b)
+}
+
 pub(super) fn inset(r: &RECT, d: i32) -> RECT {
     RECT { left: r.left + d, top: r.top + d, right: r.right - d, bottom: r.bottom - d }
 }
@@ -219,7 +256,11 @@ impl App {
     /// Warna aksen polos untuk teks dan ikon.
     pub(super) fn ac(&self) -> u32 {
         let (a, b) = self.grad();
-        lerp(a & 0xffffff, b & 0xffffff, if self.dark { 0.7 } else { 0.15 })
+        soften(lerp(a & 0xffffff, b & 0xffffff, if self.dark { 0.7 } else { 0.15 }), self.dark)
+    }
+    /// Màu chữ đặt trên nền màu nhấn (nút chính, công tắc, đoạn chọn).
+    pub(super) fn on_ac(&self) -> u32 {
+        readable_on(self.ac())
     }
     pub(super) fn glow(&self, h: Hit) -> f32 {
         self.anim.get(&h).copied().unwrap_or(0.0)
@@ -363,7 +404,7 @@ impl App {
     pub(super) fn omni_rect(&self, w: i32) -> RECT {
         let x = self.s(166);
         let w = self.bar_w(w);
-        rect(x, self.s(47) - self.lift(), (w - x - self.s(202) - self.dl_pill_w(w) - self.ext_w()).max(self.s(60)), self.s(34))
+        rect(x, self.s(49) - self.lift(), (w - x - self.s(202) - self.dl_pill_w(w) - self.ext_w()).max(self.s(60)), self.s(34))
     }
 
     pub(super) fn button(&mut self, c: &Canvas, r: RECT, glyph: &str, h: Hit, enabled: bool, color: Option<u32>) {
@@ -411,16 +452,19 @@ impl App {
         let rad = (r.bottom - r.top) / 2;
         let r = if self.pressed == Some(h) { inset(&r, self.s(1)) } else { r };
         if main {
+            // Nút chính kiểu Pearl: nền nhuộm nhấn nhẹ + viền nhấn, không
+            // đổ đặc màu bão hoà. Hover đậm dần, vẫn êm.
             if g > 0.0 {
                 let e = self.s(3);
-                c.round(&inset(&r, -e), rad + e, ((g * 70.0) as u32) << 24 | self.ac() & 0xffffff);
+                c.round(&inset(&r, -e), rad + e, ((g * 46.0) as u32) << 24 | self.ac() & 0xffffff);
             }
-            c.round(&r, rad, op(self.ac()));
+            c.round(&r, rad, op(lerp(k.field, self.ac(), 0.34 + g * 0.18)));
+            c.ring(&r, rad, 1, op(lerp(k.hover, self.ac(), 0.55 + g * 0.45)), op(lerp(k.hover, self.ac(), 0.55 + g * 0.45)));
         } else {
             c.round(&r, rad, op(lerp(k.hover, self.ac(), g * 0.35)));
             c.round(&inset(&r, 1), rad, op(lerp(lerp(k.field, k.hover, 0.5), k.hover, g)));
         }
-        let fg = if main { 0x2a2114 } else { k.text };
+        let fg = k.text;
         let tw = c.text_width(text, &self.fonts.semi);
         let gw = if glyph.is_empty() { 0 } else { self.s(24) };
         let x = (r.left + r.right - tw - gw) / 2;
@@ -510,7 +554,7 @@ impl App {
             } else if g > 0.0 {
                 c.round(&p, s(14), ((g * 255.0) as u32) << 24 | k.hover);
             }
-            c.text(tr(l), &p, &self.fonts.semi, if i == sel { 0x2a2114 } else { lerp(k.dim, k.text, g) }, CENTER);
+            c.text(tr(l), &p, &self.fonts.semi, if i == sel { self.on_ac() } else { lerp(k.dim, k.text, g) }, CENTER);
             self.hits.push((p, h));
             x += ws[i];
         }
@@ -863,7 +907,7 @@ impl App {
                     }
                 }
             }
-            self.button(&c, rect(x + s(2), s(7), s(32), s(31)), "\u{E710}", Hit::NewTab, true, None);
+            self.button(&c, rect(x + s(4), s(6), s(33), s(33)), "\u{E710}", Hit::NewTab, true, None);
         }
 
         let t = &self.tabs[self.active];
@@ -872,7 +916,7 @@ impl App {
         let fwd = if page == Page::Web { t.fwd } else { !t.url.is_empty() };
         let url = t.url.clone();
         // Dengan tab vertikal toolbar menempati baris paling atas, di kiri tombol jendela.
-        let (full_w, w, y) = (w, self.bar_w(w), s(47) - self.lift());
+        let (full_w, w, y) = (w, self.bar_w(w), s(49) - self.lift());
         self.button(&c, rect(s(10), y, s(34), s(34)), "\u{E72B}", Hit::Back, back, None);
         self.button(&c, rect(s(47), y, s(34), s(34)), "\u{E72A}", Hit::Forward, fwd, None);
         let g = if loading && page == Page::Web { "\u{E711}" } else { "\u{E72C}" };
@@ -896,7 +940,7 @@ impl App {
             Page::Web => ("\u{E7BA}", 0xb07f2e),
             _ => ("\u{E721}", k.dim),
         };
-        c.text(g, &rect(o.left + s(9), o.top, s(22), s(34)), &self.fonts.icon, fg, CENTER);
+        c.text(g, &rect(o.left + s(9), o.top + s(1), s(22), s(34)), &self.fonts.icon, fg, CENTER);
         if page == Page::Web {
             // Nút Shields + huy hiệu số quảng cáo/theo dõi đã chặn ở trang này.
             let n = engine::blocked_for(self.tabs[self.active].id);
@@ -953,7 +997,7 @@ impl App {
                 } else {
                     c.round(&r, s(13), op(k.hover));
                 }
-                c.text(tr(label), &r, &self.fonts.semi, if main { 0x2a2114 } else { k.text }, CENTER);
+                c.text(tr(label), &r, &self.fonts.semi, if main { self.on_ac() } else { k.text }, CENTER);
                 self.hits.push((r, hit));
                 self.offer_w = bw + s(8);
             }
@@ -1014,7 +1058,7 @@ impl App {
 
         let w = full_w;
         if self.bar_on() {
-            let mut x = s(10);
+            let mut x = s(12);
             let all = entries(&self.marks, "");
             let mut left: i32 = all.iter().map(|e| self.mark_w(&c, e)).sum();
             for (n, e) in all.into_iter().enumerate() {
@@ -1026,20 +1070,20 @@ impl App {
                 let bw = self.mark_w(&c, &e) - s(4);
                 // Sisakan tempat untuk panah bila sisanya tidak muat.
                 if x + bw > w - s(8) || x + left - s(4) > w - s(8) && x + bw > w - s(46) {
-                    let r = rect(w - s(40), s(88) - self.lift(), s(32), s(27));
+                    let r = rect(w - s(42), s(90) - self.lift(), s(32), s(28));
                     self.button(&c, r, "\u{E76C}", Hit::MoreMarks(n), true, None);
                     break;
                 }
                 left -= bw + s(4);
-                let r = rect(x, s(88) - self.lift(), bw, s(27));
+                let r = rect(x, s(90) - self.lift(), bw, s(28));
                 let g = self.glow(hit);
                 if g > 0.0 {
                     c.round(&r, s(9), ((g * 255.0) as u32) << 24 | k.hover);
                 }
-                self.mark_badge(&c, e, x + s(8), r.top + s(5), s(16));
-                c.text(name, &rect(x + s(30), r.top, bw - s(36), s(27)), &self.fonts.small, lerp(k.dim, k.text, 0.5 + g * 0.5), LEFT);
+                self.mark_badge(&c, e, x + s(9), r.top + s(6), s(16));
+                c.text(name, &rect(x + s(32), r.top, bw - s(38), s(28)), &self.fonts.small, lerp(k.dim, k.text, 0.5 + g * 0.5), LEFT);
                 self.hits.push((r, hit));
-                x += bw + s(4);
+                x += bw + s(6);
             }
         }
         if loading && page == Page::Web {
@@ -1175,7 +1219,7 @@ impl App {
         }
         if right > x + s(12) {
             let fg = if on { k.text } else if sleeping { lerp(k.bar, k.dim, 0.6) } else { lerp(k.dim, k.text, v) };
-            c.text(t.label(), &RECT { left: x, top: r.top, right, bottom: r.bottom - s(1) }, &self.fonts.ui, fg, LEFT);
+            c.text(t.label(), &RECT { left: x, top: r.top + s(1), right, bottom: r.bottom + s(1) }, &self.fonts.ui, fg, LEFT);
         }
     }
 
@@ -1394,7 +1438,7 @@ impl App {
         c.text(tr("Cari di web atau ketik alamat"), &rect(b.left + s(58), b.top, bw - s(120), s(56)), &self.fonts.bold, lerp(0xd8d0bf, 0xffffff, v), LEFT);
         let go = rect(b.right - s(48), b.top + s(8), s(40), s(40));
         c.round(&go, s(20), op(self.ac()));
-        c.text("\u{E721}", &go, &self.fonts.icon, 0x2a2114, CENTER);
+        c.text("\u{E721}", &go, &self.fonts.icon, self.on_ac(), CENTER);
         self.hits.push((b, Hit::Omni));
         y = b.bottom + s(34);
         }
@@ -1676,6 +1720,16 @@ impl App {
                     y += rh + gap;
                 }
                 self.button_row(&c, row(y), "\u{E790}", "Màu chủ đạo tùy chỉnh", &if self.set.accent >= THEMES.len() && self.set.custom_accent != 0 { format!("Đang dùng màu #{:06X}", self.set.custom_accent) } else { "Chọn bất kỳ màu nào ngoài 18 màu Aura Pearl".into() }, "Chọn màu", 44, true);
+                y += rh + gap;
+                for (dark_bg, title, id) in [(false, "Màu nền sáng", 57u8), (true, "Màu nền tối", 58u8)] {
+                    let sub = match self.custom_bg(dark_bg) {
+                        Some(c) => format!("Đang dùng #{c:06X} cho thanh tab, thanh công cụ, cài đặt và nền tab mới"),
+                        None => "Mặc định Aura Pearl. Chọn màu riêng hoặc nhập mã hex".into(),
+                    };
+                    self.button_row(&c, row(y), "\u{E771}", title, &sub, "Tùy chỉnh", id, false);
+                    y += rh + gap;
+                }
+                self.button_row(&c, row(y), "\u{E72C}", "Đặt lại màu nền", "Trở về nền sứ ấm và than ấm mặc định của Aura Pearl", "Mặc định", 59, false);
                 y += rh + gap;
                 self.button_row(&c, row(y), "\u{EDE1}", "Xuất giao diện", "Lưu màu, hình nền và bố cục thành tệp aura-theme.json", "Xuất", 45, false);
                 y += rh + gap;
@@ -2063,7 +2117,7 @@ impl App {
             c.ring(&inset(&r, -s(3)), s(17), s(3), op(ac), op(ac));
             let b = rect(r.right - s(32), r.top + s(8), s(24), s(24));
             c.round(&b, s(12), op(ac));
-            c.text("\u{E73E}", &b, &self.fonts.tiny, 0x2a2114, CENTER);
+            c.text("\u{E73E}", &b, &self.fonts.tiny, self.on_ac(), CENTER);
         } else if g > 0.0 {
             let a = ((g * 255.0) as u32) << 24;
             c.ring(&inset(&r, -s(2)), s(16), s(2), a | ac & 0xffffff, a | ac & 0xffffff);
@@ -2602,6 +2656,13 @@ impl App {
                 54 => self.modals.push(Modal::ConfirmReset),
                 55 => self.handle(Ev::CheckUpdate),
                 56 => self.handle(Ev::Go("https://github.com/uservkt2006/aura-browser".into())),
+                57 => self.open_bg_form(false),
+                58 => self.open_bg_form(true),
+                59 => {
+                    self.set_custom_bg(false, None);
+                    self.set_custom_bg(true, None);
+                    self.toast("Đã đặt lại màu nền về Aura Pearl mặc định.".into());
+                }
                 20..=27 => {
                     if let Some(url) = HOME_LINKS.with(|l| l.borrow().get(i - 20).cloned()) {
                         if !url.is_empty() {
@@ -2746,7 +2807,7 @@ impl App {
             match b.kind {
                 0 => {
                     c.round(&chip, self.s(9), op(ac));
-                    c.text("\u{E721}", &chip, &self.fonts.icon, 0x2a2114, CENTER);
+                    c.text("\u{E721}", &chip, &self.fonts.icon, self.on_ac(), CENTER);
                 }
                 4 => {
                     // Marker Google: vòng trắng, chữ G xanh Google.
@@ -4011,6 +4072,8 @@ impl App {
         let k = self.col();
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
         c.fill(&rect(0, 0, p.w, p.h), lerp(k.field, k.bar, 0.35));
+        // Viền mảnh quanh hộp thoại/menu: tách khỏi nền trang, vẫn Pearl.
+        c.ring(&rect(0, 0, p.w, p.h), s(14), 1, op(lerp(k.hover, self.ac(), 0.35)), op(lerp(k.hover, self.ac(), 0.35)));
         match &p.kind {
             Kind::Menu(v) => {
                 let rs = self.menu_rects(v, p.w);
@@ -4124,7 +4187,7 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(if i == 1 { ok } else { tr("Batal") }, &b[i], &self.fonts.semi, if i == 1 { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(if i == 1 { ok } else { tr("Batal") }, &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::ExtSites { .. } => {
@@ -4142,7 +4205,7 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(tr(if i == 1 { "Simpan" } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(tr(if i == 1 { "Simpan" } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::AddMark { edit, folder, .. } => {
@@ -4165,7 +4228,7 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(tr(if i == 1 { "Simpan" } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(tr(if i == 1 { "Simpan" } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::Form { title, sub, fields, buttons, .. } => {
@@ -4194,7 +4257,7 @@ impl App {
                         c.round(&inset(&b[i], -s(3)), s(22), 0x60 << 24 | self.ac() & 0xffffff);
                     }
                     c.round(&b[i], s(20), op(if main { self.ac() } else { k.hover }));
-                    c.text(label, &b[i], &self.fonts.semi, if main { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(label, &b[i], &self.fonts.semi, if main { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::PwBubble { update, host, show, .. } => {
@@ -4231,7 +4294,7 @@ impl App {
                         c.round(&inset(&r, -s(3)), s(22), 0x60 << 24 | self.ac() & 0xffffff);
                     }
                     c.round(&r, s(20), op(if main { self.ac() } else { k.hover }));
-                    c.text(label, &r, &self.fonts.semi, if main { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(label, &r, &self.fonts.semi, if main { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::ClearData => {
@@ -4246,7 +4309,7 @@ impl App {
                         c.round(&inset(&r, -s(2)), s(12), 0x60 << 24 | self.ac() & 0xffffff);
                     }
                     c.round(&r, s(10), op(if on { self.ac() } else { k.hover }));
-                    c.text(tr(label), &r, &self.fonts.small, if on { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(tr(label), &r, &self.fonts.small, if on { self.on_ac() } else { k.text }, CENTER);
                 }
                 c.text(tr("Dữ liệu sẽ xóa"), &rect(s(22), s(140), p.w - s(40), s(20)), &self.fonts.small, k.dim, LEFT);
                 let cats = [
@@ -4266,7 +4329,7 @@ impl App {
                     let boxr = rect(r.left + s(8), r.top + s(9), s(20), s(20));
                     c.round(&boxr, s(6), op(if self.clear_cats[i] && !disabled { self.ac() } else { k.hover }));
                     if self.clear_cats[i] && !disabled {
-                        c.text("\u{E73E}", &boxr, &self.fonts.tiny, 0x2a2114, CENTER);
+                        c.text("\u{E73E}", &boxr, &self.fonts.tiny, self.on_ac(), CENTER);
                     }
                     let fg = if disabled { lerp(k.bar, k.dim, 0.5) } else { k.text };
                     c.text(tr(title), &rect(r.left + s(42), r.top + s(1), r.right - r.left - s(50), s(20)), &self.fonts.bold, fg, LEFT);
@@ -4278,13 +4341,13 @@ impl App {
                         c.round(&inset(&r, -s(3)), s(22), 0x60 << 24 | self.ac() & 0xffffff);
                     }
                     c.round(&r, s(19), op(if i == 12 { self.ac() } else { k.hover }));
-                    c.text(tr(label), &r, &self.fonts.semi, if i == 12 { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(tr(label), &r, &self.fonts.semi, if i == 12 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::Ask(text, ok, ev, cancel) => {
                 c.round(&rect(s(20), s(2), s(44), s(3)), s(2), op(self.ac()));
                 self.chip(&c, s(22), s(24) + s(22), s(44), if ev.is_some() { "\u{E7BA}" } else { "\u{E946}" });
-                c.para(text, &RECT { left: s(84), top: s(30), right: p.w - s(24), bottom: p.h - s(66) }, &self.fonts.bold, k.text);
+                c.para(text, &RECT { left: s(84), top: s(34), right: p.w - s(24), bottom: p.h - s(66) }, &self.fonts.bold, k.text);
                 let b = self.ask_buttons(p);
                 for i in 0..2 {
                     if i == 0 && !cancel {
@@ -4299,7 +4362,7 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(tr(if i == 1 { ok } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { 0x2a2114 } else { k.text }, CENTER);
+                    c.text(tr(if i == 1 { ok } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
         }
@@ -4330,5 +4393,19 @@ mod anim_tests {
         };
         assert!((run(6) - run(24)).abs() < 0.01);
         assert!(run(12) > 0.98);
+    }
+
+    #[test]
+    fn mau_nhan_duoc_lam_diu_va_chu_doc_ro() {
+        // Xanh lá tươi bão hoà phải dịu xuống rõ rệt, vẫn giữ sắc xanh.
+        let c = soften(0x53d400, false);
+        let (r, g, b) = (c >> 16 & 255, c >> 8 & 255, c & 255);
+        assert!(g > r && g > b, "vẫn là xanh: #{c:06x}");
+        assert!(g - r.min(b) < 90, "hết chói gắt: #{c:06x}");
+        // Chữ trên nền sáng là nâu đen, trên nền tối là kem.
+        assert_eq!(readable_on(0xf3efe6), 0x2a2114);
+        assert_eq!(readable_on(0x171512), 0xf7f3ea);
+        assert_eq!(readable_on(0x000000), 0xf7f3ea);
+        assert_eq!(readable_on(0xffffff), 0x2a2114);
     }
 }

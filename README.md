@@ -1,6 +1,27 @@
 <h1 align="center">Aura</h1>
 
-<p align="center"><b>Trình duyệt cá nhân nhẹ cho Windows 10/11, viết bằng Rust.</b></p>
+<p align="center"><b>Trình duyệt cá nhân nhẹ cho Windows 10/11, viết bằng Rust, giao diện tiếng Việt.</b></p>
+
+<p align="center">
+  <a href="https://github.com/uservkt2006/aura-browser/releases/latest/download/Aura-Setup.exe">
+    <img alt="Tải Aura cho Windows" src="https://img.shields.io/badge/T%E1%BA%A3i_Aura_cho_Windows-1.3.1-b98a44?style=for-the-badge">
+  </a>
+</p>
+
+### ⬇️ [Tải Aura cho Windows](https://github.com/uservkt2006/aura-browser/releases/latest/download/Aura-Setup.exe)
+
+Không cần quyền admin, có nút **Tùy chỉnh** chọn vị trí cài đặt. Bộ cài chưa ký số nên Windows
+SmartScreen có thể cảnh báo — chọn **More info → Run anyway** nếu bạn tin tưởng nguồn file.
+Aura tự kiểm tra bản mới trên GitHub và hỏi trước khi cài, không tự cài lặng.
+
+**Điểm nổi bật:** tab ngang gọn tối đa diện tích duyệt web · Aura Shields chặn quảng cáo/theo dõi
+(EasyList + EasyPrivacy + ABPVN) · tiện ích Chrome Web Store MV2/MV3 kèm side panel · đồng bộ
+Aura Sync mã hóa đầu-cuối · quản lý mật khẩu · lưu web thành ứng dụng desktop (PWA) · cá nhân hóa
+Aura Pearl với màu nền sáng/tối tùy chỉnh · gợi ý tìm kiếm Google khi gõ.
+
+Ảnh chụp màn hình (trang chủ, tùy biến giao diện, menu dấu trang, cài đặt) nằm ở
+[`docs/screenshots/`](docs/screenshots/) — trong kho GitHub ảnh được lưu dạng `.png.b64`
+(kênh đẩy hiện tại chỉ nhận text), giải mã base64 để xem; bản PNG gốc nằm trong gói mã nguồn trên Drive.
 
 Aura là trình duyệt cá nhân hóa: giao diện tiếng Việt, tab ngang gọn để tối đa diện tích duyệt web,
 hồ sơ riêng kèm proxy từng hồ sơ, gợi ý tìm kiếm Google khi gõ, Aura Shields chặn quảng cáo/theo dõi
@@ -8,16 +29,17 @@ hồ sơ riêng kèm proxy từng hồ sơ, gợi ý tìm kiếm Google khi gõ,
 tiện ích Chrome Web Store (MV2/MV3, side panel), đồng bộ Aura Sync mã hóa đầu-cuối, quản lý mật khẩu,
 chụp màn hình, danh sách đọc sau và nhóm tab. Trang web được dựng bằng Microsoft WebView2 (Chromium).
 
-Tính năng nổi bật (1.3.0):
+Tính năng nổi bật (1.3.1):
 
 - **Dấu trang kiểu Brave**: chuột phải vào dấu trang/thư mục trên thanh dấu trang và trình quản lý
   để mở, mở tất cả, mở cửa sổ mới/riêng tư/nhóm tab, sửa, cắt/sao chép/dán, xóa, thêm trang/thư mục,
   sắp xếp theo tên, hiện/ẩn thanh dấu trang. Chuột phải vào trang/tab để thêm dấu trang.
 - **Lưu web thành ứng dụng desktop (PWA)**: nút cài ứng dụng trên thanh địa chỉ khi trang có manifest,
   lối tắt Desktop + Start Menu mở cửa sổ ứng dụng tối giản, trang quản lý/gỡ ứng dụng, dùng chung dữ liệu hồ sơ.
-- **Cá nhân hóa giao diện Aura Pearl**: 18 màu chủ đạo + màu tùy chỉnh, hình nền chủ đề/chuyển sắc/ảnh riêng
-  (làm mờ, làm tối), mật độ, độ bo góc, cỡ chữ, sáng/tối/tự động theo lịch, tiện ích và bố cục tab mới,
-  xuất/nhập giao diện (`aura-theme.json`).
+- **Cá nhân hóa giao diện Aura Pearl**: 18 màu chủ đạo + màu tùy chỉnh, **màu nền riêng cho chế độ
+  sáng và tối** (nhập hex, chọn từ bảng màu, đặt lại mặc định; chữ tự đổi sáng/tối cho dễ đọc),
+  hình nền chủ đề/chuyển sắc/ảnh riêng (làm mờ, làm tối), mật độ, độ bo góc, cỡ chữ,
+  sáng/tối/tự động theo lịch, tiện ích và bố cục tab mới, xuất/nhập giao diện (`aura-theme.json`).
 - **Cài đặt đầy đủ**: xóa dữ liệu duyệt web theo khoảng thời gian và loại dữ liệu, hành vi khởi động,
   công cụ tìm kiếm tự thêm, thư mục tải xuống/hỏi nơi lưu, thu phóng trang mặc định, tăng tốc phần cứng,
   chạy nền ở khay hệ thống, đặt lại cài đặt, trình duyệt mặc định, nhập dấu trang/lịch sử từ Chrome/Brave/Edge.

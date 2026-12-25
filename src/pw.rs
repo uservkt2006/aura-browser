@@ -24,6 +24,8 @@ pub(super) const FORM_DELETE: u8 = 8;
 pub(super) const FORM_IMPORT_WARN: u8 = 9;
 pub(super) const FORM_STARTUP_URL: u8 = 10;
 pub(super) const FORM_ENGINE: u8 = 11;
+pub(super) const FORM_BG_LIGHT: u8 = 12;
+pub(super) const FORM_BG_DARK: u8 = 13;
 
 /// Đăng nhập vừa gửi, đang chờ đề nghị lưu. Mật khẩu chỉ nằm trong bộ nhớ
 /// cho tới khi người dùng bấm Lưu; bỏ qua là quên hẳn.
@@ -93,22 +95,25 @@ impl App {
 
     pub(super) fn toast(&mut self, text: String) {
         self.toast_text = text;
+        self.toast_born = Some(Instant::now());
         self.toast_until = Some(Instant::now() + Duration::from_millis(3600));
         unsafe {
-            SetTimer(Some(self.hwnd), 6, 3600, None);
-            // Cửa sổ nổi riêng để thông báo hiện trên cả trang web (WebView2
-            // là cửa sổ con che mọi thứ vẽ trên cửa sổ chính).
+            // Timer ngắn để toast trượt/mờ vào rồi mờ ra; toast_tick tự tắt.
+            SetTimer(Some(self.hwnd), 6, 16, None);
             if !self.toast_hwnd.is_invalid() {
                 let mut r = RECT::default();
                 let _ = GetClientRect(self.hwnd, &mut r);
                 let dc = GetDC(Some(self.hwnd));
                 let tw = Canvas::new(dc).text_width(&self.toast_text, &self.fonts.semi);
                 ReleaseDC(Some(self.hwnd), dc);
-                let w = (tw + self.s(52)).min(r.right - self.s(32)).max(self.s(160));
-                let h = self.s(44);
-                let mut p = POINT { x: (r.right - w) / 2, y: r.bottom - self.s(72) };
+                let w = (tw + self.s(56)).min(r.right - self.s(32)).max(self.s(160));
+                let h = self.s(46);
+                // Lề an toàn 28px từ đáy cửa sổ: không bao giờ sát/cụt mép.
+                let mut p = POINT { x: (r.right - w) / 2, y: r.bottom - h - self.s(28) };
                 let _ = ClientToScreen(self.hwnd, &mut p);
-                let _ = SetWindowPos(self.toast_hwnd, Some(HWND_TOP), p.x, p.y, w, h, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+                self.toast_rect = rect(p.x, p.y, w, h);
+                let _ = SetLayeredWindowAttributes(self.toast_hwnd, COLORREF(0), 0, LWA_ALPHA);
+                let _ = SetWindowPos(self.toast_hwnd, Some(HWND_TOP), p.x, p.y + self.s(12), w, h, SWP_NOACTIVATE | SWP_SHOWWINDOW);
                 let rgn = CreateRoundRectRgn(0, 0, w + 1, h + 1, h, h);
                 let _ = SetWindowRgn(self.toast_hwnd, Some(rgn), true);
                 let _ = InvalidateRect(Some(self.toast_hwnd), None, false);
@@ -122,20 +127,44 @@ impl App {
         let _ = unsafe { GetClientRect(self.toast_hwnd, &mut r) };
         let c = Canvas::new(dc);
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
-        c.fill(&r, 0x1a1712);
-        c.round(&rect(s(20), r.bottom - s(8), s(30), s(3)), s(2), op(self.ac()));
-        c.text(&self.toast_text, &inset(&r, s(16)), &self.fonts.semi, 0xf3efe6, CENTER);
+        let k = self.col();
+        // Nền than ấm Pearl, viền mảnh màu nhấn đã làm dịu, chữ kem.
+        c.fill(&r, 0x211d17);
+        c.ring(&inset(&r, 1), s(22), 1, op(lerp(0x211d17, self.ac(), 0.55)), op(lerp(0x211d17, self.ac(), 0.55)));
+        c.round(&rect(s(22), r.bottom - s(9), s(30), s(3)), s(2), op(self.ac()));
+        let _ = k;
+        c.text(&self.toast_text, &RECT { left: s(24), top: 0, right: r.right - s(24), bottom: r.bottom - s(4) }, &self.fonts.semi, 0xf3efe6, CENTER);
     }
 
     pub(super) fn toast_tick(&mut self) {
-        if self.toast_until.is_some_and(|t| t <= Instant::now()) {
+        let Some(until) = self.toast_until else { return };
+        let now = Instant::now();
+        if until <= now {
             self.toast_until = None;
+            self.toast_born = None;
             self.toast_text.clear();
             unsafe {
                 let _ = KillTimer(Some(self.hwnd), 6);
                 if !self.toast_hwnd.is_invalid() {
                     let _ = ShowWindow(self.toast_hwnd, SW_HIDE);
                 }
+            }
+            return;
+        }
+        // Trượt lên 12px + mờ vào 220ms, mờ ra 300ms cuối.
+        let born = self.toast_born.unwrap_or(now);
+        let age = now.duration_since(born).as_secs_f32();
+        let left = until.duration_since(now).as_secs_f32();
+        let fade_in = (age / 0.22).clamp(0.0, 1.0);
+        let fade_out = (left / 0.30).clamp(0.0, 1.0);
+        let e = ui::ease_out(fade_in.min(fade_out));
+        let r = self.toast_rect;
+        if !self.toast_hwnd.is_invalid() && r.right > r.left {
+            unsafe {
+                let _ = SetLayeredWindowAttributes(self.toast_hwnd, COLORREF(0), (e * 255.0) as u8, LWA_ALPHA);
+                let dy = (self.s(12) as f32 * (1.0 - ui::ease_out(fade_in))) as i32;
+                let _ = SetWindowPos(self.toast_hwnd, Some(HWND_TOP), r.left, r.top + dy,
+                    r.right - r.left, r.bottom - r.top, SWP_NOACTIVATE | SWP_SHOWWINDOW);
             }
         }
     }
@@ -649,6 +678,26 @@ impl App {
                     } else {
                         self.modals.push(Modal::Msg("Tên và địa chỉ tìm kiếm (https://…{}…) chưa hợp lệ.".into()));
                     }
+                }
+            }
+            FORM_BG_LIGHT | FORM_BG_DARK => {
+                let dark = code == FORM_BG_DARK;
+                match button {
+                    1 => {
+                        let cur = parse_hex_color(&get(0)).unwrap_or(if dark { 0x171512 } else { 0xe9e4d8 });
+                        if let Some(c) = self.choose_color(cur) {
+                            self.set_custom_bg(dark, Some(c));
+                            self.toast(format!("Đã đổi màu nền {} thành #{:06X}.", if dark { "tối" } else { "sáng" }, c));
+                        }
+                    }
+                    2 => match parse_hex_color(&get(0)) {
+                        Some(c) => {
+                            self.set_custom_bg(dark, Some(c));
+                            self.toast(format!("Đã đổi màu nền {} thành #{:06X}.", if dark { "tối" } else { "sáng" }, c));
+                        }
+                        None => self.modals.push(Modal::Msg("Mã màu chưa đúng. Nhập dạng #RRGGBB, ví dụ #E9E4D8.".into())),
+                    },
+                    _ => {}
                 }
             }
             _ => {}

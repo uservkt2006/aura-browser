@@ -1363,7 +1363,7 @@ impl App {
             c.round(&r, s(17), op(lerp(k.hover, self.ac(), g * 0.35)));
             c.round(&inset(&r, 1), s(16), op(lerp(lerp(k.field, k.hover, 0.5), k.hover, g)));
         }
-        let fg = if sel { 0x2a2114 } else { lerp(k.dim, k.text, g) };
+        let fg = if sel { self.on_ac() } else { lerp(k.dim, k.text, g) };
         c.text(label, &r, &self.fonts.semi, fg, CENTER);
         self.hits.push((r, hit));
         w

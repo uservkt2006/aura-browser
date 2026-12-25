@@ -173,6 +173,12 @@ pub struct Settings {
     /// Khi khác 0 và `accent` >= số màu có sẵn, màu này thắng.
     #[serde(default)]
     pub custom_accent: u32,
+    /// Màu nền giao diện tùy chỉnh cho chế độ sáng/tối (0xRRGGBB + bit 24
+    /// đánh dấu đã chọn, để cả màu đen #000000 cũng dùng được); 0 = Aura Pearl.
+    #[serde(default)]
+    pub custom_bg_light: u32,
+    #[serde(default)]
+    pub custom_bg_dark: u32,
     /// Mật độ giao diện: 0 gọn, 1 vừa (mặc định), 2 thoáng.
     #[serde(default = "default_one_u8")]
     pub density: u8,
@@ -323,6 +329,8 @@ impl Default for Settings {
             pw_autofill: true,
             pw_sync: false,
             custom_accent: 0,
+            custom_bg_light: 0,
+            custom_bg_dark: 0,
             density: 1,
             corner: 1,
             font_scale: 1,

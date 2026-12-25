@@ -510,6 +510,36 @@ fn colors_tint(tint: u32, dark: bool) -> Colors {
         Colors { bar: m(0xe9e4d8, 0.03), field: m(0xfaf7f0, 0.02), text: 0x24211b, dim: m(0x71695b, 0.05), hover: m(0xddd5c6, 0.05), page: m(0xf1ece1, 0.02) }
     }
 }
+
+/// Bảng màu suy từ màu nền người dùng chọn: thanh tab/công cụ dùng đúng màu
+/// đã chọn, trang/cài đặt lệch nhẹ, ô nhập và hover nổi lên vừa đủ, chữ tự
+/// đổi sáng/tối theo độ tương phản thật của màu nền.
+fn colors_bg(bg: u32) -> Colors {
+    let bg = bg & 0xffffff;
+    let text = ui::readable_on(bg);
+    let light = ui::luminance(bg) > 0.42;
+    let lift = if light { 0xffffff } else { 0xffffff };
+    let sink = if light { 0x2a2114 } else { 0x000000 };
+    Colors {
+        bar: bg,
+        field: ui::lerp(bg, lift, if light { 0.58 } else { 0.13 }),
+        text,
+        dim: ui::lerp(bg, text, 0.62),
+        hover: ui::lerp(bg, if light { sink } else { lift }, if light { 0.10 } else { 0.18 }),
+        page: ui::lerp(bg, if light { lift } else { sink }, if light { 0.34 } else { 0.28 }),
+    }
+}
+
+/// Phân tích mã màu hex người dùng nhập: #RRGGBB, RRGGBB hoặc #RGB.
+pub(super) fn parse_hex_color(raw: &str) -> Option<u32> {
+    let h = raw.trim().trim_start_matches('#');
+    let full = match h.len() {
+        6 => h.to_string(),
+        3 => h.chars().flat_map(|c| [c, c]).collect(),
+        _ => return None,
+    };
+    u32::from_str_radix(&full, 16).ok().map(|v| v & 0xffffff)
+}
 /// Tinggi kartu pemberitahuan di bawah toolbar.
 const NOTICE: i32 = 66;
 
@@ -736,6 +766,8 @@ pub struct App {
     shot_for_region: bool,
     /// Thông báo nổi tự đóng lúc này.
     toast_until: Option<Instant>,
+    toast_born: Option<Instant>,
+    toast_rect: RECT,
     toast_text: String,
     /// Cửa sổ nổi cho thông báo (hiện trên cả WebView2).
     toast_hwnd: HWND,
@@ -1037,6 +1069,8 @@ impl App {
             shot_host: String::new(),
             shot_for_region: false,
             toast_until: None,
+            toast_born: None,
+            toast_rect: RECT::default(),
             toast_text: String::new(),
             toast_hwnd: HWND(std::ptr::null_mut()),
             tab_dragged: false,
@@ -1080,7 +1114,7 @@ impl App {
         unsafe {
             let inst = HINSTANCE(GetWindowLongPtrW(hwnd, GWLP_HINSTANCE) as *mut core::ffi::c_void);
             if let Ok(t) = CreateWindowExW(
-                WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TRANSPARENT,
+                WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TRANSPARENT | WS_EX_LAYERED,
                 w!("AuraToast"),
                 None,
                 WS_POPUP,
@@ -1230,11 +1264,20 @@ impl App {
         ((base as f32 * f) as i32).max(2)
     }
     fn col(&self) -> Colors {
+        let bg = if self.dark { self.set.custom_bg_dark } else { self.set.custom_bg_light };
+        if bg & 0x0100_0000 != 0 {
+            return colors_bg(bg);
+        }
         if self.set.accent >= ui::THEMES.len() && self.set.custom_accent != 0 {
             colors_tint(self.set.custom_accent, self.dark)
         } else {
             colors(self.set.accent, self.dark)
         }
+    }
+    /// Màu nền tùy chỉnh đang lưu cho một chế độ (None = mặc định Pearl).
+    pub(super) fn custom_bg(&self, dark: bool) -> Option<u32> {
+        let v = if dark { self.set.custom_bg_dark } else { self.set.custom_bg_light };
+        (v & 0x0100_0000 != 0).then_some(v & 0xffffff)
     }
     /// Pasang tema gelap/terang sesuai pengaturan atau Windows.
     fn apply_mode(&mut self) {
@@ -1286,7 +1329,7 @@ impl App {
     }
     fn set_edit_font(&self) {
         unsafe {
-            SendMessageW(self.edit, WM_SETFONT, Some(WPARAM(self.fonts.bold.0 .0 as usize)), Some(LPARAM(1)));
+            SendMessageW(self.edit, WM_SETFONT, Some(WPARAM(self.fonts.ui.0 .0 as usize)), Some(LPARAM(1)));
         }
     }
     fn index(&self, id: u64) -> Option<usize> {
@@ -1308,7 +1351,7 @@ impl App {
         } else if self.app_mode.is_some() {
             self.s(44)
         } else {
-            self.s(88) - self.lift() + if self.bar_on() { self.s(32) } else { 0 } + if self.news.is_some() { self.s(NOTICE) } else { 0 }
+            self.s(92) - self.lift() + if self.bar_on() { self.s(34) } else { 0 } + if self.news.is_some() { self.s(NOTICE) } else { 0 }
         }
     }
 
@@ -2074,26 +2117,61 @@ impl App {
         !self.apps.iter().any(|a| a.url == start || a.url == t.url)
     }
 
-    /// Chọn màu chủ đạo tùy chỉnh bằng hộp màu của Windows.
-    fn pick_custom_color(&mut self) {
+    /// Hộp chọn màu của Windows với 16 màu mẫu Aura Pearl sẵn trong palette.
+    fn choose_color(&self, cur: u32) -> Option<u32> {
         use windows::Win32::UI::Controls::Dialogs::{ChooseColorW, CHOOSECOLORW, CC_FULLOPEN, CC_RGBINIT};
-        let cur = if self.set.custom_accent != 0 { self.set.custom_accent } else { self.ac() };
-        let mut custom = [0u32; 16];
+        let to_ref = |c: u32| COLORREF((c & 0xff) << 16 | (c & 0xff00) | (c >> 16 & 0xff));
+        let presets = [
+            0xf3efe6, 0xe9e4d8, 0xdfe8dd, 0xdbe7ee, 0xf0dfd3, 0xe8dff0, 0xf7f3ea, 0xffffff,
+            0x171512, 0x1d2420, 0x1a2230, 0x2a2114, 0x241c2e, 0x10201c, 0x2e2a24, 0x000000,
+        ];
+        let mut custom: [COLORREF; 16] = presets.map(to_ref);
         let mut cc = CHOOSECOLORW {
             lStructSize: size_of::<CHOOSECOLORW>() as u32,
             hwndOwner: self.hwnd,
-            rgbResult: COLORREF((cur & 0xff) << 16 | (cur & 0xff00) | (cur >> 16 & 0xff)),
-            lpCustColors: custom.as_mut_ptr() as *mut COLORREF,
+            rgbResult: to_ref(cur & 0xffffff),
+            lpCustColors: custom.as_mut_ptr(),
             Flags: CC_RGBINIT | CC_FULLOPEN,
             ..Default::default()
         };
         if unsafe { ChooseColorW(&mut cc) }.as_bool() {
             let v = cc.rgbResult.0;
-            self.set.custom_accent = (v & 0xff) << 16 | (v & 0xff00) | (v >> 16 & 0xff);
+            Some((v & 0xff) << 16 | (v & 0xff00) | (v >> 16 & 0xff))
+        } else {
+            None
+        }
+    }
+
+    /// Chọn màu chủ đạo tùy chỉnh bằng hộp màu của Windows.
+    fn pick_custom_color(&mut self) {
+        let cur = if self.set.custom_accent != 0 { self.set.custom_accent } else { self.ac() };
+        if let Some(c) = self.choose_color(cur) {
+            self.set.custom_accent = c;
             self.set.accent = ui::THEMES.len();
             self.apply_mode();
             self.save_settings();
         }
+    }
+
+    /// Áp màu nền tùy chỉnh cho chế độ sáng (dark=false) hoặc tối.
+    pub(super) fn set_custom_bg(&mut self, dark: bool, color: Option<u32>) {
+        let v = color.map_or(0, |c| 0x0100_0000 | (c & 0xffffff));
+        if dark { self.set.custom_bg_dark = v; } else { self.set.custom_bg_light = v; }
+        self.wall = None;
+        self.apply_mode();
+        self.save_settings();
+    }
+
+    /// Mở hộp nhập mã hex + chọn màu cho màu nền một chế độ.
+    pub(super) fn open_bg_form(&mut self, dark: bool) {
+        let cur = self.custom_bg(dark).unwrap_or(if dark { 0x171512 } else { 0xe9e4d8 });
+        self.open_form(
+            if dark { pw::FORM_BG_DARK } else { pw::FORM_BG_LIGHT },
+            if dark { "Màu nền tối".into() } else { "Màu nền sáng".into() },
+            "Nhập mã hex (ví dụ #E9E4D8) rồi bấm Áp dụng, hoặc bấm Chọn màu để mở bảng màu có sẵn màu mẫu Aura Pearl. Chữ tự đổi sáng/tối cho dễ đọc.".into(),
+            vec![("Mã màu hex".into(), format!("#{:06X}", cur), false)],
+            vec!["Hủy", "Chọn màu", "Áp dụng"],
+        );
     }
 
     /// Xóa dữ liệu duyệt web theo hộp thoại: khoảng thời gian + từng mục.
@@ -2155,6 +2233,8 @@ impl App {
             "aura_theme": 1,
             "accent": self.set.accent,
             "custom_accent": self.set.custom_accent,
+            "custom_bg_light": self.set.custom_bg_light,
+            "custom_bg_dark": self.set.custom_bg_dark,
             "mode": self.set.mode,
             "wallpaper": self.set.wallpaper,
             "density": self.set.density,
@@ -2193,6 +2273,8 @@ impl App {
         let num = |k: &str| v.get(k).and_then(|x| x.as_u64());
         if let Some(n) = num("accent") { self.set.accent = (n as usize).min(ui::THEMES.len()); }
         if let Some(n) = num("custom_accent") { self.set.custom_accent = n as u32; }
+        if let Some(n) = num("custom_bg_light") { self.set.custom_bg_light = n as u32 & 0x01ff_ffff; }
+        if let Some(n) = num("custom_bg_dark") { self.set.custom_bg_dark = n as u32 & 0x01ff_ffff; }
         if let Some(n) = num("mode") { self.set.mode = (n as u8).min(2); }
         if let Some(w) = v.get("wallpaper").and_then(|x| x.as_str()) {
             if w.starts_with("tema:") || w == "grad" {
@@ -3667,12 +3749,13 @@ impl App {
             let oh = o.bottom - o.top;
             let _ = SetWindowPos(self.edit, None, x, o.top, w.max(0), oh, SWP_NOZORDER | SWP_NOACTIVATE);
             let dc = GetDC(Some(self.edit));
-            let old = SelectObject(dc, self.fonts.bold.0.into());
+            let old = SelectObject(dc, self.fonts.ui.0.into());
             let mut tm = TEXTMETRICW::default();
             let _ = GetTextMetricsW(dc, &mut tm);
             SelectObject(dc, old);
             ReleaseDC(Some(self.edit), dc);
-            let inset = ((oh - tm.tmHeight) / 2).max(0);
+            // +2 quang học: ascent của Be Vietnam Pro làm chữ trông cao hơn tâm hình học.
+            let inset = ((oh - tm.tmHeight) / 2 + self.s(2)).clamp(0, (oh - self.s(12)).max(0));
             let fr = RECT { left: 0, top: inset, right: w.max(0), bottom: oh - inset };
             SendMessageW(self.edit, 0x00B3 /* EM_SETRECT */, None, Some(LPARAM(&fr as *const _ as isize)));
             let want = !self.bar_hidden() && self.app_mode.is_none();
@@ -4601,5 +4684,24 @@ mod tests {
         assert_eq!(merge_google(vec![], "x", &many).len(), 9);
         assert_eq!(zoom_host("https://WWW.Example.com/a").as_deref(), Some("www.example.com"));
         assert_eq!(zoom_host("aura://home"), None);
+    }
+
+    #[test]
+    fn mau_nen_tuy_chinh() {
+        assert_eq!(parse_hex_color("#E9E4D8"), Some(0xe9e4d8));
+        assert_eq!(parse_hex_color("171512"), Some(0x171512));
+        assert_eq!(parse_hex_color("#abc"), Some(0xaabbcc));
+        assert_eq!(parse_hex_color("#000000"), Some(0));
+        assert_eq!(parse_hex_color("xanh"), None);
+        assert_eq!(parse_hex_color("#12345"), None);
+        // Nền sáng: chữ tối; nền tối/đen: chữ kem; thanh dùng đúng màu chọn.
+        let light = colors_bg(0xdfe8dd);
+        assert_eq!(light.bar, 0xdfe8dd);
+        assert_eq!(light.text, 0x2a2114);
+        let dark = colors_bg(0x10201c);
+        assert_eq!(dark.bar, 0x10201c);
+        assert_eq!(dark.text, 0xf7f3ea);
+        assert_eq!(colors_bg(0).text, 0xf7f3ea);
+        assert_eq!(colors_bg(0xffffff).text, 0x2a2114);
     }
 }
