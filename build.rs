@@ -1,28 +1,28 @@
 fn main() {
-    // Client ID Google (opsional) ditanam bila google.json ada di folder ini.
+    // Client ID Google (tùy chọn) nhúng khi có google.json trong thư mục này.
     println!("cargo:rerun-if-changed=google.json");
     let out = std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join("google.json");
     std::fs::write(out, std::fs::read("google.json").unwrap_or_default()).unwrap();
     println!("cargo:rerun-if-changed=assets/aura.ico");
     let mut res = winresource::WindowsResource::new();
     res.set_icon("assets/aura.ico");
-    // Metadata PE lengkap: peramban antivirus lebih jarang salah-tandai berkas yang
-    // identitasnya jelas (nama perusahaan, hak cipta, versi) ketimbang berkas kosong.
+    // Metadata PE đầy đủ: phần mềm diệt virus ít gắn cờ nhầm tệp có
+    // danh tính rõ ràng (tên công ty, bản quyền, phiên bản) hơn tệp trống.
     res.set("ProductName", "Aura");
     res.set("FileDescription", "Aura Browser");
     res.set("CompanyName", "Võ Khắc Tâm");
     res.set("LegalCopyright", "Copyright (C) 2026 Võ Khắc Tâm. Dựa trên mã nguồn mở Madify của madriztra, giấy phép MIT.");
     res.set("OriginalFilename", "Aura.exe");
-    // Manifest aplikasi: asInvoker (tanpa minta admin) + daftar OS yang didukung.
-    // Tidak menyetel dpiAware di sini; DPI tetap diatur lewat kode (main.rs) agar
-    // perilaku penskalaan tidak berubah.
+    // Manifest ứng dụng: asInvoker (không xin quyền admin) + danh sách OS hỗ trợ.
+    // Không đặt dpiAware ở đây; DPI vẫn chỉnh bằng mã (main.rs) để
+    // hành vi thu phóng không đổi.
     res.set_manifest(MANIFEST);
-    res.compile().expect("gagal menanam resource ke exe");
+    res.compile().expect("không nhúng được resource vào exe");
 }
 
 const MANIFEST: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity type="win32" name="Aura.Browser" version="1.3.2.0" processorArchitecture="*"/>
+  <assemblyIdentity type="win32" name="Aura.Browser" version="1.4.0.0" processorArchitecture="*"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges>
     <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
   </requestedPrivileges></security></trustInfo>
