@@ -8,8 +8,8 @@ fn main() {
     res.set("CompanyName", "Võ Khắc Tâm");
     res.set("LegalCopyright", "Copyright (C) 2026 Võ Khắc Tâm. Dựa trên mã nguồn mở Madify của madriztra, giấy phép MIT.");
     res.set("OriginalFilename", "Aura-Setup.exe");
-    // Tanpa manifest ini Windows menebak "setup" butuh hak admin; Aura dipasang per pengguna.
-    // Daftar supportedOS juga menguatkan identitas berkas supaya tak gampang salah-tandai.
+    // Không có manifest này Windows đoán "setup" cần quyền admin; Aura cài theo người dùng.
+    // Danh sách supportedOS cũng củng cố danh tính tệp để ít bị gắn cờ nhầm.
     res.set_manifest(
         r#"<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
 <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges>
@@ -22,5 +22,5 @@ fn main() {
 <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
 </application></compatibility></assembly>"#,
     );
-    res.compile().expect("gagal menanam resource ke exe");
+    res.compile().expect("không nhúng được resource vào exe");
 }

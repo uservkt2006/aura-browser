@@ -1,5 +1,5 @@
-//! Installer dan uninstaller Aura. Satu exe, tampilannya digambar sendiri dengan tema bawaan (Api).
-//! Lava di latar mengikuti kemajuan: menyala saat memasang, padam saat mencopot.
+//! Trình cài đặt và gỡ cài đặt Aura. Một exe, giao diện tự vẽ với chủ đề mặc định (Api).
+//! Lava ở nền theo tiến độ: sáng lên khi cài đặt, tắt đi khi gỡ bỏ.
 #![windows_subsystem = "windows"]
 #![allow(dead_code)]
 
@@ -58,12 +58,12 @@ struct Setup {
     opts: [bool; 2],
     born: Instant,
     since: Instant,
-    /// Kemajuan nyata, dan nilai yang sedang ditampilkan (mengejar dengan halus).
+    /// Tiến độ thực và giá trị đang hiển thị (đuổi theo một cách mượt mà).
     goal: f32,
     shown: f32,
     end: Option<Result<PathBuf, String>>,
     exe: Option<PathBuf>,
-    /// Versi yang sudah terpasang, dan perbandingannya dengan versi di installer ini.
+    /// Phiên bản đã cài và so sánh của nó với phiên bản trong trình cài đặt này.
     old: Option<(String, std::cmp::Ordering)>,
     rx: Receiver<Note>,
     tx: std::sync::mpsc::Sender<Note>,
@@ -129,7 +129,7 @@ impl Setup {
         let _ = unsafe { PostMessageW(Some(self.hwnd), WM_CLOSE, WPARAM(0), LPARAM(0)) };
     }
 
-    /// Satu langkah: terima kabar dari pekerja, geser angka yang tampil.
+    /// Một bước: nhận tin từ tiến trình làm việc, dịch con số hiển thị.
     fn tick(&mut self) {
         while let Ok(n) = self.rx.try_recv() {
             match n {
@@ -202,7 +202,7 @@ impl Setup {
         self.hits.push((r, hit));
     }
 
-    /// Pilihan centang dalam pil gelap, terpusat di `cx`.
+    /// Lựa chọn đánh dấu trong viên thuốc tối, căn giữa tại `cx`.
     fn check(&mut self, c: &Canvas, x: i32, y: i32, w: i32, text: &str, i: usize) {
         let s = |v: i32| v * self.dpi / 96;
         let r = rect(x, y, w, s(40));
@@ -226,11 +226,11 @@ impl Setup {
         let w = s(560);
         let r = rect(cx - w / 2, y, w, s(44));
         c.round(&r, s(22), 0xb0 << 24 | 0x160e20);
-        c.text(tr("Vị trí cài đặt"), &rect(r.left + s(18), r.top + s(4), w - s(170), s(18)), &self.ui, SOFT, LEFT);
+        c.text(tr("Install location"), &rect(r.left + s(18), r.top + s(4), w - s(170), s(18)), &self.ui, SOFT, LEFT);
         let path = self.install_dir.display().to_string();
         c.text(&path, &rect(r.left + s(18), r.top + s(22), w - s(170), s(20)), &self.bold, WHITE, LEFT);
-        let bw = c.text_width(tr("Tùy chỉnh"), &self.bold) + s(44);
-        self.pill(c, rect(r.right - bw - s(8), r.top + s(6), bw, s(32)), tr("Tùy chỉnh"), Hit::Browse, false);
+        let bw = c.text_width(tr("Customize"), &self.bold) + s(44);
+        self.pill(c, rect(r.right - bw - s(8), r.top + s(6), bw, s(32)), tr("Customize"), Hit::Browse, false);
     }
 
     fn paint(&mut self, dc: HDC) {
@@ -244,7 +244,7 @@ impl Setup {
         self.hits.clear();
         let t = self.born.elapsed().as_secs_f32();
 
-        // latar: gunung dengan tinggi lava sesuai kemajuan
+        // nền: núi với chiều cao lava theo tiến độ
         let heat = match (self.mode, &self.page) {
             (Mode::Remove, Page::Ready | Page::Failed(_)) => 0.7,
             (Mode::Remove, Page::Working) => 0.7 * (1.0 - self.shown),
@@ -260,7 +260,7 @@ impl Setup {
         }
         c.shade(&all, ((230.0 - 120.0 * ease(t / 0.9)) as u32) << 24 | 0x0c0714);
 
-        // percikan bara; makin panas makin banyak
+        // tia lửa than; càng nóng càng nhiều
         let sparks = 14 + (heat * 46.0) as u32;
         for n in 0..sparks {
             let r = |k: u32| ((n * 7919 + k * 104_729) % 1000) as f32 / 1000.0;
@@ -271,7 +271,7 @@ impl Setup {
             c.round(&rect(x as i32, (h as f32 * (1.05 - life * 1.1)) as i32, d, d), d / 2, a << 24 | mix(RED, GOLD, r(7)));
         }
 
-        // logo dengan cincin kemajuan
+        // logo với vòng tiến độ
         let (cx, cy) = (w / 2, s(168));
         let grow_in = bounce((t - 0.1) / 0.7);
         if t > 0.1 {
@@ -293,7 +293,7 @@ impl Setup {
                 c.arc(&ring, s(6), GOLD, -90.0, 360.0 * part);
             }
             if self.page == Page::Done {
-                // gelombang cahaya saat selesai
+                // sóng ánh sáng khi hoàn tất
                 let p = self.since.elapsed().as_secs_f32() / 1.1;
                 if p < 1.0 {
                     let r = r + (s(260) as f32 * ease(p)) as i32;
@@ -302,35 +302,35 @@ impl Setup {
             }
         }
 
-        // tulisan
+        // chữ viết
         let gone = self.mode == Mode::Remove;
         let (title, sub): (&str, String) = match (&self.page, self.mode) {
-            (Page::Ready, Mode::Remove) => (tr("Copot Aura"), tr("Aplikasi dan pintasannya akan dihapus dari komputer ini").into()),
+            (Page::Ready, Mode::Remove) => (tr("Uninstall Aura"), tr("The app and its shortcuts will be removed from this computer").into()),
             (Page::Ready, _) => match &self.old {
-                None => (tr("Pasang Aura"), tr("Browser ringan yang ditulis dengan Rust").into()),
+                None => (tr("Install Aura"), tr("A light browser written in Rust").into()),
                 Some((v, o)) => {
                     let new = env!("CARGO_PKG_VERSION");
                     let v: &str = if v.is_empty() { "?" } else { v };
                     match o {
-                        Less => (tr("Perbarui Aura"), lang::trf("Versi {} terpasang, versi {} siap dipasang", &[&v, &new])),
-                        Equal => (tr("Aura sudah terpasang"), lang::trf("Versi {}, sama dengan installer ini", &[&v])),
-                        Greater => (tr("Aura sudah terpasang"), lang::trf("Versi {} lebih baru dari installer ini ({})", &[&v, &new])),
+                        Less => (tr("Update Aura"), lang::trf("Version {} is installed, version {} is ready", &[&v, &new])),
+                        Equal => (tr("Aura is already installed"), lang::trf("Version {}, the same as this installer", &[&v])),
+                        Greater => (tr("Aura is already installed"), lang::trf("Version {} is newer than this installer ({})", &[&v, &new])),
                     }
                 }
             },
-            (Page::Working, Mode::Remove) => (tr("Memadamkan api…"), format!("{:.0}%", self.shown * 100.0)),
-            (Page::Working, Mode::Update) => (tr("Memperbarui Aura…"), format!("{:.0}%", self.shown * 100.0)),
-            (Page::Working, _) if self.old.is_some() => (tr("Memperbarui Aura…"), format!("{:.0}%", self.shown * 100.0)),
-            (Page::Working, _) => (tr("Menyalakan api…"), format!("{:.0}%", self.shown * 100.0)),
+            (Page::Working, Mode::Remove) => (tr("Putting out the fire…"), format!("{:.0}%", self.shown * 100.0)),
+            (Page::Working, Mode::Update) => (tr("Updating Aura…"), format!("{:.0}%", self.shown * 100.0)),
+            (Page::Working, _) if self.old.is_some() => (tr("Updating Aura…"), format!("{:.0}%", self.shown * 100.0)),
+            (Page::Working, _) => (tr("Lighting the fire…"), format!("{:.0}%", self.shown * 100.0)),
             (Page::Done, Mode::Remove) => (
-                tr("Aura sudah dicopot"),
-                if self.opts[0] { tr("Terima kasih sudah memakai Aura") } else { tr("Data kamu tetap disimpan di komputer ini") }.into(),
+                tr("Aura was removed"),
+                if self.opts[0] { tr("Thank you for using Aura") } else { tr("Your data is still kept on this computer") }.into(),
             ),
             (Page::Done, _) => (
-                tr("Aura siap dipakai"),
-                if work::has_webview() { tr("Selamat menjelajah") } else { tr("Perlu WebView2 Runtime dari Microsoft untuk membuka situs") }.into(),
+                tr("Aura is ready"),
+                if work::has_webview() { tr("Enjoy browsing") } else { tr("Opening websites needs Microsoft's WebView2 Runtime") }.into(),
             ),
-            (Page::Failed(e), _) => (if gone { tr("Pencopotan gagal") } else { tr("Pemasangan gagal") }, tr(e).into()),
+            (Page::Failed(e), _) => (if gone { tr("The uninstall failed") } else { tr("The installation failed") }, tr(e).into()),
         };
         let p = ease((t - 0.35) / 0.6);
         let dy = (s(22) as f32 * (1.0 - p)) as i32;
@@ -340,49 +340,49 @@ impl Setup {
             c.text(&sub, &rect(s(20), s(330) + dy, w - s(40), s(28)), f, mix(0x1a1020, SOFT, p), CENTER);
         }
 
-        // pilihan dan tombol
+        // lựa chọn và nút
         if p > 0.4 {
             match (&self.page, self.mode) {
                 (Page::Ready, Mode::Remove) => {
-                    let text = tr("Hapus juga bookmark, riwayat, dan pengaturan");
+                    let text = tr("Also delete bookmarks, history, and settings");
                     let ow = c.text_width(text, &self.ui) + s(60);
                     self.check(&c, cx - ow / 2, s(374), ow, text, 0);
-                    self.pill(&c, rect(cx - s(206), s(440), s(200), s(48)), tr("Copot"), Hit::Go, true);
-                    self.pill(&c, rect(cx + s(6), s(440), s(200), s(48)), tr("Tidak jadi"), Hit::Cancel, false);
+                    self.pill(&c, rect(cx - s(206), s(440), s(200), s(48)), tr("Uninstall"), Hit::Go, true);
+                    self.pill(&c, rect(cx + s(6), s(440), s(200), s(48)), tr("Keep Aura"), Hit::Cancel, false);
                 }
                 (Page::Ready, _) if self.old.is_some() => {
-                    // Sudah terpasang: perbarui bila lebih lama, selain itu cukup dibuka.
+                    // Đã cài: cập nhật nếu cũ hơn, ngoài ra chỉ cần mở.
                     let less = matches!(self.old, Some((_, Less)));
                     let newer = matches!(self.old, Some((_, Greater)));
                     self.location_row(&c, cx, s(366));
                     let (go, open) = (rect(cx - s(206), s(430), s(200), s(48)), rect(cx + s(6), s(430), s(200), s(48)));
                     if newer {
-                        self.pill(&c, rect(cx - s(110), s(430), s(220), s(48)), tr("Buka Aura"), Hit::Open, true);
+                        self.pill(&c, rect(cx - s(110), s(430), s(220), s(48)), tr("Open Aura"), Hit::Open, true);
                     } else if less {
-                        self.pill(&c, go, tr("Perbarui"), Hit::Go, true);
-                        self.pill(&c, open, tr("Buka Aura"), Hit::Open, false);
+                        self.pill(&c, go, tr("Update"), Hit::Go, true);
+                        self.pill(&c, open, tr("Open Aura"), Hit::Open, false);
                     } else {
-                        self.pill(&c, go, tr("Buka Aura"), Hit::Open, true);
-                        self.pill(&c, open, tr("Pasang ulang"), Hit::Go, false);
+                        self.pill(&c, go, tr("Open Aura"), Hit::Open, true);
+                        self.pill(&c, open, tr("Reinstall"), Hit::Go, false);
                     }
                 }
                 (Page::Ready, _) => {
                     self.location_row(&c, cx, s(366));
-                    let (a, b) = (tr("Pintasan di desktop"), tr("Pintasan di menu Start"));
+                    let (a, b) = (tr("Desktop shortcut"), tr("Start menu shortcut"));
                     let (aw, bw) = (c.text_width(a, &self.ui) + s(60), c.text_width(b, &self.ui) + s(60));
                     let x = cx - (aw + bw + s(12)) / 2;
                     self.check(&c, x, s(420), aw, a, 0);
                     self.check(&c, x + aw + s(12), s(420), bw, b, 1);
-                    self.pill(&c, rect(cx - s(110), s(472), s(220), s(44)), tr("Pasang sekarang"), Hit::Go, true);
+                    self.pill(&c, rect(cx - s(110), s(472), s(220), s(44)), tr("Install now"), Hit::Go, true);
                 }
-                (Page::Done, Mode::Remove) => self.pill(&c, rect(cx - s(100), s(420), s(200), s(48)), tr("Tutup"), Hit::Go, true),
-                (Page::Done, _) => self.pill(&c, rect(cx - s(110), s(420), s(220), s(48)), tr("Buka Aura"), Hit::Go, true),
-                (Page::Failed(_), _) => self.pill(&c, rect(cx - s(100), s(420), s(200), s(48)), tr("Coba lagi"), Hit::Go, true),
+                (Page::Done, Mode::Remove) => self.pill(&c, rect(cx - s(100), s(420), s(200), s(48)), tr("Close"), Hit::Go, true),
+                (Page::Done, _) => self.pill(&c, rect(cx - s(110), s(420), s(220), s(48)), tr("Open Aura"), Hit::Go, true),
+                (Page::Failed(_), _) => self.pill(&c, rect(cx - s(100), s(420), s(200), s(48)), tr("Try again"), Hit::Go, true),
                 _ => {}
             }
         }
 
-        // pilihan bahasa di kiri atas, tombol tutup di kanan atas
+        // lựa chọn ngôn ngữ ở trái trên, nút đóng ở phải trên
         if self.page == Page::Ready {
             let mut x = s(20);
             for (i, (name, _)) in lang::LANGS.iter().enumerate() {
@@ -448,7 +448,7 @@ extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT
             }),
             WM_MOUSELEAVE => with(|s| s.hover = None),
             WM_LBUTTONDOWN => {
-                // Area kosong menggeser jendela.
+                // Vùng trống kéo cửa sổ.
                 let mut empty = false;
                 with(|s| empty = s.at(x, y).is_none());
                 if empty {
@@ -470,7 +470,7 @@ extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT
                 _ => {}
             }),
             WM_CLOSE => {
-                // Pekerjaan yang sedang berjalan tidak dipotong di tengah.
+                // Công việc đang chạy không bị cắt ngang giữa chừng.
                 let mut busy = false;
                 with(|s| busy = s.page == Page::Working);
                 if !busy {
@@ -484,7 +484,7 @@ extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT
     LRESULT(0)
 }
 
-/// Tanpa jendela, untuk WinGet dan skrip. 0 berhasil, 1 gagal, 2 Aura sedang terbuka, 3 yang terpasang lebih baru.
+/// Không cửa sổ, cho WinGet và script. 0 thành công, 1 thất bại, 2 Aura đang mở, 3 bản đã cài mới hơn.
 fn run_silent(mode: Mode, target: Option<PathBuf>, dir: Option<PathBuf>) -> i32 {
     let done = match mode {
         Mode::Remove => work::uninstall(false, |_| ()),
@@ -494,7 +494,7 @@ fn run_silent(mode: Mode, target: Option<PathBuf>, dir: Option<PathBuf>) -> i32 
             if old.as_ref().is_some_and(|(_, v)| work::order(v) > work::order(env!("CARGO_PKG_VERSION"))) {
                 return 3;
             }
-            // Seperti di jendela: pemasangan ulang tidak membuat pintasan yang mungkin sengaja dihapus.
+            // Như trong cửa sổ: cài lại không tạo phím tắt có thể đã cố ý bị xóa.
             match dir {
                 Some(d) => work::install_to(&work::normalize_dir(&d), old.is_none(), old.is_none(), 5, |_| ()),
                 None => work::install_to(&work::install_dir(), old.is_none(), old.is_none(), 5, |_| ()),
@@ -510,7 +510,7 @@ fn run_silent(mode: Mode, target: Option<PathBuf>, dir: Option<PathBuf>) -> i32 
 
 fn pick_folder(owner: HWND) -> Option<PathBuf> {
     use windows::Win32::UI::Shell::{SHBrowseForFolderW, SHGetPathFromIDListW, BIF_NEWDIALOGSTYLE, BIF_RETURNONLYFSDIRS, BROWSEINFOW};
-    let title = HSTRING::from(tr("Chọn thư mục cài đặt Aura"));
+    let title = HSTRING::from(tr("Choose Aura install folder"));
     let mut display = [0u16; 1024];
     let mut info = BROWSEINFOW {
         hwndOwner: owner,
@@ -547,11 +547,11 @@ fn main() {
         return;
     }
     let target = has("--update").and_then(|i| args.get(i + 1)).map(PathBuf::from);
-    // Uninstaller dan pembaruan memakai bahasa yang dipilih di Aura.
+    // Trình gỡ cài đặt và cập nhật dùng ngôn ngữ đã chọn trong Aura.
     let lang = [target.as_ref().and_then(|t| Some(t.parent()?.join("data"))), Some(work::data())]
         .into_iter()
         .flatten()
-        .find_map(|d| std::fs::read_to_string(d.join("pengaturan.json")).ok())
+        .find_map(|d| std::fs::read_to_string(d.join("settings.json")).ok())
         .and_then(|t| t.split("\"lang\":").nth(1)?.trim_start().chars().next()?.to_digit(10))
         .unwrap_or(5) as usize;
     lang::set(lang);
@@ -572,7 +572,7 @@ fn main() {
         let dpi = GetDpiForSystem() as i32;
         let (w, h) = (W * dpi / 96, H * dpi / 96);
         let (sw, sh) = (GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
-        let title = HSTRING::from(tr(if mode == Mode::Remove { "Copot Aura" } else { "Pasang Aura" }));
+        let title = HSTRING::from(tr(if mode == Mode::Remove { "Uninstall Aura" } else { "Install Aura" }));
         let Ok(hwnd) = CreateWindowExW(
             WS_EX_APPWINDOW, class, &title, WS_POPUP | WS_MINIMIZEBOX | WS_SYSMENU,
             (sw - w) / 2, (sh - h) / 2, w, h, None, None, Some(inst), None,
@@ -580,7 +580,7 @@ fn main() {
         let round = DWMWCP_ROUND;
         let _ = DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &round as *const _ as *const _, 4);
         let (tx, rx) = channel();
-        // Latar dilukis di thread lain, mulai dari yang pertama tampil.
+        // Nền được vẽ trên luồng khác, bắt đầu từ nền hiện đầu tiên.
         let sky = tx.clone();
         let first = if mode == Mode::Remove { 6 } else { 1 };
         std::thread::spawn(move || {
@@ -596,7 +596,7 @@ fn main() {
         let found = if mode == Mode::Install { work::installed() } else { None };
         let old = found.as_ref().map(|(_, v)| (v.clone(), work::order(v).cmp(&work::order(env!("CARGO_PKG_VERSION")))));
         let exe = found.map(|f| f.0);
-        // Pemasangan ulang tidak membuat pintasan baru yang mungkin sengaja sudah dihapus.
+        // Cài lại không tạo phím tắt mới có thể đã cố ý bị xóa.
         let shortcuts = mode == Mode::Install && old.is_none();
         let f = |px: i32, weight: i32, icon: bool| Font::new(px * dpi / 96, weight, icon);
         let install_dir = dir_arg.map(|d| work::normalize_dir(&d)).unwrap_or_else(work::install_dir);

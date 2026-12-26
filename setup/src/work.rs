@@ -1,4 +1,4 @@
-//! Pekerjaan nyata installer: berkas, pintasan, dan daftar aplikasi Windows. Semuanya per pengguna.
+//! Công việc thực của trình cài đặt: tệp, phím tắt và danh sách ứng dụng Windows. Tất cả theo từng người dùng.
 use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -12,8 +12,8 @@ static APP: &[u8] = include_bytes!("../../dist/Aura.exe");
 const KEY: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Aura");
 const HIDDEN: u32 = 0x0800_0000; // CREATE_NO_WINDOW
 
-/// Aplikasinya sedang terbuka, jadi berkasnya tidak bisa diganti.
-pub const BUSY: &str = "Tutup Aura dulu, lalu coba lagi";
+/// Ứng dụng của nó đang mở, nên tệp của nó không thay thế được.
+pub const BUSY: &str = "Close Aura first, then try again";
 
 fn env(name: &str) -> PathBuf {
     std::env::var_os(name).unwrap_or_default().into()
@@ -36,7 +36,7 @@ fn links() -> [PathBuf; 2] {
     [desk.join("Aura.lnk"), env("APPDATA").join("Microsoft\\Windows\\Start Menu\\Programs\\Aura.lnk")]
 }
 
-/// WebView2 Runtime terpasang untuk semua pengguna atau pengguna ini.
+/// WebView2 Runtime đã cài cho mọi người dùng hoặc người dùng này.
 pub fn has_webview() -> bool {
     let id = "Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}";
     [(HKEY_LOCAL_MACHINE, "SOFTWARE\\WOW6432Node\\"), (HKEY_LOCAL_MACHINE, "SOFTWARE\\"), (HKEY_CURRENT_USER, "Software\\")].iter().any(|(root, pre)| {
@@ -74,7 +74,7 @@ pub fn normalize_dir(chosen: &Path) -> PathBuf {
     }
 }
 
-/// Aura yang sudah terpasang: exe dan versinya. Exe harus benar-benar ada, bukan hanya catatannya.
+/// Aura đã cài: exe và phiên bản của nó. Exe phải thực sự tồn tại, không chỉ bản ghi của nó.
 pub fn installed() -> Option<(PathBuf, String)> {
     let exe = install_dir().join("Aura.exe");
     if !exe.exists() {
@@ -83,7 +83,7 @@ pub fn installed() -> Option<(PathBuf, String)> {
     Some((exe, reg_str(w!("DisplayVersion")).unwrap_or_default()))
 }
 
-/// Urutan versi untuk dibandingkan. Versi yang tidak terbaca dianggap paling lama.
+/// Thứ tự phiên bản để so sánh. Phiên bản không đọc được coi là cũ nhất.
 pub fn order(v: &str) -> [u32; 3] {
     let mut n = [0; 3];
     for (o, p) in n.iter_mut().zip(v.split('.')) {
@@ -110,7 +110,7 @@ fn set_num(name: PCWSTR, v: u32) {
     let _ = unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, KEY, name, REG_DWORD.0, Some(&v as *const u32 as _), 4) };
 }
 
-/// Tunggu sampai exe tidak dipakai lagi. Berkas yang belum ada dianggap bebas.
+/// Chờ đến khi exe không còn được dùng. Tệp chưa tồn tại coi như tự do.
 fn free(exe: &Path, wait: Duration) -> bool {
     let end = Instant::now() + wait;
     loop {
@@ -124,7 +124,7 @@ fn free(exe: &Path, wait: Duration) -> bool {
     }
 }
 
-/// Tulis di samping dulu, baru diganti, supaya exe lama tetap utuh bila disk penuh.
+/// Ghi bên cạnh trước, rồi mới thay thế, để exe cũ vẫn nguyên vẹn nếu đĩa đầy.
 fn put(exe: &Path) -> Result<(), String> {
     let new = exe.with_extension("new");
     let r = std::fs::write(&new, APP).and_then(|_| std::fs::rename(&new, exe));
@@ -172,8 +172,8 @@ pub fn install_to(dir: &Path, desktop: bool, start: bool, lang: usize, step: imp
     set_num(w!("NoModify"), 1);
     set_num(w!("NoRepair"), 1);
     set_num(w!("EstimatedSize"), ((APP.len() + std::fs::metadata(&un).map_or(0, |m| m.len() as usize)) / 1024) as u32);
-    // Bahasa yang dipilih di installer dipakai Aura saat pertama dibuka.
-    let cfg = data().join("pengaturan.json");
+    // Ngôn ngữ chọn trong trình cài đặt được Aura dùng khi mở lần đầu.
+    let cfg = data().join("settings.json");
     if !cfg.exists() {
         let _ = std::fs::create_dir_all(data()).and_then(|_| std::fs::write(&cfg, format!("{{\"lang\":{lang}}}")));
     }
@@ -181,7 +181,7 @@ pub fn install_to(dir: &Path, desktop: bool, start: bool, lang: usize, step: imp
     Ok(exe)
 }
 
-/// Ganti exe yang memanggil pembaruan setelah ia tertutup. Pintasan dan data tidak disentuh.
+/// Thay exe gọi cập nhật sau khi nó đóng. Phím tắt và dữ liệu không bị chạm tới.
 pub fn update(exe: &Path, step: impl Fn(f32)) -> Result<PathBuf, String> {
     if !exe.file_name().is_some_and(|n| n.eq_ignore_ascii_case("aura.exe")) || !exe.exists() {
         return Err(exe.display().to_string());
@@ -203,7 +203,7 @@ pub fn update(exe: &Path, step: impl Fn(f32)) -> Result<PathBuf, String> {
     Ok(exe.into())
 }
 
-/// Hanya berkas milik Aura yang dihapus; folder pemasangan dibuang bila sudah kosong.
+/// Chỉ tệp thuộc Aura bị xóa; thư mục cài đặt bị loại bỏ khi đã trống.
 pub fn uninstall(with_data: bool, step: impl Fn(f32)) -> Result<PathBuf, String> {
     let dir = install_dir();
     let exe = dir.join("Aura.exe");
@@ -218,12 +218,12 @@ pub fn uninstall(with_data: bool, step: impl Fn(f32)) -> Result<PathBuf, String>
     step(0.3);
     let un = dir.join("Uninstall.exe");
     if std::env::current_exe().is_ok_and(|me| me == un) {
-        // Mode diam-diam berjalan langsung dari sini. Exe yang berjalan tidak bisa dihapus, tapi bisa dipindah.
+        // Chế độ im lặng chạy trực tiếp từ đây. Exe đang chạy không xóa được, nhưng dời được.
         let aside = dir.with_file_name(format!("aura-uninstall-{}.exe", std::process::id()));
         std::fs::rename(&un, &aside).map_err(|e| e.to_string())?;
         delete_later(&aside);
     } else {
-        // Uninstall.exe yang asli baru saja menutup diri; beri waktu sebentar.
+        // Uninstall.exe gốc vừa tự đóng; chờ một chút.
         free(&un, Duration::from_secs(5));
         gone(&un)?;
     }
@@ -233,7 +233,7 @@ pub fn uninstall(with_data: bool, step: impl Fn(f32)) -> Result<PathBuf, String>
         gone(&l)?;
     }
     let _ = unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, KEY) };
-    // Pendaftaran sebagai browser, yang dibuat Aura saat pengguna menjadikannya default.
+    // Đăng ký làm trình duyệt, do Aura tạo khi người dùng đặt nó làm mặc định.
     unsafe {
         let _ = RegDeleteTreeW(HKEY_CURRENT_USER, w!("Software\\Classes\\AuraHTML"));
         let _ = RegDeleteTreeW(HKEY_CURRENT_USER, w!("Software\\Clients\\StartMenuInternet\\Aura"));
@@ -247,7 +247,7 @@ pub fn uninstall(with_data: bool, step: impl Fn(f32)) -> Result<PathBuf, String>
     Ok(dir)
 }
 
-/// Exe tidak bisa menghapus dirinya sendiri, jadi pencopotan berjalan dari salinan di folder sementara.
+/// Exe không tự xóa chính nó được, nên việc gỡ chạy từ bản sao trong thư mục tạm.
 pub fn move_to_temp() -> bool {
     let Ok(me) = std::env::current_exe() else { return false };
     let is_uninstaller = me.file_name().is_some_and(|n| n.eq_ignore_ascii_case("uninstall.exe"));
@@ -263,7 +263,7 @@ fn delete_later(exe: &Path) {
     let _ = Command::new("cmd").raw_arg(format!("/c ping -n 3 127.0.0.1 >nul & del \"{}\"", exe.display())).creation_flags(HIDDEN).spawn();
 }
 
-/// Hapus salinan sementara sesaat setelah jendela ditutup.
+/// Xóa bản sao tạm ngay sau khi cửa sổ đóng.
 pub fn forget_self() {
     if let Ok(me) = std::env::current_exe() {
         let ours = me.file_name().is_some_and(|n| n.to_string_lossy().starts_with("aura-uninstall-"));
