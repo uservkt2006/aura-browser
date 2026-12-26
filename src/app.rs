@@ -1,8 +1,8 @@
-//! State aplikasi, penanganan kejadian, dan gambar antarmuka.
+//! Trạng thái ứng dụng, xử lý sự kiện, và vẽ giao diện.
 //!
-//! Aturan penting: semua kejadian masuk antrean dan diproses satu per satu di `drain`.
-//! Menu dan dialog (yang memutar message loop sendiri) dijalankan sebagai `Modal`
-//! setelah pinjaman `APP` dilepas, sehingga tidak ada pinjaman ganda.
+//! Quy tắc quan trọng: mọi sự kiện vào hàng đợi và được xử lý từng cái một trong `drain`.
+//! Menu và hộp thoại (vốn tự chạy message loop) được chạy dưới dạng `Modal`
+//! sau khi việc mượn `APP` được thả, nên không có mượn đôi.
 use crate::engine::{self, Env, View};
 use crate::gfx::*;
 use crate::google::Account;
@@ -53,28 +53,28 @@ thread_local! {
     pub static MAIN: Cell<HWND> = const { Cell::new(HWND(std::ptr::null_mut())) };
     /// Cửa sổ menu/dialog, để main.rs biết phím đang ở trong hộp thoại biểu mẫu.
     pub static MENU_HWND: Cell<HWND> = const { Cell::new(HWND(std::ptr::null_mut())) };
-    /// Benar selama teks kotak alamat diubah oleh program, bukan pengguna.
+    /// Đúng trong lúc chữ trong ô địa chỉ được chương trình thay đổi, không phải người dùng.
     pub static SETTING_TEXT: Cell<bool> = const { Cell::new(false) };
-    /// Layar penuh sedang aktif, jadi Esc berarti keluar darinya.
+    /// Toàn màn hình đang hoạt động, nên Esc nghĩa là thoát khỏi nó.
     static FULL: Cell<bool> = const { Cell::new(false) };
-    /// Warna teks, latar, dan kuas kotak alamat. Terpisah dari `APP` karena Windows
-    /// memintanya juga saat `APP` sedang dipinjam (kalau gagal, kotaknya jadi putih).
+    /// Màu chữ, nền, và cọ của ô địa chỉ. Tách khỏi `APP` vì Windows
+    /// cũng yêu cầu chúng trong khi `APP` đang được mượn (nếu thất bại, ô thành màu trắng).
     pub static EDIT_COLORS: Cell<(COLORREF, COLORREF, HBRUSH)> =
         const { Cell::new((COLORREF(0), COLORREF(0), HBRUSH(std::ptr::null_mut()))) };
 }
 
 pub const WM_DRAIN: u32 = WM_APP + 1;
-/// Dikirim thread pelukis saat wallpaper selesai.
+/// Được thread vẽ gửi khi hình nền xong.
 pub const WM_SCENE: u32 = WM_APP + 2;
-/// Dikirim thread login Google saat selesai.
+/// Được thread đăng nhập Google gửi khi xong.
 pub const WM_LOGIN: u32 = WM_APP + 3;
-/// Dikirim thread pembaruan saat ada kabar.
+/// Được thread cập nhật gửi khi có tin.
 pub const WM_UPDATE: u32 = WM_APP + 4;
-/// Dikirim thread ekstensi saat unduhannya selesai.
+/// Được thread tiện ích gửi khi lượt tải xuống của nó xong.
 pub const WM_EXT: u32 = WM_APP + 5;
 
 pub const WM_SYNC: u32 = WM_APP + 6;
-/// Dikirim thread penerjemah saat jawabannya siap.
+/// Được thread dịch gửi khi phản hồi của nó sẵn sàng.
 pub const WM_TRANSLATE: u32 = WM_APP + 7;
 /// Bấm biểu tượng khay hệ thống (chạy nền).
 pub const WM_TRAY: u32 = WM_APP + 8;
@@ -92,31 +92,31 @@ pub enum Cmd {
     /// Ctrl+Shift+S chụp vùng chọn; Ctrl+Shift+G nhóm tab hiện tại.
     Passwords, Reading, SaveReading, ShotRegion, GroupTab,
     /// Trang ứng dụng đã cài / cài trang này thành ứng dụng / hộp xóa dữ liệu.
-    Apps, InstallApp, ClearDataDlg,
-    /// Pintasan perintah ekstensi (manifest `commands`), indeks ke daftar terdaftar.
+    Apps, InstallApp, ClearDataDlg, MediaDownload, Privacy,
+    /// Phím tắt lệnh tiện ích (manifest `commands`), chỉ số vào danh sách đã đăng ký.
     ExtCmd(usize),
 }
 
 pub enum ExtEv {
-    /// Pengguna setuju memasang ekstensi yang sudah disiapkan.
+    /// Người dùng đồng ý cài tiện ích đã được chuẩn bị.
     Install(String),
-    /// Mesin selesai memuatnya, atau menolaknya.
+    /// Máy nạp xong nó, hoặc từ chối nó.
     Added(String, windows::core::Result<bool>),
     Remove(String),
     Gone(String),
     Open(String),
-    /// Sematkan / lepas ikon ekstensi dari toolbar.
+    /// Ghim / bỏ ghim biểu tượng tiện ích khỏi thanh công cụ.
     Pin(String),
-    /// Nyalakan atau matikan ekstensi.
+    /// Bật hoặc tắt tiện ích.
     Switch(String),
-    /// Nyalakan ulang mesin web supaya izin suara tab berlaku.
+    /// Khởi động lại máy web để quyền âm thanh tab có hiệu lực.
     Restart,
-    /// Minta konfirmasi sebelum menghapus ekstensi.
+    /// Yêu cầu xác nhận trước khi xóa tiện ích.
     Confirm(String),
-    /// Jendela kecilnya ditinggalkan.
+    /// Cửa sổ nhỏ của nó bị rời khỏi.
     Blur(isize),
     Size(i32, i32),
-    /// Shim meminta Aura membuka panel samping/popup: (id ekstensi, jenis, halaman).
+    /// Shim yêu cầu Aura mở panel bên/popup: (id tiện ích, loại, trang).
     Signal(String, &'static str, String),
     /// Mục menu chuột phải của tiện ích được chọn: (id, menuItemId, info json).
     MenuClick(String, String, String),
@@ -129,7 +129,7 @@ pub enum Ev {
     Title(u64, String),
     Source(u64, String, bool),
     Loading(u64),
-    /// Selesai dimuat: berhasil atau tidak, dan kode galat mesin.
+    /// Nạp xong: thành công hay không, và mã lỗi của máy.
     Loaded(u64, bool, i32),
     Nav(u64, bool, bool),
     Favicon(u64, Option<Image>, Vec<u8>),
@@ -149,22 +149,22 @@ pub enum Ev {
     Recolor(u8, u8),
     RenameGroup(u8),
     Collapse(u8),
-    /// Buka submenu profil pengguna.
+    /// Mở menu con hồ sơ người dùng.
     ProfileMenu,
-    /// Pindah (relaunch) ke profil bernama; "default" = Utama.
+    /// Chuyển (relaunch) sang hồ sơ có tên; "default" = hồ sơ chính.
     SwitchProfile(String),
-    /// Dialog buat profil baru.
+    /// Hộp thoại tạo hồ sơ mới.
     NewProfile,
     DelBookmark(usize),
     OpenMark(String),
-    /// Buka halaman Bookmark pada folder ini.
+    /// Mở trang Dấu trang tại thư mục này.
     MarkDir(String),
     MoveMenu(usize),
     MoveMark(usize, String),
     FolderNew(usize),
     FolderRename(usize),
     FolderOpen(String),
-    /// Keluarkan semua isi folder.
+    /// Đưa toàn bộ nội dung thư mục ra ngoài.
     FolderFree(String),
     FolderAsk(String),
     FolderDel(String),
@@ -195,11 +195,11 @@ pub enum Ev {
     SuggestClick(i32),
     Anim,
     Theme,
-    /// Tidurkan semua tab lain sekarang.
+    /// Cho mọi tab khác ngủ ngay bây giờ.
     Douse,
-    /// Buka pengaturan pada bagian tertentu.
+    /// Mở Cài đặt tại mục nhất định.
     Section(usize),
-    /// Isi ulang waktu Tab Bara.
+    /// Gia hạn thời gian tab Than hồng.
     Refuel(u64),
     PickImage,
     ForceQuit,
@@ -209,43 +209,43 @@ pub enum Ev {
     PopBlur,
     DlNew(u64, ICoreWebView2DownloadOperation),
     DlTick,
-    /// Bar tab samping perlu dilebarkan atau diciutkan.
+    /// Thanh tab bên cần mở rộng hoặc thu hẹp.
     SideTick,
-    /// Tombol samping mouse "kembali" ditekan di atas halaman web, pada titik ini.
+    /// Nút bên của chuột "quay lại" được nhấn trên trang web, tại điểm này.
     WebBack(i32, i32),
     LoginDone,
     SyncDone,
     Update,
-    /// Isi halaman pertama sudah ada: latar kembali ke putih bawaan web.
+    /// Nội dung trang đầu tiên đã có: nền trở về màu trắng mặc định của web.
     Dom(u64),
-    /// Periksa apakah kursor menyentuh tepi atas saat layar penuh.
+    /// Kiểm tra xem con trỏ có chạm mép trên khi toàn màn hình không.
     Peek,
     Key(u16),
-    /// Hasil picture-in-picture: menyala, atau dimatikan. Keduanya salah berarti gagal.
+    /// Kết quả picture-in-picture: đang bật, hoặc đã tắt. Cả hai đều false nghĩa là thất bại.
     Pip(u64, bool, bool),
-    /// Impor bookmark dari berkas browser lain.
+    /// Nhập dấu trang từ tệp của trình duyệt khác.
     Import(PathBuf),
-    /// Pilih berkas bookmark untuk diimpor, dan simpan bookmark ke berkas.
+    /// Chọn tệp dấu trang để nhập, và lưu dấu trang vào tệp.
     ImportFile,
     ExportMarks(PathBuf),
     Ext(ExtEv),
     ExtMsg,
-    /// Paket `.crx` dicegat dari unduhan: pasang lewat jalur ekstensi.
+    /// Gói `.crx` bị chặn từ lượt tải xuống: cài qua đường tiện ích.
     InstallCrx(String),
-    /// Buka dialog untuk memilih berkas `.crx` dari komputer.
+    /// Mở hộp thoại để chọn tệp `.crx` từ máy tính.
     LoadCrx,
-    /// Permintaan atau kabar dari skrip penerjemah di halaman, dan jawaban untuknya.
+    /// Yêu cầu hoặc tin từ script dịch trong trang, và phản hồi cho nó.
     TrReq(u64, String),
     TrMsg,
     TrPage,
     TrRestore,
     TrQuick,
     TrLang(String),
-    /// Berkas `.crx` sudah dipilih: baca dan pasang.
+    /// Tệp `.crx` đã được chọn: đọc và cài.
     CrxPicked(PathBuf),
-    /// Folder ekstensi belum dikemas sudah dipilih (mode pengembang).
+    /// Thư mục tiện ích chưa đóng gói đã được chọn (chế độ nhà phát triển).
     UnpackedPicked(PathBuf),
-    /// Folder yang akan dikemas jadi .zip sudah dipilih (mode pengembang).
+    /// Thư mục sẽ đóng gói thành .zip đã được chọn (chế độ nhà phát triển).
     PackPicked(PathBuf),
     /// Gợi ý Google trực tuyến về từ thread mạng: (số thứ tự, truy vấn, [(gợi ý, mô tả)]).
     GoogleSugg(u64, String, Vec<(String, String)>),
@@ -261,6 +261,12 @@ pub enum Ev {
     DestroyNow,
     /// Tin từ script mật khẩu trong trang: (tab, URL khung gửi thật, JSON).
     PwMsg(u64, String, String),
+    /// Cử chỉ chuột từ trang: chuỗi hướng L/R/U/D.
+    Gesture(u64, String),
+    /// Kéo thả siêu tốc từ trang: JSON {kind,url|text}.
+    SuperDrag(u64, String),
+    /// Danh sách tệp video/âm thanh trực tiếp trên trang: JSON.
+    MediaList(u64, String),
     /// Yêu cầu chụp màn hình: 0 vùng nhìn thấy, 1 toàn trang, 2 chọn vùng.
     Shot(u8),
     /// Ảnh chụp xong: (loại, byte PNG; rỗng = hỏng hoặc người dùng hủy vùng).
@@ -319,11 +325,11 @@ pub enum Modal {
     GroupMenu(u64),
     ProfileMenu,
     MarkMenu(usize),
-    /// Isi folder, pilihan folder, dan pilihan folder tujuan.
+    /// Nội dung thư mục, lựa chọn thư mục, và lựa chọn thư mục đích.
     FolderList(usize),
     FolderMenu(usize),
     MoveMenu(usize),
-    /// Bookmark yang tidak muat di bar, mulai dari urutan ini.
+    /// Dấu trang không vừa thanh, bắt đầu từ vị trí này.
     MoreMarks(usize),
     AskFolder(String),
     WallMenu,
@@ -334,19 +340,19 @@ pub enum Modal {
     RowMenu(usize),
     ExtMenu,
     TranslateMenu,
-    /// Menu klik-kanan satu ikon ekstensi di toolbar.
+    /// Menu chuột phải của một biểu tượng tiện ích trên thanh công cụ.
     ExtOne(usize),
     AskExt(String, crate::crx::Info),
     AskExtRestart(String),
     AskExtGone(String),
-    /// Muat ulang / ubah akses situs perlu menyalakan ulang mesin web.
+    /// Tải lại / thay đổi quyền truy cập trang web cần khởi động lại máy web.
     AskExtReload(String),
     Meter,
     PickImage,
     LoadCrx,
-    /// Dialog pilih folder ekstensi belum dikemas (mode pengembang).
+    /// Hộp thoại chọn thư mục tiện ích chưa đóng gói (chế độ nhà phát triển).
     LoadUnpacked,
-    /// Dialog pilih folder yang akan dikemas (mode pengembang).
+    /// Hộp thoại chọn thư mục sẽ đóng gói (chế độ nhà phát triển).
     PackFolder,
     Msg(String),
     ConfirmClose(u64),
@@ -389,20 +395,21 @@ enum Hit {
 }
 
 #[derive(Clone, Copy, PartialEq)]
-enum Page { Web, Home, History, Bookmarks, Settings, Memory, Downloads, Extensions, Passwords, Reading, Apps }
+enum Page { Web, Home, History, Bookmarks, Settings, Memory, Downloads, Extensions, Passwords, Reading, Apps, Privacy }
 
 impl Page {
-    const INTERNAL: [(Page, &'static str, &'static str); 10] = [
-        (Page::Home, "aura://home", "Tab baru"),
-        (Page::History, "aura://history", "Riwayat"),
-        (Page::Bookmarks, "aura://bookmarks", "Bookmark"),
-        (Page::Settings, "aura://settings", "Pengaturan"),
-        (Page::Memory, "aura://memory", "Pemakaian memori"),
-        (Page::Downloads, "aura://downloads", "Unduhan"),
-        (Page::Extensions, "aura://extensions", "Ekstensi"),
+    const INTERNAL: [(Page, &'static str, &'static str); 11] = [
+        (Page::Home, "aura://home", "New tab"),
+        (Page::History, "aura://history", "History"),
+        (Page::Bookmarks, "aura://bookmarks", "Bookmarks"),
+        (Page::Settings, "aura://settings", "Settings"),
+        (Page::Memory, "aura://memory", "Memory usage"),
+        (Page::Downloads, "aura://downloads", "Downloads"),
+        (Page::Extensions, "aura://extensions", "Extensions"),
         (Page::Passwords, "aura://passwords", "Mật khẩu"),
         (Page::Reading, "aura://reading", "Đọc sau"),
         (Page::Apps, "aura://apps", "Ứng dụng"),
+        (Page::Privacy, "aura://privacy", "Quyền riêng tư"),
     ];
     fn from_url(u: &str) -> Page {
         let u = u.trim_end_matches('/').to_ascii_lowercase();
@@ -411,7 +418,7 @@ impl Page {
             Some(rest) => format!("aura://{rest}"),
             None => u,
         };
-        // Nama lama dari versi pra-rilis, supaya tab tersimpan tetap terbuka.
+        // Tên cũ từ bản tiền phát hành, để tab đã lưu vẫn mở được.
         let u = match u.as_str() {
             "aura://riwayat" => "aura://history",
             "aura://bookmark" => "aura://bookmarks",
@@ -450,7 +457,7 @@ struct Tab {
     view: Option<View>,
     creating: bool,
     shown: bool,
-    /// Halaman gagal dibuka: judul dan keterangannya.
+    /// Trang mở thất bại: tiêu đề và mô tả của nó.
     err: Option<(&'static str, &'static str)>,
     loading: bool,
     back: bool,
@@ -459,18 +466,18 @@ struct Tab {
     muted: bool,
     downloads: i32,
     seen: Instant,
-    /// Videonya sedang tampil di jendela kecil, jadi tab ini tidak ditidurkan.
+    /// Video đang hiện trong cửa sổ nhỏ, nên tab này không bị cho ngủ.
     pip: bool,
-    /// Tab Bara: saat tab ini hangus.
+    /// Tab Than hồng: thời điểm tab này cháy hết.
     burn: Option<Instant>,
-    /// Tab disematkan: tampil ringkas di kiri dan tidak pernah ditidurkan.
+    /// Tab đã ghim: hiện gọn ở bên trái và không bao giờ bị cho ngủ.
     pinned: bool,
-    /// Grup warna, 0 = tanpa grup, 1..=6 = warna.
+    /// Nhóm màu, 0 = không nhóm, 1..=6 = màu.
     group: u8,
-    /// Halamannya sedang tampil dalam terjemahan, atau masih diterjemahkan.
+    /// Trang đang hiện bản dịch, hoặc vẫn đang được dịch.
     translated: bool,
     translating: bool,
-    /// Berapa detak lagi sampai sisa memori pemuatan halaman dibersihkan; 0 = tidak ada.
+    /// Còn bao nhiêu nhịp nữa tới khi phần bộ nhớ còn lại của việc tải trang được dọn; 0 = không có.
     tidy: u8,
     tidied: Option<Instant>,
 }
@@ -544,7 +551,7 @@ pub(super) fn parse_hex_color(raw: &str) -> Option<u32> {
     };
     u32::from_str_radix(&full, 16).ok().map(|v| v & 0xffffff)
 }
-/// Tinggi kartu pemberitahuan di bawah toolbar.
+/// Chiều cao thẻ thông báo dưới thanh công cụ.
 const NOTICE: i32 = 66;
 
 struct Fonts { ui: Font, semi: Font, title: Font, hello: Font, big: Font, bold: Font, small: Font, icon: Font, clock: Font, head: Font, tiny: Font }
@@ -581,9 +588,9 @@ pub struct App {
     private: bool,
     set: Settings,
     marks: Vec<Bookmark>,
-    /// Folder yang sedang dibuka di halaman Bookmark; kosong untuk tingkat teratas.
+    /// Thư mục đang mở trong trang Dấu trang; trống cho cấp cao nhất.
     mark_dir: String,
-    /// Bookmark yang sedang dipindah atau foldernya diganti nama lewat dialog.
+    /// Dấu trang đang được di chuyển hoặc thư mục của nó được đổi tên qua hộp thoại.
     mark_for: usize,
     history: Vec<Visit>,
     history_dirty: bool,
@@ -597,11 +604,11 @@ pub struct App {
     next_id: u64,
     closed: Vec<(String, String)>,
     icons: HashMap<String, Rc<Image>>,
-    /// Host yang logonya sudah diminta sejak Aura dibuka.
+    /// Host mà logo của nó đã được yêu cầu kể từ khi Aura mở.
     icons_asked: std::collections::HashSet<String>,
-    /// Byte PNG favicon terbaru per host, untuk disimpan saat situs di-bookmark.
+    /// Byte PNG favicon mới nhất theo từng host, để lưu khi trang web được đánh dấu.
     fav_bytes: HashMap<String, Vec<u8>>,
-    /// Daftar grup tab (indeks = id grup - 1).
+    /// Danh sách nhóm tab (chỉ số = id nhóm - 1).
     groups: Vec<store::Group>,
     modals: Vec<Modal>,
     dpi: i32,
@@ -617,7 +624,7 @@ pub struct App {
     shown_url: (u64, String),
     sugg: Vec<Sugg>,
     sugg_sel: i32,
-    /// Ketikan asli của người dùng trước khi tự hoàn thành domain, để Enter/mũi tên quay về đúng chữ đã gõ.
+    /// Nội dung gõ gốc của người dùng trước khi tự hoàn thành domain, để Enter/mũi tên quay về đúng chữ đã gõ.
     sugg_query: String,
     prev_typed: String,
     /// Số thứ tự truy vấn gợi ý Google; thread mạng so sánh để bỏ kết quả cũ (debounce).
@@ -641,30 +648,30 @@ pub struct App {
     pop: Option<ui::Pop>,
     pop_closed: Option<(u8, Instant)>,
     anim: HashMap<Hit, f32>,
-    /// Posisi sakelar 0..1: blokir iklan, bar bookmark, pulihkan tab, Kawah Hidup.
+    /// Vị trí công tắc 0..1: chặn quảng cáo, thanh dấu trang, khôi phục tab, Aura sống.
     tog: [f32; 10],
-    /// Kursor di atas tab samping yang ringkas, dan apakah barnya sedang dilebarkan.
+    /// Con trỏ trên thanh tab bên dạng gọn, và thanh có đang được mở rộng hay không.
     side_hot: bool,
     side_open: bool,
     side_scroll: i32,
-    /// Lebar tombol "Pasang di Aura" di kotak alamat.
+    /// Chiều rộng nút "Cài vào Aura" trong ô địa chỉ.
     offer_w: i32,
-    /// Tab yang terakhir dipastikan terlihat di bar samping.
+    /// Tab cuối cùng được đảm bảo nhìn thấy trên thanh bên.
     side_seen: u64,
     place: Option<Place>,
     is_default: bool,
     spin: f32,
-    /// Jeda timer animasi yang sedang menyala; 0 = mati.
+    /// Khoảng timer hoạt hình đang bật; 0 = tắt.
     anim_ms: u32,
     section: usize,
     scroll_max: i32,
     thumbs: Vec<Surface>,
     own_thumb: Option<(String, Surface)>,
-    /// Memori sebelum dipadamkan, MB yang hemat (setelah diukur), waktu mulai.
+    /// Bộ nhớ trước khi tắt, số MB tiết kiệm được (sau khi đo), thời điểm bắt đầu.
     doused: Option<(u64, Option<u64>, Instant)>,
-    /// Tingkat lava Kawah Hidup, 0 sampai 4.
+    /// Mức dung nham của Aura sống, 0 đến 4.
     lava: i32,
-    /// Bar ditampilkan sementara di layar penuh karena kursor menyentuh tepi atas.
+    /// Thanh hiện tạm thời ở chế độ toàn màn hình vì con trỏ chạm mép trên.
     peek: bool,
     timers: (bool, bool),
     dls: Vec<dl::Dl>,
@@ -672,52 +679,52 @@ pub struct App {
     account: Option<Account>,
     photo: Option<Rc<Image>>,
     login: Option<intro::Login>,
-    /// Refresh token Google (untuk sync lewat Drive), dimuat terenkripsi dari akun-token.
+    /// Refresh token Google (cho sync qua Drive), nạp ở dạng mã hóa từ `akun-token`.
     refresh: Option<String>,
     syncing: Option<std::sync::mpsc::Receiver<sync::SyncMsg>>,
-    /// Stempel waktu versi data yang terakhir kita tahu ada di Drive.
+    /// Dấu thời gian của phiên bản dữ liệu cuối cùng mà ta biết có trên Drive.
     synced_at: u64,
-    /// Sidik jari isi berkas sync saat terakhir dorong/tarik (deteksi perubahan).
+    /// Vân tay nội dung tệp sync ở lần đẩy/kéo cuối cùng (phát hiện thay đổi).
     sync_hash: u64,
-    /// 0 diam, 1 sedang sync, 2 selesai, 3 gagal.
+    /// 0 im lặng, 1 đang sync, 2 xong, 3 thất bại.
     sync_state: u8,
-    /// Kapan sync berkala terakhir dijalankan. None = jalankan pada tick berikutnya.
+    /// Lần sync định kỳ cuối cùng chạy khi nào. None = chạy ở tick tiếp theo.
     last_sync: Option<Instant>,
     /// Mã Aura Sync (nạp từ tệp mã hóa DPAPI); None = chưa bật.
     aura_code: Option<String>,
     /// Phiên bản blob Aura Sync gần nhất đã biết trên máy chủ.
     aura_version: u64,
     aura_hash: u64,
-    /// 0 diam, 1 sedang, 2 selesai, 3 gagal (Aura Sync).
+    /// 0 im lặng, 1 đang chạy, 2 xong, 3 thất bại (Aura Sync).
     aura_state: u8,
-    /// Versi baru yang ditawarkan, dan apakah installernya sedang diunduh.
+    /// Phiên bản mới được đề xuất, và trình cài đặt của nó có đang được tải xuống hay không.
     news: Option<update::News>,
     fetching: bool,
     upd: Option<std::sync::mpsc::Receiver<update::Msg>>,
     asked: Option<Instant>,
     exts: Vec<ext::Ext>,
     ext_pop: Option<ext::ExtPop>,
-    /// Panel samping ekstensi yang sedang terbuka (satu pada satu waktu).
+    /// Panel bên của tiện ích đang mở (một tại một thời điểm).
     ext_panel: Option<ext::ExtPanel>,
-    /// Omnibox tiện ích đang aktif: (id tiện ích, từ khóa, teks hiện tại).
+    /// Omnibox tiện ích đang hoạt động: (id tiện ích, từ khóa, nội dung hiện tại).
     omni_ext: Option<(String, String, String)>,
-    /// Tiến độ trượt panel samping 0..1 và trạng thái đang đóng.
+    /// Tiến độ trượt panel bên 0..1 và trạng thái đang đóng.
     panel_anim: f32,
     panel_closing: bool,
     /// Mốc khung hình animation trước, để bước theo thời gian thật.
     last_frame: Option<Instant>,
     /// Khoảng cách khung hình gần nhất (ms), cho đo độ mượt.
     frame_ms: Vec<f32>,
-    /// Permintaan membuka panel/popup ekstensi selagi mesin web belum menyala:
-    /// (id, halaman, panel?). Dijalankan begitu tampilan pertama siap.
+    /// Yêu cầu mở panel/popup tiện ích trong khi máy web chưa bật:
+    /// (id, trang, panel?). Chạy ngay khi khung nhìn đầu tiên sẵn sàng.
     pending_ext: Option<(String, String, bool)>,
-    /// Ekstensi yang boleh mengambil suara tab di mesin yang sedang menyala.
+    /// Tiện ích được phép lấy âm thanh tab trên máy đang bật.
     pub(super) grab: String,
-    /// Mesin yang sedang menyala tidak menyimpan cache web ke disk.
+    /// Máy đang bật không lưu cache web xuống đĩa.
     pub(super) lean: bool,
-    /// Proxy yang dipakai mesin yang sedang menyala; kosong = langsung.
+    /// Proxy mà máy đang bật dùng; trống = trực tiếp.
     pub(super) proxy_on: String,
-    /// Ekstensi yang sedang diunduh.
+    /// Tiện ích đang được tải xuống.
     ext_busy: Option<String>,
     /// Trang tiện ích: ID đang xem chi tiết (None = lưới thẻ), đang xem phím tắt,
     /// bộ lọc 0 tất cả / 1 đang bật / 2 đang tắt, và từ khóa tìm (gõ ext: ở thanh địa chỉ).
@@ -731,7 +738,7 @@ pub struct App {
     ext_scene: String,
     /// Tiến độ mở thanh nhà phát triển 0..1 (trượt mượt).
     ext_dev_anim: f32,
-    /// Daftar ekstensi sudah dicocokkan dengan mesin yang sedang menyala.
+    /// Danh sách tiện ích đã được khớp với máy đang bật.
     ext_synced: bool,
     ext_asked: Option<Instant>,
     ext_tx: std::sync::mpsc::Sender<crate::crx::Msg>,
@@ -827,7 +834,7 @@ pub fn drain() {
                 .or_else(|| app.sugg_rx.try_recv().ok().map(|(seq, q, r)| Ev::GoogleSugg(seq, q, r)))
                 .or_else(|| app.filt_rx.try_recv().ok().map(Ev::FiltersUpdated))?;
             app.handle(ev);
-            // Saat keluar, pesan ditampilkan sebagai dialog Windows karena jendela segera ditutup.
+            // Khi thoát, thông báo hiện dưới dạng hộp thoại Windows vì cửa sổ sắp đóng.
             if !app.modals.iter().any(|m| matches!(m, Modal::Destroy)) {
                 app.flush_modals();
             }
@@ -840,13 +847,13 @@ pub fn drain() {
     }
 }
 
-/// Pintasan perintah ekstensi terdaftar: (vk, ctrl, shift, alt, id ekstensi, nama perintah).
-/// Diisi ulang setiap daftar ekstensi berubah; dibaca dari jalur papan ketik mana pun.
+/// Phím tắt lệnh tiện ích đã đăng ký: (vk, ctrl, shift, alt, id tiện ích, tên lệnh).
+/// Nạp lại mỗi khi danh sách tiện ích thay đổi; đọc từ bất kỳ đường bàn phím nào.
 pub static EXT_KEYS: std::sync::Mutex<Vec<(u16, bool, bool, bool, String, String)>> =
     std::sync::Mutex::new(Vec::new());
 
 /// Mục menu chuột phải tiện ích: (id tiện ích, tên, danh sách mục JSON).
-/// Đọc từ callback menu của máy web, diisi ulang saat shim mengirim registry.
+/// Đọc từ callback menu của máy web, nạp lại khi shim gửi registry.
 pub static EXT_MENUS: std::sync::Mutex<Vec<(String, String, serde_json::Value)>> =
     std::sync::Mutex::new(Vec::new());
 
@@ -856,8 +863,8 @@ pub fn key_to_cmd(vk: u16) -> Option<Cmd> {
     }
     let down = |k: VIRTUAL_KEY| unsafe { GetKeyState(k.0 as i32) } < 0;
     let (ctrl, shift, alt) = (down(VK_CONTROL), down(VK_SHIFT), down(VK_MENU));
-    // Pintasan ekstensi (mis. Alt+Shift+C untuk panel Muse) menang atas bawaan
-    // hanya bila Aura tidak memakai kombinasi itu sendiri.
+    // Phím tắt tiện ích (ví dụ Alt+Shift+C cho panel Muse) thắng mặc định
+    // chỉ khi Aura không tự dùng tổ hợp đó.
     if map_key(vk, ctrl, shift, alt).is_none() {
         if let Ok(keys) = EXT_KEYS.lock() {
             if let Some(i) = keys.iter().position(|k| k.0 == vk && k.1 == ctrl && k.2 == shift && k.3 == alt) {
@@ -922,7 +929,11 @@ fn map_key(vk: u16, ctrl: bool, shift: bool, alt: bool) -> Option<Cmd> {
 
 impl App {
     pub fn new(hwnd: HWND, edit: HWND, popup: HWND, menu: HWND, dir: PathBuf, private: bool, dpi: u32, app_mode: Option<String>, secondary: bool) -> Self {
-        let mut set: Settings = load(&dir, "pengaturan.json").unwrap_or_default();
+        let mut set: Settings = load(&dir, "settings.json").unwrap_or_default();
+        // Giá trị hình nền cũ "tema:N" (trước 1.4.0) chuẩn hoá thành "theme:N".
+        if let Some(rest) = set.wallpaper.strip_prefix("tema:") {
+            set.wallpaper = format!("theme:{rest}");
+        }
         set.sleep_secs = set.sleep_secs.clamp(5, 3600);
         set.burn_min = set.burn_min.clamp(1, 240);
         set.engine = set.engine.min((ENGINES.len() + set.custom_engines.len()).saturating_sub(1));
@@ -933,7 +944,7 @@ impl App {
         engine::load_filters(&dir);
         engine::set_site_overrides(set.shield_sites.clone());
         engine::set_site_perms(set.site_perms.clone());
-        let marks = load(&dir, "bookmark.json").unwrap_or_else(|| {
+        let marks = load(&dir, "bookmarks.json").unwrap_or_else(|| {
             [("Google", "https://www.google.com/"), ("YouTube", "https://www.youtube.com/"), ("Gmail", "https://mail.google.com/")]
                 .map(|(t, u)| Bookmark { url: u.into(), title: t.into(), ..Default::default() })
                 .to_vec()
@@ -945,13 +956,13 @@ impl App {
         let (filt_tx, filt_rx) = std::sync::mpsc::channel();
         let vault = vault::Vault::load(&dir, private);
         let apps = if private { Vec::new() } else { pwa::load(&dir) };
-        let reading: Vec<ReadingItem> = if private { Vec::new() } else { load(&dir, "doc-sau.json").unwrap_or_default() };
+        let reading: Vec<ReadingItem> = if private { Vec::new() } else { load(&dir, "reading-list.json").unwrap_or_default() };
         let font_scale = set.font_scale;
         let mut app = Self {
             hwnd, edit, popup, private, set, marks,
             mark_dir: String::new(),
             mark_for: 0,
-            history: if private { vec![] } else { load(&dir, "riwayat.json").unwrap_or_default() },
+            history: if private { vec![] } else { load(&dir, "history.json").unwrap_or_default() },
             dir,
             history_dirty: false,
             saved_session: String::new(),
@@ -1095,6 +1106,7 @@ impl App {
         lang::set(app.set.lang);
         engine::set_translate_cfg(&app.set.tr_lang, app.set.tr_quick);
         engine::set_pw_cfg(app.set.pw_offer && !app.private, app.set.pw_autofill && !app.private);
+        engine::set_gesture_cfg(app.set.mouse_gestures, app.set.super_drag);
         MENU_HWND.set(app.menu);
         // Ô tìm kiếm của trang Mật khẩu/Đọc sau (id 2), ẩn cho tới khi vào trang.
         unsafe {
@@ -1114,7 +1126,7 @@ impl App {
                 app.search_edit = e;
             }
         }
-        // Cửa sổ thông báo nổi: trong suốt với chuột, không lấy fokus,
+        // Cửa sổ thông báo nổi: trong suốt với chuột, không lấy focus,
         // thuộc cửa sổ chính nên chỉ nổi trên Aura.
         unsafe {
             let inst = HINSTANCE(GetWindowLongPtrW(hwnd, GWLP_HINSTANCE) as *mut core::ffi::c_void);
@@ -1144,7 +1156,7 @@ impl App {
         // Bộ lọc quảng cáo tự cập nhật mỗi tuần; lần đầu (chưa có mốc) cũng tải
         // để thay bản đóng gói bằng bản mới nhất. Lỗi mạng thì giữ bản cũ.
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
-        if !app.private && now.saturating_sub(app.set.filters_updated) > 7 * 24 * 3600 {
+        if !app.private && app.set.filter_update && app.set.adblock && now.saturating_sub(app.set.filters_updated) > 7 * 24 * 3600 {
             app.update_filters();
         }
         app
@@ -1253,7 +1265,7 @@ impl App {
     pub fn start_urls(&mut self, urls: Vec<String>) {
         let url = urls.first().cloned();
         let restore = self.set.restore && self.set.startup_mode == 0 && self.app_mode.is_none() && !self.secondary;
-        let sess = if self.private || !restore { None } else { load::<Session>(&self.dir, "sesi.json") };
+        let sess = if self.private || !restore { None } else { load::<Session>(&self.dir, "session.json") };
         if let Some(s) = sess {
             for t in &s.tabs {
                 let i = self.add_tab(&t.url, &t.title);
@@ -1311,7 +1323,7 @@ impl App {
         let v = if dark { self.set.custom_bg_dark } else { self.set.custom_bg_light };
         (v & 0x0100_0000 != 0).then_some(v & 0xffffff)
     }
-    /// Pasang tema gelap/terang sesuai pengaturan atau Windows.
+    /// Áp chủ đề tối/sáng theo cài đặt hoặc Windows.
     fn apply_mode(&mut self) {
         self.dark = match self.set.mode {
             1 => true,
@@ -1324,7 +1336,7 @@ impl App {
             EDIT_COLORS.set((cr(self.col().text), cr(self.col().field), self.edit_brush));
             let _ = DeleteObject(old.into());
             engine::LOOK.set((self.dark, self.col().page));
-            crate::inspeksi::colors(self.dark, self.col().bar, self.col().text);
+            crate::inspect::colors(self.dark, self.col().bar, self.col().text);
             for v in self.tabs.iter().filter_map(|t| t.view.as_ref()) {
                 v.scheme();
             }
@@ -1334,11 +1346,11 @@ impl App {
             let _ = InvalidateRect(Some(self.edit), None, true);
         }
     }
-    /// Memori seluruh proses, dalam MB.
+    /// Bộ nhớ của toàn bộ quy trình, tính bằng MB.
     fn mem_total(&self) -> u64 {
         self.mem.iter().map(|m| m.1).sum::<u64>() / 1_048_576
     }
-    /// Pemakaian memori terhadap batas, 0 sampai 1.
+    /// Mức dùng bộ nhớ so với giới hạn, 0 đến 1.
     fn heat(&self) -> f32 {
         let limit = if self.set.mem_limit == 0 { 800 } else { self.set.mem_limit };
         (self.mem_total() as f32 / limit as f32).clamp(0.0, 1.0)
@@ -1346,10 +1358,10 @@ impl App {
     fn sleepable(&self) -> usize {
         self.tabs.iter().filter(|t| t.can_sleep()).count()
     }
-    /// Isi bar tab pada satu titik: 0 = bukan bar tab, 1 = kosong (untuk menggeser jendela),
-    /// 2 = tombol perbesar, 3 = tombol lain.
+    /// Nội dung thanh tab tại một điểm: 0 = không phải thanh tab, 1 = trống (để kéo cửa sổ),
+    /// 2 = nút phóng to, 3 = nút khác.
     pub fn strip_at(&self, x: i32, y: i32) -> u8 {
-        // Di layar penuh jendela tidak digeser atau diubah ukurannya; semua klik milik aplikasi.
+        // Ở chế độ toàn màn hình, cửa sổ không bị kéo hay đổi kích thước; mọi cú nhấp thuộc về ứng dụng.
         if self.full() || y >= self.s(if self.set.side_tabs { 40 } else { 34 }) {
             return 0;
         }
@@ -1373,7 +1385,7 @@ impl App {
     fn full(&self) -> bool {
         self.page_full || self.user_full
     }
-    /// Toolbar disembunyikan: layar penuh tanpa intipan, atau sedang di sambutan.
+    /// Thanh công cụ bị ẩn: toàn màn hình không hé nhìn, hoặc đang ở màn hình chào.
     fn bar_hidden(&self) -> bool {
         self.intro.is_some() || self.full() && !self.peek
     }
@@ -1398,11 +1410,11 @@ impl App {
         self.app_mode.is_none() && self.set.bookmark_bar && !self.marks.is_empty() && (!self.set.bar_home || self.tabs[self.active].page == Page::Home)
     }
 
-    /// Dengan tab vertikal, toolbar naik mengisi tempat bar tab.
+    /// Với tab dọc, thanh công cụ nâng lên lấp chỗ của thanh tab.
     fn lift(&self) -> i32 {
         if self.set.side_tabs && self.app_mode.is_none() { self.s(34) } else { 0 }
     }
-    /// Lebar bar tab samping. Di jendela sempit hanya ikonnya.
+    /// Chiều rộng thanh tab bên. Trong cửa sổ hẹp chỉ có biểu tượng.
     fn side_w(&self, w: i32) -> i32 {
         match self.set.side_tabs && self.app_mode.is_none() && !self.bar_hidden() {
             false => 0,
@@ -1411,7 +1423,7 @@ impl App {
         }
     }
 
-    /// Kursor masuk atau keluar dari tab samping yang ringkas. Ditunda sebentar supaya tidak berkedip.
+    /// Con trỏ vào hoặc ra khỏi thanh tab bên dạng gọn. Trì hoãn một chút để không nhấp nháy.
     fn side_hover(&mut self, on: bool) {
         let on = on && self.set.side_slim && self.set.side_tabs;
         if on != self.side_hot {
@@ -1420,14 +1432,14 @@ impl App {
         }
     }
 
-    /// Letak jendela dari pemakaian terakhir.
+    /// Vị trí cửa sổ từ lần dùng cuối cùng.
     pub fn saved_place(&mut self) -> Option<Place> {
-        self.place = load(&self.dir, "jendela.json");
+        self.place = load(&self.dir, "window.json");
         self.place
     }
     fn save_place(&mut self) {
         let mut wp = WINDOWPLACEMENT { length: size_of::<WINDOWPLACEMENT>() as u32, ..Default::default() };
-        // Selama layar penuh, yang diingat adalah letak sebelumnya.
+        // Trong lúc toàn màn hình, thứ được ghi nhớ là vị trí trước đó.
         match &self.windowed {
             Some((_, w)) => wp = *w,
             None if unsafe { GetWindowPlacement(self.hwnd, &mut wp) }.is_err() => return,
@@ -1437,7 +1449,7 @@ impl App {
         let big = show == SW_SHOWMAXIMIZED || show == SW_SHOWMINIMIZED && wp.flags.contains(WPF_RESTORETOMAXIMIZED);
         let r = wp.rcNormalPosition;
         let p = Some(Place(r.left, r.top, r.right, r.bottom, big));
-        if p != self.place && Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "jendela.json", &p) {
+        if p != self.place && Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "window.json", &p) {
             self.place = p;
         }
     }
@@ -1532,10 +1544,10 @@ impl App {
         }
     }
 
-    /// Tutup mesin web lalu nyalakan lagi, supaya pilihan DNS dipakai. Tab lain dimuat saat dibuka.
+    /// Đóng máy web rồi bật lại, để lựa chọn DNS được áp dụng. Tab khác được nạp khi mở.
     fn restart_engine(&mut self) {
         if self.dl_running() {
-            self.modals.push(Modal::Msg(tr("Tunggu unduhan selesai dulu, lalu coba lagi.").into()));
+            self.modals.push(Modal::Msg(tr("Wait for the downloads to finish, then try again.").into()));
             return;
         }
         let pid = self.tabs.iter().find_map(|t| t.view.as_ref()).map_or(0, |v| v.process());
@@ -1551,7 +1563,7 @@ impl App {
         self.page_full = false;
         self.env = None;
         self.env_creating = true;
-        // Setelan baru ditolak selama proses mesin yang lama masih hidup.
+        // Cài đặt mới bị từ chối trong khi quy trình máy cũ còn sống.
         self.ext_job(move || {
             engine::wait_exit(pid, 5000);
             Some(crate::crx::Msg::EngineOff)
@@ -1562,16 +1574,16 @@ impl App {
         if let Err(e) = self.start_env() {
             self.env_failed(&e);
         } else if !self.private && (self.grab != self.want_grab() || self.lean != self.set.ram_cache || self.proxy_on != self.set.proxy_url()) {
-            self.modals.push(Modal::Msg(tr("Setelan mesin web belum berlaku karena jendela privat masih terbuka. Tutup jendela privat, lalu buka ulang Aura.").replace("Aura", "Aura")));
+            self.modals.push(Modal::Msg(tr("The web engine setting is not active yet because a private window is still open. Close the private window, then reopen Aura.").replace("Aura", "Aura")));
         }
     }
 
-    /// Nyalakan mesin web. Jendela privat dan jendela biasa berbagi satu mesin, dan WebView2 menggantung
-    /// tanpa galat bila setelannya berbeda. Jadi selama mesinnya masih hidup, izin yang lama dipakai terus.
+    /// Bật máy web. Cửa sổ riêng tư và cửa sổ thường dùng chung một máy, và WebView2 treo
+    /// mà không báo lỗi nếu cài đặt của chúng khác nhau. Vậy nên trong khi máy còn sống, quyền cũ được dùng tiếp.
     fn start_env(&mut self) -> windows::core::Result<()> {
-        // Berkas lama berisi (grab, lean); yang baru menambah alamat proxy.
-        let used = load::<(String, bool, String)>(&self.dir, "setelan-mesin.json")
-            .or_else(|| load::<(String, bool)>(&self.dir, "setelan-mesin.json").map(|(g, l)| (g, l, String::new())))
+        // Tệp cũ chứa (grab, lean); tệp mới thêm địa chỉ proxy.
+        let used = load::<(String, bool, String)>(&self.dir, "engine-settings.json")
+            .or_else(|| load::<(String, bool)>(&self.dir, "engine-settings.json").map(|(g, l)| (g, l, String::new())))
             .unwrap_or_default();
         let want = if self.private || engine::running(&self.dir) {
             used.clone()
@@ -1580,9 +1592,9 @@ impl App {
         };
         (self.grab, self.lean, self.proxy_on) = want.clone();
         if want != used {
-            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "setelan-mesin.json", &want);
+            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "engine-settings.json", &want);
         }
-        // Kredensial hanya dikirim bila proxy yang menyala memang proxy pilihan profil ini.
+        // Thông tin đăng nhập chỉ được gửi nếu proxy đang bật đúng là proxy được chọn cho hồ sơ này.
         let (user, pass) = if self.proxy_on == self.set.proxy_url() {
             (self.set.proxy_user.as_str(), self.set.proxy_pass.as_str())
         } else {
@@ -1591,9 +1603,9 @@ impl App {
         engine::create_env(&self.dir, &self.dns_url(), &self.grab, self.lean, (&self.proxy_on, user, pass))
     }
 
-    // ---- pembaruan ----
+    // ---- cập nhật ----
 
-    /// Jalankan pekerjaan pembaruan di thread lain; hasilnya datang lewat WM_UPDATE.
+    /// Chạy công việc cập nhật ở thread khác; kết quả đến qua WM_UPDATE.
     fn update_job(&mut self, f: impl FnOnce() -> Option<update::Msg> + Send + 'static) {
         let (tx, rx) = std::sync::mpsc::channel();
         self.upd = Some(rx);
@@ -1606,27 +1618,27 @@ impl App {
         });
     }
 
-    /// Tanya versi baru sesaat setelah dibuka, lalu tiap enam jam.
+    /// Hỏi phiên bản mới ngay sau khi mở, rồi mỗi sáu giờ.
     /// Kiểm tra cập nhật ngay khi người dùng bấm (Cài đặt > Giới thiệu).
     fn check_update_manual(&mut self) {
         if crate::store::package().is_some() {
-            self.modals.push(Modal::Msg(tr("Bản Microsoft Store được cập nhật qua Store.").into()));
+            self.modals.push(Modal::Msg(tr("The Microsoft Store version updates through the Store.").into()));
             return;
         }
         match update::source() {
             Some((api, trusted)) => {
                 self.upd_manual = true;
                 self.asked = Some(Instant::now());
-                self.toast(tr("Đang kiểm tra bản mới trên GitHub…").into());
+                self.toast(tr("Checking GitHub for a new version…").into());
                 self.update_job(move || Some(update::check(&api, &trusted).map(update::Msg::News).unwrap_or(update::Msg::NoNews)));
             }
-            None => self.modals.push(Modal::Msg(tr("Bản này chưa nối nguồn cập nhật.").into())),
+            None => self.modals.push(Modal::Msg(tr("This build has no update source connected.").into())),
         }
     }
 
     fn ask_update(&mut self) {
         let due = self.asked.is_none_or(|t| t.elapsed() > Duration::from_secs(6 * 3600));
-        // Versi Store diperbarui oleh Microsoft Store.
+        // Bản Store được Microsoft Store cập nhật.
         if self.private || !self.set.updates || !due || self.fetching || crate::store::package().is_some() {
             return;
         }
@@ -1639,7 +1651,7 @@ impl App {
     fn upgrade(&mut self) {
         let (Some(n), false) = (self.news.clone(), self.fetching) else { return };
         if self.dl_running() {
-            self.modals.push(Modal::Msg(tr("Tunggu unduhan selesai dulu, lalu coba lagi.").into()));
+            self.modals.push(Modal::Msg(tr("Wait for the downloads to finish, then try again.").into()));
             return;
         }
         self.fetching = true;
@@ -1654,23 +1666,23 @@ impl App {
 
     fn update_msg(&mut self) {
         let Some(m) = self.upd.as_ref().and_then(|r| r.try_recv().ok()) else { return };
-        let fail = |e: String| Modal::Msg(format!("{}\n\n{e}", tr("Pembaruan gagal. Coba lagi nanti.")));
+        let fail = |e: String| Modal::Msg(format!("{}\n\n{e}", tr("The update failed. Try again later.")));
         match m {
             update::Msg::News(n) => {
                 if self.upd_manual {
                     self.upd_manual = false;
-                    self.toast(trf("Có bản Aura {} mới.", &[&n.version]));
+                    self.toast(trf("Aura {} is available.", &[&n.version]));
                 }
                 self.news = Some(n);
             }
             update::Msg::NoNews => {
                 if self.upd_manual {
                     self.upd_manual = false;
-                    self.modals.push(Modal::Msg(trf("Aura {} là bản mới nhất.", &[&env!("CARGO_PKG_VERSION")])));
+                    self.modals.push(Modal::Msg(trf("Aura {} is the latest version.", &[&env!("CARGO_PKG_VERSION")])));
                 }
             }
             update::Msg::Ready(setup) => {
-                // Installer menunggu Aura tertutup, mengganti exe ini, lalu membukanya lagi.
+                // Trình cài đặt chờ Aura đóng, thay exe này, rồi mở lại.
                 self.fetching = false;
                 let r = std::env::current_exe().and_then(|e| std::process::Command::new(setup).arg("--update").arg(e).spawn());
                 match r {
@@ -1688,7 +1700,7 @@ impl App {
     fn view_failed(&mut self, i: usize, e: &windows::core::Error) {
         self.tabs[i].creating = false;
         self.tabs[i].loading = false;
-        self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Halaman tidak bisa dibuka."))));
+        self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The page could not be opened."))));
     }
 
     fn env_failed(&mut self, e: &windows::core::Error) {
@@ -1699,7 +1711,7 @@ impl App {
         }
         self.modals.push(Modal::Msg(format!(
             "{}\n\n{e}",
-            tr("Mesin web (WebView2 Runtime) tidak bisa dijalankan. Pastikan sudah terpasang dan disk tidak penuh.")
+            tr("The web engine (WebView2 Runtime) could not start. Make sure it is installed and the disk is not full.")
         )));
     }
 
@@ -1710,7 +1722,7 @@ impl App {
     fn open_with(&mut self, url: &str, burn: Option<Instant>) {
         let i = self.add_tab(url, "");
         self.tabs[i].burn = burn;
-        // Letakkan di sebelah tab aktif, seperti browser lain.
+        // Đặt cạnh tab đang hoạt động, như các trình duyệt khác.
         let t = self.tabs.remove(i);
         let at = if self.tabs.is_empty() { 0 } else { self.active + 1 };
         self.tabs.insert(at, t);
@@ -1737,7 +1749,7 @@ impl App {
                 Some(v) => {
                     if !v.go(url) {
                         t.loading = false;
-                        self.modals.push(Modal::Msg(format!("{}\n{url}", tr("Alamat tidak valid:"))));
+                        self.modals.push(Modal::Msg(format!("{}\n{url}", tr("Invalid address:"))));
                     }
                 }
                 None => self.ensure_view(self.active),
@@ -1868,24 +1880,25 @@ impl App {
         self.modals.push(Modal::Destroy);
     }
 
-    // ---- penyimpanan ----
+    // ---- lưu trữ ----
 
     fn store<T: serde::Serialize + ?Sized>(dir: &std::path::Path, warned: &mut bool, modals: &mut Vec<Modal>, name: &str, v: &T) -> bool {
         let ok = store::save(dir, name, v);
         if !ok && !*warned {
             *warned = true;
-            modals.push(Modal::Msg(tr("Data Aura gagal disimpan. Periksa ruang kosong di disk.").replace("Aura", "Aura")));
+            modals.push(Modal::Msg(tr("Aura could not save its data. Check the free disk space.").replace("Aura", "Aura")));
         }
         ok
     }
     fn save_settings(&mut self) {
         engine::set_download_cfg(&self.set.download_dir, self.set.dl_ask);
         engine::set_pw_cfg(self.set.pw_offer && !self.private, self.set.pw_autofill && !self.private);
+        engine::set_gesture_cfg(self.set.mouse_gestures, self.set.super_drag);
         engine::set_privacy_cfg(self.set.privacy_shield, self.set.block_3p_cookies, self.set.https_upgrade, self.set.fingerprint_guard, self.set.shield_mode);
         engine::set_site_overrides(self.set.shield_sites.clone());
         engine::set_site_perms(self.set.site_perms.clone());
         if !self.private && !self.secondary {
-            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "pengaturan.json", &self.set);
+            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "settings.json", &self.set);
         }
     }
     fn save_marks(&mut self) {
@@ -1896,7 +1909,7 @@ impl App {
             // Cửa sổ phụ dùng chung hồ sơ: gộp với bản trên đĩa để không ghi
             // đè dấu trang cửa sổ chính vừa thêm. Xóa ở cửa sổ phụ có thể bị
             // gộp lại nếu cửa sổ chính chưa lưu — chấp nhận để không mất dữ liệu.
-            if let Some(disk) = load::<Vec<Bookmark>>(&self.dir, "bookmark.json") {
+            if let Some(disk) = load::<Vec<Bookmark>>(&self.dir, "bookmarks.json") {
                 for m in disk {
                     if !self.marks.iter().any(|x| x.url == m.url && x.folder == m.folder) {
                         self.marks.push(m);
@@ -1904,10 +1917,10 @@ impl App {
                 }
             }
         }
-        Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "bookmark.json", &self.marks);
+        Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "bookmarks.json", &self.marks);
     }
-    /// Tata ulang tab: yang disematkan ke kiri, lalu dikelompokkan per warna grup, sisanya mengikuti.
-    /// Buang grup kosong dan beri nomor ulang id-nya sesuai urutan kemunculan.
+    /// Sắp xếp lại tab: tab đã ghim sang trái, rồi nhóm theo màu nhóm, phần còn lại theo sau.
+    /// Bỏ nhóm trống và đánh số lại id của chúng theo thứ tự xuất hiện.
     fn regroup(&mut self) {
         let mut map = [0u8; 256];
         let mut newg: Vec<store::Group> = Vec::new();
@@ -1948,9 +1961,9 @@ impl App {
         self.save_place();
         if self.history_dirty {
             self.history_dirty =
-                !Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "riwayat.json", &self.history);
+                !Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "history.json", &self.history);
         }
-        // Tab Bara tidak pernah ditulis ke disk.
+        // Tab Than hồng không bao giờ được ghi xuống đĩa.
         let s = Session {
             tabs: self
                 .tabs
@@ -1968,18 +1981,21 @@ impl App {
         };
         let raw = serde_json::to_string(&s).unwrap_or_default();
         if raw != self.saved_session
-            && Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "sesi.json", &s)
+            && Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "session.json", &s)
         {
             self.saved_session = raw;
         }
     }
 
-    /// Muat logo bookmark yang tersimpan, lalu ambil yang belum ada atau sudah lama dari situsnya.
+    /// Nạp logo dấu trang đã lưu, rồi lấy logo chưa có hoặc đã cũ từ trang web của nó.
     pub(super) fn load_icons(&mut self) {
         if self.private {
             return;
         }
         self.read_icons();
+        if !self.set.favicon_fetch {
+            return;
+        }
         let mut want: Vec<String> = Vec::new();
         for b in self.marks.iter().filter(|b| b.url.starts_with("http")) {
             let host = host_of(&b.url);
@@ -1995,7 +2011,7 @@ impl App {
         for _ in 0..next.0.len().min(3) {
             let (dir, tx, next) = (dir.clone(), tx.clone(), next.clone());
             std::thread::spawn(move || {
-                std::thread::sleep(Duration::from_secs(1)); // halaman pertama didahulukan
+                std::thread::sleep(Duration::from_secs(1)); // trang đầu tiên được ưu tiên
                 while let Some(url) = next.0.get(next.1.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) {
                     if icon::fetch(&dir, url) && tx.send(crate::crx::Msg::Icon(host_of(url).to_string())).is_ok() {
                         let _ = unsafe { PostMessageW(Some(HWND(hwnd as _)), WM_EXT, WPARAM(0), LPARAM(0)) };
@@ -2099,11 +2115,11 @@ impl App {
     fn install_app(&mut self) {
         let t = &self.tabs[self.active];
         if t.page != Page::Web || !t.url.starts_with("http") {
-            self.modals.push(Modal::Msg(tr("Mở một trang web trước, rồi cài trang đó thành ứng dụng.").into()));
+            self.modals.push(Modal::Msg(tr("Open a website first, then install it as an app.").into()));
             return;
         }
         if self.private {
-            self.modals.push(Modal::Msg(tr("Cửa sổ riêng tư không cài ứng dụng được.").into()));
+            self.modals.push(Modal::Msg(tr("Private windows cannot install apps.").into()));
             return;
         }
         let info = self.pwa.get(&t.id).cloned().unwrap_or_default();
@@ -2116,7 +2132,7 @@ impl App {
         };
         let url = if info.start_url.is_empty() { t.url.clone() } else { info.start_url.clone() };
         if self.apps.iter().any(|a| a.url == url) {
-            self.modals.push(Modal::Msg(trf("Ứng dụng {} đã được cài rồi. Mở trong trang Ứng dụng.", &[&name])));
+            self.modals.push(Modal::Msg(trf("The {} app is already installed. Open it from the Apps page.", &[&name])));
             return;
         }
         let fav = self.fav_bytes.get(host_of(&t.url)).cloned().unwrap_or_default();
@@ -2133,7 +2149,7 @@ impl App {
             let r = pwa::install(&dir, &name, &url, &icon).map(|a| a.name);
             post(Ev::InstallAppDone(r));
         });
-        self.toast(tr("Đang cài ứng dụng…").into());
+        self.toast(tr("Installing app…").into());
     }
 
     /// Nút cài ứng dụng trong thanh địa chỉ hiện khi trang web thật, không
@@ -2252,12 +2268,12 @@ impl App {
             match self.tabs.iter().filter(|t| t.burn.is_none()).find_map(|t| t.view.as_ref()) {
                 Some(v) => v.clear_kinds(kinds, span),
                 None => {
-                    self.modals.push(Modal::Msg(tr("Buka satu situs dulu, lalu coba lagi. Mesin web sedang tidak menyala.").into()));
+                    self.modals.push(Modal::Msg(tr("Open any website first, then try again. The web engine is not running.").into()));
                     return;
                 }
             }
         }
-        self.toast(tr("Đã xóa dữ liệu đã chọn.").into());
+        self.toast(tr("Selected data cleared.").into());
     }
 
     /// Xuất giao diện hiện tại thành file JSON trong thư mục Downloads.
@@ -2289,18 +2305,18 @@ impl App {
         };
         let file = dir.join("aura-theme.json");
         match std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(&file, theme.to_string())) {
-            Ok(_) => self.modals.push(Modal::Msg(trf("Đã xuất giao diện ra {}", &[&file.display()]))),
-            Err(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Không xuất được giao diện.")))),
+            Ok(_) => self.modals.push(Modal::Msg(trf("Theme exported to {}", &[&file.display()]))),
+            Err(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Could not export the theme.")))),
         }
     }
 
     fn theme_import(&mut self, file: &std::path::Path) {
         let Ok(raw) = std::fs::read_to_string(file) else {
-            self.modals.push(Modal::Msg(tr("Không đọc được file giao diện.").into()));
+            self.modals.push(Modal::Msg(tr("Could not read the theme file.").into()));
             return;
         };
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&raw) else {
-            self.modals.push(Modal::Msg(tr("File giao diện không đúng định dạng Aura.").into()));
+            self.modals.push(Modal::Msg(tr("That file is not an Aura theme.").into()));
             return;
         };
         let num = |k: &str| v.get(k).and_then(|x| x.as_u64());
@@ -2310,7 +2326,7 @@ impl App {
         if let Some(n) = num("custom_bg_dark") { self.set.custom_bg_dark = n as u32 & 0x01ff_ffff; }
         if let Some(n) = num("mode") { self.set.mode = (n as u8).min(2); }
         if let Some(w) = v.get("wallpaper").and_then(|x| x.as_str()) {
-            if w.starts_with("tema:") || w == "grad" {
+            if w.starts_with("theme:") || w == "grad" {
                 self.set.wallpaper = w.into();
                 self.wall = None;
             }
@@ -2338,7 +2354,7 @@ impl App {
         self.set_edit_font();
         self.apply_mode();
         self.save_settings();
-        self.toast(tr("Đã nhập giao diện.").into());
+        self.toast(tr("Theme imported.").into());
     }
 
     /// Đặt lại cài đặt về mặc định, giữ dấu trang/lịch sử/mật khẩu/hồ sơ.
@@ -2355,10 +2371,10 @@ impl App {
         engine::ADBLOCK.set(self.set.adblock);
         self.apply_mode();
         self.save_settings();
-        self.toast(tr("Đã đặt lại cài đặt về mặc định.").into());
+        self.toast(tr("Settings reset to defaults.").into());
     }
 
-    // ---- kejadian ----
+    // ---- sự kiện ----
 
     fn handle(&mut self, ev: Ev) {
         let mut paint = true;
@@ -2394,7 +2410,7 @@ impl App {
                     self.last_death = Some(Instant::now());
                     if again {
                         self.cur().page = Page::Home;
-                        self.modals.push(Modal::Msg(tr("Mesin web berhenti berulang kali. Tab dikembalikan ke home page.").into()));
+                        self.modals.push(Modal::Msg(tr("The web engine keeps stopping. The tab went back to the home page.").into()));
                     } else {
                         self.entered_page();
                     }
@@ -2419,7 +2435,7 @@ impl App {
                     if host_of(&url) != host_of(&self.tabs[i].url) {
                         self.tabs[i].icon = self.icons.get(host_of(&url)).cloned();
                     }
-                    // Situs seperti YouTube berpindah halaman tanpa memuat ulang.
+                    // Trang web như YouTube chuyển trang mà không nạp lại.
                     let t = &mut self.tabs[i];
                     if !new_doc && t.tidy == 0 && url != t.url && t.tidied.is_none_or(|a| a.elapsed() > Duration::from_secs(60)) {
                         t.tidy = 3;
@@ -2467,7 +2483,7 @@ impl App {
                     let host = host_of(&self.tabs[i].url).to_string();
                     let img = img.map(Rc::new);
                     let marked = self.marks.iter().any(|b| host_of(&b.url) == host);
-                    // Logo bookmark yang lebih tajam tidak ditimpa versi kecil dari halaman.
+                    // Logo dấu trang sắc nét hơn không bị ghi đè bởi bản nhỏ từ trang.
                     let sharper = marked && matches!((self.icons.get(&host), &img), (Some(a), Some(b)) if a.size().0 > b.size().0);
                     if let Some(m) = &img {
                         if self.icons.len() > 200 {
@@ -2478,7 +2494,7 @@ impl App {
                             self.icons.insert(host.clone(), m.clone());
                         }
                     }
-                    // Simpan logo situs agar bookmark tetap berlogo setelah Aura dibuka ulang.
+                    // Lưu logo trang web để dấu trang vẫn có logo sau khi Aura mở lại.
                     if !self.private && !bytes.is_empty() {
                         if marked && !sharper {
                             let _ = std::fs::write(store::icon_file(&self.dir, &host), &bytes);
@@ -2509,7 +2525,7 @@ impl App {
                 }
             }
             Ev::OpenTab(id, u) => {
-                // Sinyal shim ekstensi lewat jendela baru: bukan tab sungguhan.
+                // Tín hiệu shim tiện ích qua cửa sổ mới: không phải tab thật.
                 if let Some((ext, kind, path)) = crate::crx::signal(&u) {
                     self.ext_event(ExtEv::Signal(ext, kind, path));
                 } else if self.app_mode.is_some() {
@@ -2526,7 +2542,7 @@ impl App {
                             .spawn();
                     }
                 } else {
-                    // Tautan dari Tab Bara tetap di Tab Bara, dengan sisa waktu yang sama.
+                    // Liên kết từ tab Than hồng vẫn ở trong tab Than hồng, với thời gian còn lại như cũ.
                     let burn = self.index(id).and_then(|i| self.tabs[i].burn);
                     self.open_with(&u, burn);
                 }
@@ -2546,7 +2562,7 @@ impl App {
             Ev::CloseOthers(id) => {
                 if let Some(i) = self.index(id) {
                     self.activate(i);
-                    // Tab yang sedang mengunduh tidak ikut ditutup.
+                    // Tab đang tải xuống không bị đóng theo.
                     self.tabs.retain(|t| t.id == id || t.downloads > 0);
                     self.active = self.index(id).unwrap_or(0);
                 }
@@ -2651,7 +2667,7 @@ impl App {
                 }
             }
             Ev::FolderOpen(f) => {
-                // Dibatasi supaya folder besar tidak membuka ratusan tab sekaligus.
+                // Giới hạn để thư mục lớn không mở hàng trăm tab cùng lúc.
                 let l: Vec<String> = self.marks.iter().filter(|m| m.folder == f && !store::is_placeholder(m)).take(20).map(|m| m.url.clone()).collect();
                 l.iter().for_each(|u| self.open_new(u));
             }
@@ -2705,9 +2721,9 @@ impl App {
                 match self.tabs.iter().filter(|t| t.burn.is_none()).find_map(|t| t.view.as_ref()) {
                 Some(v) => {
                     v.clear_data();
-                    self.modals.push(Modal::Msg(tr("Cookie, cache, dan data situs dihapus.").into()));
+                    self.modals.push(Modal::Msg(tr("Cookies, cache, and site data were cleared.").into()));
                 }
-                None => self.modals.push(Modal::Msg(tr("Buka satu situs dulu, lalu coba lagi. Mesin web sedang tidak menyala.").into())),
+                None => self.modals.push(Modal::Msg(tr("Open any website first, then try again. The web engine is not running.").into())),
                 }
             }
             Ev::MarkOpen(i, mode) => {
@@ -2782,7 +2798,7 @@ impl App {
                 if added > 0 {
                     self.save_marks();
                     self.load_icons();
-                    self.toast(trf("Đã dán {} dấu trang.", &[&added]));
+                    self.toast(trf("Pasted {} bookmarks.", &[&added]));
                 }
             }
             Ev::AddPageHere(folder) => self.open_add_mark_in(&folder, true),
@@ -2795,21 +2811,21 @@ impl App {
             Ev::MarkSort(dir) => {
                 store::sort_marks(&mut self.marks, &dir);
                 self.save_marks();
-                self.toast(tr("Đã sắp xếp theo tên.").into());
+                self.toast(tr("Sorted by name.").into());
             }
             Ev::BookmarkTab(id) => {
                 if let Some(i) = self.index(id) {
                     let (u, t) = (self.tabs[i].url.clone(), self.tabs[i].label().to_string());
                     if self.tabs[i].page == Page::Web && self.add_bookmark(&u, &t, "") {
-                        self.toast(tr("Đã thêm dấu trang.").into());
+                        self.toast(tr("Bookmark added.").into());
                     }
                 }
             }
             Ev::BookmarkUrl(u, t) => {
                 if self.add_bookmark(&u, &t, "") {
-                    self.toast(tr("Đã thêm dấu trang.").into());
+                    self.toast(tr("Bookmark added.").into());
                 } else {
-                    self.toast(tr("Trang này đã có trong dấu trang.").into());
+                    self.toast(tr("This page is already bookmarked.").into());
                 }
             }
             Ev::PwaFound(id, json) => {
@@ -2824,9 +2840,9 @@ impl App {
             Ev::InstallAppDone(r) => match r {
                 Ok(name) => {
                     self.apps = pwa::load(&self.dir);
-                    self.modals.push(Modal::Msg(trf("Đã cài ứng dụng {}. Lối tắt ở Desktop và menu Start.", &[&name])));
+                    self.modals.push(Modal::Msg(trf("Installed {}. Shortcuts are on the Desktop and Start menu.", &[&name])));
                 }
-                Err(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Không cài được ứng dụng.")))),
+                Err(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Could not install the app.")))),
             },
             Ev::AppOpen(i) => {
                 if let Some(app) = self.apps.get(i).cloned() {
@@ -2839,7 +2855,7 @@ impl App {
                 if let Some(app) = self.apps.get(i).cloned() {
                     pwa::uninstall(&self.dir, &app.url);
                     self.apps = pwa::load(&self.dir);
-                    self.toast(trf("Đã gỡ ứng dụng {}.", &[&app.name]));
+                    self.toast(trf("Removed {}.", &[&app.name]));
                 }
             }
             Ev::ClearDo => self.clear_do(),
@@ -2861,6 +2877,9 @@ impl App {
                 self.save_settings();
             }
             Ev::Cmd(c) => self.command(c),
+            Ev::Gesture(id, seq) => self.gesture(id, &seq),
+            Ev::SuperDrag(id, msg) => self.super_drag(id, &msg),
+            Ev::MediaList(id, msg) => self.media_list(id, &msg),
             Ev::Go(t) => {
                 let u = internal_url(&t).unwrap_or_else(|| store::resolve_in(&t, self.set.engine, &self.set.custom_engines));
                 self.open_new(&u);
@@ -2870,14 +2889,14 @@ impl App {
                 self.reanchor_pw_bubble();
                 self.cur().seen = Instant::now();
                 self.hide_suggest();
-                // Window diperkecil: tak ada yang terlihat, jadi segera tidurkan tab
-                // dan lepas memorinya supaya Aura ringan saat kerja di aplikasi lain.
-                // sync() dulu agar view tak terlihat (syarat TrySuspend), baru suspend.
+                // Cửa sổ bị thu nhỏ: không còn gì nhìn thấy, nên cho tab ngủ ngay
+                // và giải phóng bộ nhớ của chúng để Aura nhẹ khi làm việc trong ứng dụng khác.
+                // sync() trước để view không còn nhìn thấy (điều kiện của TrySuspend), rồi mới suspend.
                 if min {
                     self.sync();
                     self.sleep_all_now();
                 } else {
-                    self.ext_msg(); // pemasangan yang selesai selagi jendela diperkecil
+                    self.ext_msg(); // việc cài đặt hoàn tất trong khi cửa sổ bị thu nhỏ
                 }
             }
             Ev::Moved => {
@@ -2897,7 +2916,7 @@ impl App {
                 }
             }
             Ev::Focus => {
-                // Pengguna mungkin baru kembali dari pengaturan Windows.
+                // Người dùng có thể vừa trở về từ Cài đặt Windows.
                 self.is_default = crate::shell::is_default();
                 if self.cur().page == Page::Web && !self.minimized {
                     if let Some(v) = &self.cur().view {
@@ -2932,15 +2951,15 @@ impl App {
                     self.tabs[i].pip = on;
                 }
                 if !on && !off {
-                    self.modals.push(Modal::Msg(tr("Tidak ada video yang bisa dipindah di halaman ini. Putar videonya dulu, lalu coba lagi.").into()));
+                    self.modals.push(Modal::Msg(tr("No video on this page can be moved. Play the video first, then try again.").into()));
                 }
             }
             Ev::Import(f) => self.import(&f),
             Ev::ImportFile => self.modals.push(Modal::ImportFile),
             Ev::ExportMarks(f) => {
                 let m = match std::fs::write(&f, crate::shell::to_html(&self.marks)) {
-                    Ok(_) => trf("{} bookmark disimpan ke berkas.", &[&self.marks.len()]),
-                    Err(e) => format!("{}\n\n{e}", tr("Bookmark gagal disimpan ke berkas.")),
+                    Ok(_) => trf("{} bookmarks saved to the file.", &[&self.marks.len()]),
+                    Err(e) => format!("{}\n\n{e}", tr("The bookmarks could not be saved to the file.")),
                 };
                 self.modals.push(Modal::Msg(m));
             }
@@ -2977,7 +2996,7 @@ impl App {
                 let t = &self.tabs[self.active];
                 match &t.view {
                     Some(v) if t.page == Page::Web && t.url.starts_with("http") => v.translate_page(&self.set.tr_lang),
-                    _ => self.modals.push(Modal::Msg(tr("Buka halaman web dulu untuk memakai fitur ini.").into())),
+                    _ => self.modals.push(Modal::Msg(tr("Open a web page first to use this.").into())),
                 }
             }
             Ev::TrRestore => {
@@ -3114,7 +3133,7 @@ impl App {
             }
             Ev::DlNew(id, op) => {
                 self.dl_new(id, op);
-                // Tautan unduhan bukan halaman: alamat kembali ke halaman yang sedang tampil.
+                // Liên kết tải xuống không phải trang: địa chỉ trở về trang đang hiện.
                 if let Some(i) = self.index(id) {
                     let src = self.tabs[i].view.as_ref().map(|v| v.source()).unwrap_or_default();
                     if src.starts_with("http") || src.starts_with("file") {
@@ -3130,7 +3149,7 @@ impl App {
                 self.side_open = self.side_hot;
             }
             Ev::WebBack(x, y) => {
-                // Selama tab punya riwayat, mesin web yang mundur. Bila habis, samakan dengan tombol Kembali.
+                // Trong khi tab còn lịch sử, máy web là bên lùi lại. Nếu hết, khớp với nút Quay lại.
                 let a = self.content;
                 let t = &self.tabs[self.active];
                 let inside = x >= a.left && x < a.right && y >= a.top && y < a.bottom;
@@ -3250,8 +3269,8 @@ impl App {
                 paint = false;
             }
             Ev::PopBlur => {
-                // Abaikan kabar basi bila menu lain sudah terbuka lagi.
-                // Pertanyaan tidak hilang hanya karena pengguna pindah ke aplikasi lain.
+                // Bỏ qua tin cũ nếu menu khác đã mở lại.
+                // Câu hỏi không biến mất chỉ vì người dùng chuyển sang ứng dụng khác.
                 let fg = unsafe { GetForegroundWindow() };
                 let mut pid = 0;
                 unsafe { GetWindowThreadProcessId(fg, Some(&mut pid)) };
@@ -3270,13 +3289,13 @@ impl App {
         }
     }
 
-    /// Nyalakan atau matikan timer animasi sesuai kebutuhan.
+    /// Bật hoặc tắt timer hoạt hình theo nhu cầu.
     fn drive(&mut self) {
         self.side_timers();
         let ms = match self.moving() {
             false => 0,
             true if self.easing() => 10,
-            true => 33, // hanya lingkaran muat: cukup 30 gambar per detik
+            true => 33, // chỉ vòng tròn tải: 30 hình mỗi giây là đủ
         };
         if ms != self.anim_ms {
             self.anim_ms = ms;
@@ -3290,7 +3309,7 @@ impl App {
         }
     }
 
-    /// Timer yang hidup hanya bila perlu: unduhan (3) dan intipan layar penuh (4).
+    /// Timer chỉ sống khi cần: tải xuống (3) và hé nhìn toàn màn hình (4).
     fn side_timers(&mut self) {
         let want = (self.dl_running(), self.user_full);
         for (id, ms, on, was) in [(3, 250, want.0, self.timers.0), (4, 120, want.1, self.timers.1)] {
@@ -3323,12 +3342,12 @@ impl App {
             }
         };
         let (Some(i), Some(env)) = (i, &self.env) else {
-            let _ = unsafe { ctl.Close() }; // tab sudah ditutup saat mesin masih disiapkan
+            let _ = unsafe { ctl.Close() }; // tab đã đóng trong khi máy vẫn đang được chuẩn bị
             return;
         };
         match View::new(ctl, env, id) {
             Ok(mut v) => {
-                crate::inspeksi::watch(v.process());
+                crate::inspect::watch(v.process());
                 v.bounds(self.content);
                 v.show(false);
                 let t = &mut self.tabs[i];
@@ -3338,7 +3357,7 @@ impl App {
                 t.creating = false;
                 t.shown = false;
                 t.view = Some(v);
-                // Ekstensi disiapkan sebelum halaman pertama dimuat.
+                // Tiện ích được chuẩn bị trước khi trang đầu tiên được nạp.
                 if normal && !std::mem::replace(&mut self.ext_synced, true) {
                     self.sync_exts();
                 }
@@ -3355,6 +3374,88 @@ impl App {
             }
             Err(e) => self.view_failed(i, &e),
         }
+    }
+
+    /// Cử chỉ chuột (giữ chuột phải kéo): L quay lại, R tiến, U đầu trang,
+    /// D cuối trang, UD tải lại, DU tab mới, DR đóng tab, UL mở lại tab.
+    fn gesture(&mut self, id: u64, seq: &str) {
+        if !self.set.mouse_gestures || self.tabs.get(self.active).is_none_or(|t| t.id != id) {
+            return;
+        }
+        match seq {
+            "L" => self.command(Cmd::Back),
+            "R" => self.command(Cmd::Forward),
+            "U" => self.exec_active("scrollTo({top:0,behavior:'smooth'})"),
+            "D" => self.exec_active("scrollTo({top:document.body.scrollHeight,behavior:'smooth'})"),
+            "UD" => self.command(Cmd::Reload),
+            "DU" => self.command(Cmd::NewTab),
+            "DR" => self.command(Cmd::CloseTab),
+            "UL" => self.command(Cmd::Reopen),
+            _ => {}
+        }
+    }
+
+    fn exec_active(&mut self, js: &str) {
+        if let Some(v) = &self.tabs[self.active].view {
+            v.exec(js);
+        }
+    }
+
+    /// Kéo thả siêu tốc: liên kết/ảnh mở tab mới, chữ đã chọn tìm kiếm tab mới.
+    fn super_drag(&mut self, id: u64, msg: &str) {
+        if !self.set.super_drag || self.tabs.get(self.active).is_none_or(|t| t.id != id) {
+            return;
+        }
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(msg) else { return };
+        let d = &v["__aura_drag"];
+        match d["kind"].as_str() {
+            Some("link") | Some("image") => {
+                if let Some(url) = d["url"].as_str().filter(|u| u.starts_with("http")) {
+                    let url = url.to_string();
+                    self.open_new(&url);
+                }
+            }
+            Some("text") => {
+                if let Some(text) = d["text"].as_str().filter(|t| !t.trim().is_empty()) {
+                    let url = store::resolve_in(text, self.set.engine, &self.set.custom_engines);
+                    self.open_new(&url);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Tải video/âm thanh trực tiếp trên trang (menu chuột phải). Chỉ tệp
+    /// đơn trực tiếp; luồng chia đoạn/DRM không hỗ trợ và không lách.
+    fn media_download(&mut self) {
+        if self.tabs[self.active].page != Page::Web {
+            self.toast("Mở trang web có video hoặc âm thanh rồi thử lại.".into());
+            return;
+        }
+        self.exec_active(include_str!("../assets/js/media-download.js"));
+    }
+
+    fn media_list(&mut self, id: u64, msg: &str) {
+        if self.tabs.get(self.active).is_none_or(|t| t.id != id) {
+            return;
+        }
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(msg) else { return };
+        let items = v["__aura_media"].as_array().cloned().unwrap_or_default();
+        let Some(first) = items.first().and_then(|i| i["url"].as_str()) else {
+            self.toast("Trang này không có tệp video/âm thanh trực tiếp để tải.".into());
+            return;
+        };
+        let url = first.to_string();
+        let name = url.split(['?', '#']).next().unwrap_or("")
+            .rsplit('/').next().unwrap_or("media").to_string();
+        let name = if name.contains('.') { name } else { format!("{name}.mp4") };
+        // Tải qua fetch trong trang (giữ cookie của trang), lưu blob xuống
+        // thư mục tải xuống. Trang chặn CORS thì mở tệp ở tab mới để lưu tay.
+        let js = format!(
+            "fetch({url:?},{{credentials:'include'}}).then(r=>{{if(!r.ok)throw 0;return r.blob()}}).then(b=>{{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download={name:?};a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}).catch(()=>{{chrome.webview.postMessage(JSON.stringify({{__aura_media_open:{url:?}}}))}})"
+        );
+        self.exec_active(&js);
+        self.toast(format!("Đang tải {name}…"));
     }
 
     fn command(&mut self, c: Cmd) {
@@ -3464,11 +3565,14 @@ impl App {
                 if t.page == Page::Web && !t.url.is_empty() {
                     let clean = clean_link(&t.url);
                     if crate::shell::copy_text(&clean) {
-                        self.modals.push(Modal::Msg(trf("Tautan bersih disalin: {}", &[&clean])));
+                        self.modals.push(Modal::Msg(trf("Clean link copied: {}", &[&clean])));
                     }
                 }
             }
             Cmd::Apps => self.open_page(Page::Apps),
+            Cmd::Privacy => self.open_page(Page::Privacy),
+            Cmd::MediaDownload => self.media_download(),
+
             Cmd::InstallApp => self.install_app(),
             Cmd::ClearDataDlg => self.modals.push(Modal::ClearDialog),
             Cmd::Passwords => self.open_page(Page::Passwords),
@@ -3518,7 +3622,7 @@ impl App {
                 if done {
                     self.remember_zoom();
                 } else {
-                    self.modals.push(Modal::Msg(tr("Buka halaman web dulu untuk memakai fitur ini.").into()));
+                    self.modals.push(Modal::Msg(tr("Open a web page first to use this.").into()));
                 }
             }
             Cmd::Pip | Cmd::Reader | Cmd::Print => {
@@ -3530,7 +3634,7 @@ impl App {
                         Cmd::Reader => v.reader(dark),
                         _ => v.print(),
                     },
-                    _ => self.modals.push(Modal::Msg(tr("Buka halaman web dulu untuk memakai fitur ini.").into())),
+                    _ => self.modals.push(Modal::Msg(tr("Open a web page first to use this.").into())),
                 }
             }
             Cmd::Private => self.modals.push(Modal::Private),
@@ -3549,8 +3653,8 @@ impl App {
         }
     }
 
-    /// Masuk atau keluar layar penuh. Fokus dipindah dari kotak alamat yang ikut tersembunyi,
-    /// supaya F11 dan Esc tetap terbaca.
+    /// Vào hoặc ra khỏi chế độ toàn màn hình. Tiêu điểm được chuyển khỏi ô địa chỉ vốn cũng bị ẩn,
+    /// để F11 và Esc vẫn đọc được.
     fn set_full(&mut self, on: bool) {
         self.user_full = on;
         self.peek = false;
@@ -3563,8 +3667,8 @@ impl App {
         }
     }
 
-    /// Tidurkan sekarang semua tab yang boleh ditidurkan (dipakai saat window diperkecil).
-    /// Aturannya sama dengan `can_sleep`: tab tersemat, bersuara, PiP, mengunduh, atau memuat tetap jalan.
+    /// Cho ngủ ngay mọi tab được phép ngủ (dùng khi cửa sổ bị thu nhỏ).
+    /// Quy tắc giống `can_sleep`: tab đã ghim, có âm thanh, PiP, đang tải xuống, hoặc đang nạp vẫn chạy tiếp.
     fn sleep_all_now(&mut self) {
         for t in self.tabs.iter_mut().filter(|t| t.can_sleep()) {
             if let Some(v) = &mut t.view {
@@ -3573,7 +3677,7 @@ impl App {
         }
     }
 
-    /// Penghemat memori: tidurkan tab yang tidak dilihat dan tidak bersuara.
+    /// Tiết kiệm bộ nhớ: cho ngủ các tab không được xem và không có âm thanh.
     fn tick(&mut self) -> bool {
         self.save_all();
         self.maybe_sync();
@@ -3584,7 +3688,7 @@ impl App {
             self.mem = engine::memory_report(self.env.as_ref());
             changed |= before != self.mem_total();
         }
-        // Lava berubah hanya bila bergeser jelas, supaya wallpaper tidak dilukis bolak-balik.
+        // Dung nham chỉ thay đổi khi dịch chuyển rõ rệt, để hình nền không bị vẽ qua vẽ lại.
         let level = self.heat() * 4.0;
         if (level - self.lava as f32).abs() > 0.65 {
             self.lava = level.round() as i32;
@@ -3604,7 +3708,7 @@ impl App {
         let (sleep, drop_after) = (Duration::from_secs(sleep_secs), Duration::from_secs(self.set.discard_min * 60));
         let quiet = crate::shell::idle_ms() >= 700;
         for t in self.tabs.iter_mut().filter(|t| t.tidy > 0 && !t.loading) {
-            // Menunggu pengguna diam sejenak, karena pembersihan menjeda skrip halaman sekejap.
+            // Chờ người dùng yên một lúc, vì việc dọn dẹp tạm dừng script của trang trong chốc lát.
             if t.tidy > 1 || !quiet {
                 t.tidy = (t.tidy - 1).max(1);
                 continue;
@@ -3634,7 +3738,7 @@ impl App {
             }
         }
         if self.intro.is_none() && self.tabs[self.active].page != Page::Home || self.minimized {
-            self.wall = None; // bitmap wallpaper hanya disimpan selama home page dipakai
+            self.wall = None; // bitmap hình nền chỉ được giữ trong khi trang chủ đang được dùng
         }
         if self.intro.is_none() && self.tabs[self.active].page != Page::Settings || self.minimized {
             self.thumbs.clear();
@@ -3647,7 +3751,7 @@ impl App {
         changed
     }
 
-    /// Tutup Tab Bara yang waktunya habis. Tab yang sedang mengunduh menunggu unduhannya selesai.
+    /// Đóng tab Than hồng đã hết thời gian. Tab đang tải xuống chờ lượt tải của nó xong.
     fn burn_out(&mut self) -> bool {
         while let Some(i) = self.tabs.iter().position(|t| t.downloads == 0 && t.burn.is_some_and(|b| b <= Instant::now())) {
             if self.tabs.len() == 1 {
@@ -3658,7 +3762,7 @@ impl App {
         self.tabs.iter().any(|t| t.burn.is_some()) && !self.minimized
     }
 
-    /// Kursor sedang di atas bar tab samping.
+    /// Con trỏ đang ở trên thanh tab bên.
     fn over_side(&self) -> bool {
         let mut p = POINT::default();
         unsafe {
@@ -3668,7 +3772,7 @@ impl App {
         p.x >= 0 && p.x < self.content.left && p.y >= self.content.top
     }
 
-    /// Ambil bookmark dari sebuah berkas, dan riwayatnya bila berkas itu milik profil browser lain.
+    /// Lấy dấu trang từ một tệp, và lịch sử của nó nếu tệp đó thuộc hồ sơ trình duyệt khác.
     fn import(&mut self, file: &std::path::Path) {
         let (file, tmp) = (file.to_path_buf(), self.dir.join("impor-sementara"));
         self.ext_job(move || {
@@ -3681,7 +3785,7 @@ impl App {
 
     pub(super) fn imported(&mut self, marks: Option<Vec<Bookmark>>, visits: Vec<Visit>) {
         if marks.is_none() && visits.is_empty() {
-            self.modals.push(Modal::Msg(tr("Bookmark itu tidak bisa dibaca.").into()));
+            self.modals.push(Modal::Msg(tr("Those bookmarks could not be read.").into()));
             return;
         }
         let mut have: std::collections::HashSet<String> = self.marks.iter().map(|m| m.url.clone()).collect();
@@ -3690,12 +3794,12 @@ impl App {
         self.save_marks();
         self.load_icons();
         let marks = self.marks.len() - before;
-        let mut msg = trf("{} bookmark ditambahkan. Yang sudah ada tidak digandakan.", &[&marks]);
+        let mut msg = trf("{} bookmarks added. Ones you already had were skipped.", &[&marks]);
         if !visits.is_empty() && !self.private {
             let n = self.history.len();
             self.history = sync::merge_history(visits, &self.history);
             self.history_dirty = true;
-            msg = trf("{} bookmark dan {} riwayat ditambahkan. Yang sudah ada tidak digandakan.", &[&marks, &self.history.len().saturating_sub(n)]);
+            msg = trf("{} bookmarks and {} history entries added. Existing ones were not duplicated.", &[&marks, &self.history.len().saturating_sub(n)]);
         }
         self.modals.push(Modal::Msg(msg));
     }
@@ -3703,10 +3807,10 @@ impl App {
     fn use_image(&mut self, src: PathBuf) {
         let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("jpg").to_ascii_lowercase();
         if Image::from_file(&src).is_none() {
-            self.modals.push(Modal::Msg(tr("Gambar itu tidak bisa dibaca. Pakai berkas JPG, PNG, atau BMP.").into()));
+            self.modals.push(Modal::Msg(tr("That image could not be read. Use a JPG, PNG, or BMP file.").into()));
             return;
         }
-        // Disalin supaya wallpaper tetap ada walau gambar aslinya dipindah.
+        // Sao chép để hình nền vẫn còn dù ảnh gốc bị di chuyển.
         let name = format!("wallpaper-{}.{ext}", now());
         match std::fs::copy(&src, self.dir.join(&name)) {
             Ok(_) => {
@@ -3720,14 +3824,14 @@ impl App {
             }
             Err(e) => {
                 let _ = std::fs::remove_file(self.dir.join(&name));
-                self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Wallpaper gagal disimpan."))));
+                self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The wallpaper could not be saved."))));
             }
         }
     }
 
-    // ---- tata letak ----
+    // ---- bố cục ----
 
-    /// Samakan jendela anak (kotak alamat, halaman web) dengan state.
+    /// Đồng bộ cửa sổ con (ô địa chỉ, trang web) với state.
     fn sync(&mut self) {
         self.apply_fullscreen();
         FULL.set(self.user_full);
@@ -3735,11 +3839,11 @@ impl App {
         let _ = unsafe { GetClientRect(self.hwnd, &mut r) };
         let top = self.chrome_h();
         let side = self.side_w(r.right);
-        // Tab samping yang melebar menggeser halaman, bukan menyempitkannya: isinya tidak disusun ulang.
+        // Thanh tab bên mở rộng đẩy trang sang, không thu hẹp trang: nội dung không bị sắp xếp lại.
         let wide = self.set.side_slim && self.side_open && side > 0;
         let left = if wide { self.s(224) } else { side };
-        // Panel samping ekstensi hanya mengambil ruang saat terbuka (bisa ditutup),
-        // tidak permanen memakan area duyệt web.
+        // Panel bên của tiện ích chỉ chiếm không gian khi mở (có thể đóng),
+        // không chiếm vĩnh viễn vùng duyệt web.
         let panel = self.panel_w(r.right);
         let content = rect(left, top, (r.right - side - panel).max(0), (r.bottom - top).max(0));
         let resized = content != self.content && !self.minimized;
@@ -3908,7 +4012,7 @@ impl App {
         changed
     }
 
-    /// Dựng danh sách gợi ý: dòng đầu là hành động khớp ketikan (pintasan / mở thẳng / tìm kiếm),
+    /// Dựng danh sách gợi ý: dòng đầu là hành động khớp nội dung gõ (phím tắt / mở thẳng / tìm kiếm),
     /// rồi tab đang mở, bookmark và lịch sử khớp không dấu (tối đa 3 dòng khi có gợi ý Google).
     /// Gợi ý Google trực tuyến về sau qua `Ev::GoogleSugg` và được ghép thêm, tối đa 9 dòng.
     fn build_suggest(&mut self, text: &str) {
@@ -3921,7 +4025,7 @@ impl App {
             self.sugg_sel = if self.sugg.is_empty() { -1 } else { 0 };
             return;
         }
-        // Kata kunci omnibox tiện ích: gợi ý do tiện ích cung cấp.
+        // Từ khóa omnibox tiện ích: gợi ý do tiện ích cung cấp.
         if let Some((id, kw, text)) = self.omni_match(q) {
             let started = self.omni_ext.as_ref().is_none_or(|(i, _, _)| *i != id);
             let changed = self.omni_ext.as_ref().is_none_or(|(_, _, t)| *t != text);
@@ -3932,7 +4036,7 @@ impl App {
             let name = self.omni_name(&id);
             self.sugg = vec![Sugg {
                 url: text.clone(),
-                title: if text.is_empty() { trf("Ketik untuk mencari di {}", &[&name]) } else { text.clone() },
+                title: if text.is_empty() { trf("Type to search in {}", &[&name]) } else { text.clone() },
                 sub: name,
                 fill: format!("{kw} {text}"),
                 kind: 5,
@@ -3959,28 +4063,28 @@ impl App {
             (Sugg { url: internal, title, sub: "Aura".into(), fill: text.into(), kind: 0 }, q.to_string(), false)
         } else if let Some((name, query, url)) = parse_shortcut(q) {
             let title = if query.is_empty() {
-                trf("Buka {}", &[&name])
+                trf("Open {}", &[&name])
             } else {
-                trf("Cari di {}: {}", &[&name, &query])
+                trf("Search {} for: {}", &[&name, &query])
             };
             (Sugg { url, title, sub: name.into(), fill: text.into(), kind: 0 }, query, false)
         } else if let Some(host) = complete_host(q, &self.marks, &self.history) {
             let url = store::resolve_in(&host, self.set.engine, &self.set.custom_engines);
-            (Sugg { url, title: host.clone(), sub: tr("Buka situs").into(), fill: host, kind: 0 }, q.to_string(), sugg_online_ok(q))
+            (Sugg { url, title: host.clone(), sub: tr("Open site").into(), fill: host, kind: 0 }, q.to_string(), sugg_online_ok(q))
         } else {
             let url = store::resolve_in(q, self.set.engine, &self.set.custom_engines);
             let direct = !q.contains(char::is_whitespace)
                 && (url.starts_with("https://") || url.starts_with("http://"))
                 && (q.contains('.') || lower.starts_with("localhost"));
             if direct {
-                (Sugg { url, title: q.into(), sub: tr("Buka situs").into(), fill: text.into(), kind: 0 }, q.to_string(), false)
+                (Sugg { url, title: q.into(), sub: tr("Open site").into(), fill: text.into(), kind: 0 }, q.to_string(), false)
             } else {
                 // Dòng đầu tìm bằng máy tìm đã chọn (mặc định Google): "Tìm trên Google: …".
                 let engine = ENGINES.get(self.set.engine).unwrap_or(&ENGINES[0]).0;
-                (Sugg { url, title: trf("Cari di {}: {}", &[&engine, &q]), sub: engine.into(), fill: text.into(), kind: 0 }, q.to_string(), sugg_online_ok(q))
+                (Sugg { url, title: trf("Search {} for: {}", &[&engine, &q]), sub: engine.into(), fill: text.into(), kind: 0 }, q.to_string(), sugg_online_ok(q))
             }
         };
-        // Không gửi ketikan lên Google ở cửa sổ riêng tư hay tab Than hồng, và không bao giờ khi đã tắt.
+        // Không gửi nội dung gõ lên Google ở cửa sổ riêng tư hay tab Than hồng, và không bao giờ khi đã tắt.
         let eligible = search_like && self.set.online_suggest && !self.private && self.tabs[self.active].burn.is_none();
         let tabs: Vec<(String, String)> = self
             .tabs
@@ -4195,7 +4299,7 @@ impl App {
         let _ = unsafe { ShowWindow(self.popup, SW_HIDE) };
     }
 
-    // ---- tetikus ----
+    // ---- chuột ----
 
     fn find(&self, x: i32, y: i32) -> Option<Hit> {
         self.hits.iter().rev().find(|(r, _)| hit(r, x, y)).map(|h| h.1)
@@ -4407,9 +4511,9 @@ impl App {
         changed
     }
 
-    // ---- halaman daftar ----
+    // ---- trang danh sách ----
 
-    /// Folder yang sedang dibuka, atau kosong bila isinya sudah habis.
+    /// Thư mục đang mở, hoặc trống nếu nội dung của nó đã hết.
     pub(super) fn open_dir(&self) -> &str {
         if self.marks.iter().any(|m| m.folder == self.mark_dir) { &self.mark_dir } else { "" }
     }
@@ -4427,7 +4531,7 @@ impl App {
         }
     }
 
-    /// Judul, keterangan, teks kanan, bisa dihapus.
+    /// Tiêu đề, mô tả, chữ bên phải, có thể xóa.
     fn row(&self, i: usize) -> (String, String, String, bool) {
         match self.tabs[self.active].page {
             Page::History => {
@@ -4435,8 +4539,8 @@ impl App {
                 (v.title.clone(), v.url.clone(), when(v.time), true)
             }
             Page::Bookmarks => match self.mark_rows()[i] {
-                Entry::Up => (tr("Semua bookmark").into(), String::new(), String::new(), false),
-                Entry::Folder(i, n) => (self.marks[i].folder.clone(), String::new(), trf("{} bookmark", &[&n]), true),
+                Entry::Up => (tr("All bookmarks").into(), String::new(), String::new(), false),
+                Entry::Folder(i, n) => (self.marks[i].folder.clone(), String::new(), trf("{} bookmarks", &[&n]), true),
                 Entry::Mark(i) => (self.marks[i].title.clone(), self.marks[i].url.clone(), String::new(), true),
             },
             _ => (tr(&self.mem[i].0).to_string(), String::new(), format!("{:.1} MB", self.mem[i].1 as f64 / 1048576.0), false),
@@ -4490,8 +4594,8 @@ fn google_search_url(q: &str) -> String {
     out
 }
 
-/// Ketikan có giống truy vấn tìm kiếm không, để mới hỏi Google gợi ý:
-/// không pintasan @/!, không proxy:/dns:, không URL nội bộ, không địa chỉ miền/email gõ thẳng.
+/// Nội dung gõ có giống truy vấn tìm kiếm không, để mới hỏi Google gợi ý:
+/// không phím tắt @/!, không proxy:/dns:, không URL nội bộ, không địa chỉ miền/email gõ thẳng.
 fn sugg_online_ok(q: &str) -> bool {
     let q = q.trim();
     let lower = q.to_ascii_lowercase();
@@ -4538,7 +4642,7 @@ fn merge_google(base: Vec<Sugg>, query: &str, results: &[(String, String)]) -> V
     out
 }
 
-/// Tanggal menurut bahasa yang dipilih. `short` memakai pola ringkas.
+/// Ngày theo ngôn ngữ đã chọn. `short` dùng mẫu gọn.
 fn date(t: &SYSTEMTIME, short: bool) -> String {
     use windows::Win32::Globalization::{GetDateFormatEx, DATE_LONGDATE, ENUM_DATE_FORMATS_FLAGS};
     let mut b = [0u16; 128];
@@ -4553,7 +4657,7 @@ fn date(t: &SYSTEMTIME, short: bool) -> String {
     String::from_utf16_lossy(&b[..(n - 1).max(0) as usize])
 }
 
-/// Teks sebuah kontrol jendela.
+/// Chữ của một điều khiển cửa sổ.
 fn win_text(h: HWND) -> String {
     let mut buf = [0u16; 2048];
     let n = unsafe { GetWindowTextW(h, &mut buf) } as usize;
@@ -4571,7 +4675,7 @@ fn when(unix: u64) -> String {
     format!("{} {:02}:{:02}", date(&loc, true), loc.wHour, loc.wMinute)
 }
 
-/// Hanya yang butuh dialog Windows atau menutup jendela; sisanya digambar sendiri di `ui`.
+/// Chỉ những thứ cần hộp thoại Windows hoặc đóng cửa sổ; phần còn lại tự vẽ trong `ui`.
 fn run_modal(m: Modal) {
     match m {
         Modal::PickImage => {
@@ -4605,12 +4709,12 @@ fn run_modal(m: Modal) {
             }
         }
         Modal::LoadUnpacked => {
-            if let Some(p) = crate::pick_folder(MAIN.get(), tr("Pilih folder ekstensi")) {
+            if let Some(p) = crate::pick_folder(MAIN.get(), tr("Choose extension folder")) {
                 dispatch(Ev::UnpackedPicked(p));
             }
         }
         Modal::PackFolder => {
-            if let Some(p) = crate::pick_folder(MAIN.get(), tr("Pilih folder untuk dikemas")) {
+            if let Some(p) = crate::pick_folder(MAIN.get(), tr("Choose a folder to pack")) {
                 dispatch(Ev::PackPicked(p));
             }
         }
@@ -4619,12 +4723,12 @@ fn run_modal(m: Modal) {
         },
         Modal::Private => {
             let r = std::env::current_exe().and_then(|e| {
-                // Jendela privat memakai pengaturan profil yang membukanya.
+                // Cửa sổ riêng tư dùng cài đặt của hồ sơ đã mở nó.
                 let profile = APP.with(|a| a.borrow().as_ref().map(|a| a.current_profile())).unwrap_or_default();
                 std::process::Command::new(e).arg("--private").arg(format!("--profile={profile}")).spawn()
             });
             if let Err(e) = r {
-                run_modal(Modal::Msg(format!("{}\n\n{e}", tr("Jendela privat gagal dibuka."))));
+                run_modal(Modal::Msg(format!("{}\n\n{e}", tr("The private window could not be opened."))));
             }
         }
         Modal::PickThemeFile => {
@@ -4633,7 +4737,7 @@ fn run_modal(m: Modal) {
             }
         }
         Modal::PickDownloadDir => {
-            if let Some(p) = crate::pick_folder(MAIN.get(), lang::tr("Chọn thư mục tải xuống")) {
+            if let Some(p) = crate::pick_folder(MAIN.get(), lang::tr("Choose download folder")) {
                 dispatch(Ev::DownloadDirPicked(p));
             }
         }
@@ -4662,12 +4766,12 @@ mod tests {
         assert_eq!(map_key(VK_G.0, true, true, false), Some(Cmd::GroupTab));
         assert_eq!(map_key(VK_D.0, true, true, false), Some(Cmd::CloseDuplicates));
         assert_eq!(map_key(VK_T.0, false, false, false), None);
-        // AltGr (Ctrl+Alt) dipakai untuk mengetik, bukan pintasan.
+        // AltGr (Ctrl+Alt) dùng để gõ, không phải phím tắt.
         assert_eq!(map_key(VK_D.0, true, false, true), None);
     }
 
     #[test]
-    fn halaman_internal() {
+    fn internal_page() {
         assert!(Page::from_url("madify://HISTORY/") == Page::History);
         assert!(Page::from_url("madify://pengaturan") == Page::Settings);
         assert!(Page::from_url("madify://ngawur") == Page::Home);

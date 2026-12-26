@@ -9,7 +9,7 @@ mod filters;
 mod gfx;
 mod google;
 mod icon;
-mod inspeksi;
+mod inspect;
 mod lang;
 mod scene;
 mod shell;
@@ -86,12 +86,12 @@ fn main() {
             fatal(&format!("Folder data tidak bisa dibuat:\n{}\n\n{e}", dir.display()));
             return;
         }
-        // Satu jendela biasa per folder data, supaya riwayat tidak saling menimpa.
+        // Một cửa sổ thường cho mỗi thư mục dữ liệu, để lịch sử không ghi đè lẫn nhau.
         let mut h = DefaultHasher::new();
         dir.hash(&mut h);
         let tag = HSTRING::from(format!("Aura-{:016x}", h.finish()));
         if !private && !secondary {
-            let _mutex = CreateMutexW(None, false, &tag); // sengaja dibiarkan hidup sampai proses selesai
+            let _mutex = CreateMutexW(None, false, &tag); // cố ý để sống đến khi tiến trình kết thúc
             if GetLastError() == ERROR_ALREADY_EXISTS {
                 hand_over(&tag, url);
                 return;
@@ -107,7 +107,7 @@ fn fatal(t: &str) {
     unsafe { MessageBoxW(None, &HSTRING::from(t), w!("Aura"), MB_OK | MB_ICONERROR) };
 }
 
-/// Serahkan alamat ke jendela yang sudah terbuka.
+/// Chuyển địa chỉ cho cửa sổ đã mở.
 unsafe fn hand_over(tag: &HSTRING, url: Option<String>) {
     let mut after = None;
     while let Ok(hwnd) = FindWindowExW(None, after, CLASS, PCWSTR::null()) {
@@ -127,7 +127,7 @@ unsafe fn hand_over(tag: &HSTRING, url: Option<String>) {
     }
 }
 
-/// Benar bila Windows memakai mode gelap untuk aplikasi.
+/// Đúng khi Windows dùng chế độ tối cho ứng dụng.
 pub fn system_dark() -> bool {
     let (mut v, mut n) = (1u32, 4u32);
     let _ = unsafe {
@@ -144,13 +144,13 @@ pub fn system_dark() -> bool {
     v == 0
 }
 
-/// Samakan bingkai jendela dengan tema aplikasi (warna judul: Windows 11 saja).
+/// Đồng bộ khung cửa sổ với chủ đề ứng dụng (màu tiêu đề: chỉ Windows 11).
 pub unsafe fn frame_mode(hwnd: HWND, dark: bool, bar: u32) {
     let (on, cap) = (BOOL::from(dark), gfx::cr(bar));
     let _ = DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &on as *const _ as *const _, 4);
     let _ = DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, &cap as *const _ as *const _, 4);
-    // Tampilan bezelless: hilangkan garis border jendela (DWMWA_COLOR_NONE).
-    // Bingkai resize tetap ada tapi tak terlihat, jadi window bisa tetap diubah ukurannya.
+    // Giao diện bezelless: loại bỏ đường viền cửa sổ (DWMWA_COLOR_NONE).
+    // Khung resize vẫn còn nhưng không nhìn thấy, nên cửa sổ vẫn thay đổi kích thước được.
     let none: u32 = 0xFFFF_FFFE;
     let _ = DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, &none as *const _ as *const _, 4);
 }
@@ -200,11 +200,11 @@ unsafe fn run(dir: PathBuf, private: bool, urls: Vec<String>, tag: &HSTRING, app
     }
     let app = App::new(hwnd, edit, popup, menu, dir, private, GetDpiForWindow(hwnd), app_name, secondary);
     APP.set(Some(app));
-    // Tab harus ada lebih dulu: ShowWindow langsung memicu WM_SIZE.
+    // Tab phải có trước: ShowWindow lập tức kích hoạt WM_SIZE.
     APP.with_borrow_mut(|a| a.as_mut().unwrap().start_urls(urls));
     let big = !secondary && APP.with_borrow_mut(|a| a.as_mut().unwrap().saved_place()).is_some_and(|p| {
         let r = RECT { left: p.0, top: p.1, right: p.2, bottom: p.3 };
-        // Monitornya bisa saja sudah dicabut: bilah atas harus tetap terjangkau.
+        // Màn hình của nó có thể đã bị rút: thanh trên vẫn phải với tới được.
         let bar = RECT { bottom: r.top + 40, ..r };
         if r.right - r.left < 200 || r.bottom - r.top < 200 || MonitorFromRect(&bar, MONITOR_DEFAULTTONULL).is_invalid() {
             return false;
@@ -213,7 +213,7 @@ unsafe fn run(dir: PathBuf, private: bool, urls: Vec<String>, tag: &HSTRING, app
         let _ = SetWindowPlacement(hwnd, &wp);
         p.4
     });
-    // Terapkan WM_NCCALCSIZE: bar judul bawaan hilang, bar tab naik ke atas.
+    // Áp dụng WM_NCCALCSIZE: thanh tiêu đề tích hợp biến mất, thanh tab dâng lên trên.
     let _ = SetWindowPos(hwnd, None, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
     let _ = ShowWindow(hwnd, if big { SW_SHOWMAXIMIZED } else { SW_SHOWDEFAULT });
     drain();
@@ -229,7 +229,7 @@ unsafe fn run(dir: PathBuf, private: bool, urls: Vec<String>, tag: &HSTRING, app
     Ok(())
 }
 
-/// Pintasan keyboard dan tombol khusus kotak alamat. Benar bila pesan sudah ditangani.
+/// Phím tắt bàn phím và nút đặc biệt của ô địa chỉ. Đúng khi thông điệp đã được xử lý.
 unsafe fn pre_translate(m: &MSG, hwnd: HWND, edit: HWND) -> bool {
     if m.hwnd != hwnd && m.hwnd != edit {
         if m.message != WM_KEYDOWN && m.message != WM_SYSKEYDOWN {
@@ -281,8 +281,8 @@ unsafe fn pre_translate(m: &MSG, hwnd: HWND, edit: HWND) -> bool {
         return true;
     }
     if m.hwnd == edit {
-        // Ctrl+A: pilih semua teks di kotak alamat. EDIT bawaan Win32 tidak
-        // melakukannya sendiri, jadi kita kirim EM_SETSEL(0, -1) manual.
+        // Ctrl+A: chọn mọi văn bản trong ô địa chỉ. EDIT tích hợp của Win32 không
+        // tự làm việc đó, nên ta gửi EM_SETSEL(0, -1) thủ công.
         if VIRTUAL_KEY(vk) == VK_A && GetKeyState(VK_CONTROL.0 as i32) < 0 {
             SendMessageW(edit, 0x00B1 /* EM_SETSEL */, Some(WPARAM(0)), Some(LPARAM(-1)));
             return true;
@@ -311,7 +311,7 @@ fn client_xy(hwnd: HWND, l: LPARAM) -> (i32, i32) {
     (p.x, p.y)
 }
 
-/// Tebal bingkai yang tidak terlihat di tepi jendela.
+/// Độ dày khung không nhìn thấy ở mép cửa sổ.
 unsafe fn frame_px(hwnd: HWND) -> i32 {
     let d = GetDpiForWindow(hwnd).max(96);
     GetSystemMetricsForDpi(SM_CYSIZEFRAME, d) + GetSystemMetricsForDpi(SM_CXPADDEDBORDER, d)
@@ -328,7 +328,7 @@ unsafe fn hit_test(hwnd: HWND, lp: LPARAM) -> u32 {
     }
     match at {
         1 => HTCAPTION,
-        2 => HTMAXBUTTON, // membuat Windows 11 menampilkan pilihan Snap
+        2 => HTMAXBUTTON, // khiến Windows 11 hiển thị lựa chọn Snap
         _ => HTCLIENT,
     }
 }
@@ -378,7 +378,7 @@ unsafe extern "system" fn main_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
         }),
         WM_SETTINGCHANGE => dispatch(Ev::Theme),
         WM_NCCALCSIZE if wp.0 != 0 => {
-            // Bingkai kiri, kanan, dan bawah tetap milik Windows; bagian atas dipakai bar tab.
+            // Khung trái, phải và dưới vẫn thuộc Windows; phần trên dùng cho thanh tab.
             let p = &mut *(lp.0 as *mut NCCALCSIZE_PARAMS);
             let top = p.rgrc[0].top;
             let r = DefWindowProcW(hwnd, msg, wp, lp);
@@ -439,7 +439,7 @@ unsafe extern "system" fn main_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
         }
         WM_MOUSELEAVE => dispatch(Ev::MouseLeave),
         WM_MOUSEWHEEL => dispatch(Ev::Wheel((wp.0 >> 16) as i16 as i32)),
-        // Windows mengabari jendela induk saat tombol mouse ditekan di atas halaman web.
+        // Windows thông báo cho cửa sổ cha khi nút chuột được nhấn trên trang web.
         WM_PARENTNOTIFY if wp.0 & 0xffff == WM_XBUTTONDOWN as usize && (wp.0 >> 16) & 1 != 0 => {
             let (x, y) = xy(lp);
             dispatch(Ev::WebBack(x, y));
@@ -525,8 +525,8 @@ unsafe extern "system" fn popup_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARA
     }
 }
 
-/// Jendela menu dan dialog buatan sendiri.
-/// Ô nhập dùng màu chủ đề Aura, di jendela utama maupun di dialog.
+/// Cửa sổ menu và hộp thoại tự tạo.
+/// Ô nhập dùng màu chủ đề Aura, ở cửa sổ chính cũng như trong hộp thoại.
 unsafe fn edit_colors(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     let (fg, bg, brush) = app::EDIT_COLORS.get();
     if brush.is_invalid() {
@@ -563,7 +563,7 @@ unsafe extern "system" fn menu_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
             dispatch(Ev::PopClick(x, y));
         }
         WM_LBUTTONDOWN | WM_RBUTTONDOWN => {
-            // Dengan tangkapan tetikus, klik di luar menu menutupnya (seperti menu asli Windows).
+            // Với việc bắt chuột, nhấp ngoài menu sẽ đóng nó (như menu gốc Windows).
             let (x, y) = xy(lp);
             let mut rc = RECT::default();
             let _ = GetClientRect(hwnd, &mut rc);
@@ -601,7 +601,7 @@ unsafe extern "system" fn toast_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARA
     }
 }
 
-/// Jendela kecil ekstensi: isinya milik mesin web, dan tertutup saat ditinggalkan.
+/// Cửa sổ nhỏ của tiện ích mở rộng: nội dung thuộc máy web và đóng khi bị rời đi.
 unsafe extern "system" fn ext_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     if msg == WM_ACTIVATE && wp.0 & 0xffff == 0 || msg == WM_CLOSE {
         app::post(Ev::Ext(app::ExtEv::Blur(hwnd.0 as isize)));
@@ -610,10 +610,10 @@ unsafe extern "system" fn ext_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM)
     DefWindowProcW(hwnd, msg, wp, lp)
 }
 
-/// Dialog pilih gambar untuk wallpaper.
+/// Hộp thoại chọn ảnh làm hình nền.
 pub fn pick_image(owner: HWND) -> Option<PathBuf> {
     let mut buf = [0u16; 1024];
-    let title = HSTRING::from(lang::tr("Pilih wallpaper"));
+    let title = HSTRING::from(lang::tr("Choose a wallpaper"));
     let filter: Vec<u16> = "JPG, PNG, BMP\0*.jpg;*.jpeg;*.png;*.bmp\0\0".encode_utf16().collect();
     let mut o = OPENFILENAMEW {
         lStructSize: size_of::<OPENFILENAMEW>() as u32,
@@ -632,7 +632,7 @@ pub fn pick_image(owner: HWND) -> Option<PathBuf> {
     Some(String::from_utf16_lossy(&buf[..n]).into())
 }
 
-/// Dialog berkas bookmark HTML, untuk dibuka atau disimpan.
+/// Hộp thoại tệp dấu trang HTML, để mở hoặc lưu.
 fn marks_dialog(owner: HWND, title: &str, save: bool) -> Option<PathBuf> {
     let mut buf = [0u16; 1024];
     if save {
@@ -661,11 +661,11 @@ fn marks_dialog(owner: HWND, title: &str, save: bool) -> Option<PathBuf> {
 }
 
 pub fn pick_marks(owner: HWND) -> Option<PathBuf> {
-    marks_dialog(owner, lang::tr("Impor bookmark"), false)
+    marks_dialog(owner, lang::tr("Import bookmarks"), false)
 }
 
 pub fn save_marks_as(owner: HWND) -> Option<PathBuf> {
-    marks_dialog(owner, lang::tr("Ekspor bookmark"), true)
+    marks_dialog(owner, lang::tr("Export bookmarks"), true)
 }
 
 /// Dialog tệp CSV mật khẩu (nhập/xuất, định dạng Chrome).
@@ -704,7 +704,7 @@ pub fn save_csv_as(owner: HWND) -> Option<PathBuf> {
     csv_dialog(owner, "Xuất mật khẩu ra CSV (chứa mật khẩu dạng rõ)", true)
 }
 
-/// Dialog pilih berkas ekstensi `.crx` untuk dipasang manual.
+/// Hộp thoại chọn tệp tiện ích mở rộng `.crx` để cài thủ công.
 /// Dialog chọn file giao diện Aura (.json) để nhập.
 pub fn pick_theme(owner: HWND) -> Option<PathBuf> {
     let mut buf = [0u16; 1024];
@@ -729,7 +729,7 @@ pub fn pick_theme(owner: HWND) -> Option<PathBuf> {
 
 pub fn pick_crx(owner: HWND) -> Option<PathBuf> {
     let mut buf = [0u16; 1024];
-    let title = HSTRING::from(lang::tr("Pilih berkas ekstensi (.crx)"));
+    let title = HSTRING::from(lang::tr("Choose extension file (.crx)"));
     let filter: Vec<u16> = "Ekstensi Chrome (.crx)\0*.crx\0\0".encode_utf16().collect();
     let mut o = OPENFILENAMEW {
         lStructSize: size_of::<OPENFILENAMEW>() as u32,
@@ -748,7 +748,7 @@ pub fn pick_crx(owner: HWND) -> Option<PathBuf> {
     Some(String::from_utf16_lossy(&buf[..n]).into())
 }
 
-/// Dialog pilih folder (ekstensi belum dikemas / folder yang akan dikemas).
+/// Hộp thoại chọn thư mục (tiện ích mở rộng chưa đóng gói / thư mục sẽ đóng gói).
 pub fn pick_folder(owner: HWND, title: &str) -> Option<PathBuf> {
     let title = HSTRING::from(title);
     let mut display = [0u16; 1024];

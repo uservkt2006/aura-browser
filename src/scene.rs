@@ -1,9 +1,9 @@
-//! Wallpaper bawaan: dilukis per piksel dengan rumus, jadi tidak ada berkas gambar.
-//! Semua fungsi menerima koordinat ternormalisasi: x dari 0 sampai rasio layar, y dari 0 (atas) sampai 1.
+//! Hình nền tích hợp: vẽ theo từng pixel bằng công thức, nên không có tệp ảnh.
+//! Mọi hàm nhận tọa độ đã chuẩn hóa: x từ 0 đến tỉ lệ màn hình, y từ 0 (trên) đến 1.
 
 type Rgb = [f32; 3];
 
-pub const NAMES: [&str; 6] = ["Sâm panh", "Sương ngọc", "Đất nung", "Biển lặng", "Mận chín", "Bình minh"];
+pub const NAMES: [&str; 6] = ["Sâm panh", "Sương ngọc", "Đất nung", "Biển lặng", "Mận chín", "Dawn"];
 
 fn hash(x: i32, y: i32) -> f32 {
     let mut h = (x as u32).wrapping_mul(374_761_393) ^ (y as u32).wrapping_mul(668_265_263);
@@ -48,7 +48,7 @@ fn add(a: Rgb, b: Rgb, k: f32) -> Rgb {
     [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 }
 
-/// Gradasi beberapa warna yang berjarak sama.
+/// Dải chuyển nhiều màu cách đều nhau.
 fn ramp(stops: &[u32], t: f32) -> Rgb {
     let p = t.clamp(0.0, 1.0) * (stops.len() - 1) as f32;
     let i = (p as usize).min(stops.len() - 2);
@@ -194,7 +194,7 @@ pub fn render(scene: usize, heat: f32, phase: usize, w: usize, h: usize) -> Vec<
                 for (i, p) in part.iter_mut().enumerate() {
                     let (x, y) = (i % w, n * rows + i / w);
                     let c = f(x as f32 * k, y as f32 * k, ar);
-                    let d = hash(x as i32, y as i32) - 0.5; // dither: gradasi tidak bergaris
+                    let d = hash(x as i32, y as i32) - 0.5; // dither: dải chuyển không bị sọc
                     let b = |v: f32| (v.clamp(0.0, 1.0) * 255.0 + 0.5 + d).clamp(0.0, 255.0) as u32;
                     *p = b(c[0]) << 16 | b(c[1]) << 8 | b(c[2]);
                 }

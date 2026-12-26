@@ -27,24 +27,24 @@ fn ease(t: f32) -> f32 {
     1.0 - (1.0 - t.clamp(0.0, 1.0)).powi(3)
 }
 
-/// Melewati sasaran sedikit lalu kembali, untuk kemunculan logo.
+/// Vượt qua đích một chút rồi quay lại, cho sự xuất hiện của logo.
 fn bounce(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0) - 1.0;
     1.0 + 2.7 * t * t * t + 1.7 * t * t
 }
 
 impl App {
-    // ---- akun ----
+    // ---- tài khoản ----
 
     pub(super) fn load_account(&mut self) {
         if !self.private {
-            self.account = load(&self.dir, "akun.json");
+            self.account = load(&self.dir, "account.json");
             self.load_photo();
         }
     }
 
     fn load_photo(&mut self) {
-        self.photo = self.account.as_ref().and_then(|_| Image::from_file(&self.dir.join("akun-foto"))).map(Rc::new);
+        self.photo = self.account.as_ref().and_then(|_| Image::from_file(&store::data_path(&self.dir, "account-photo"))).map(Rc::new);
     }
 
     pub(super) fn first_name(&self) -> Option<&str> {
@@ -54,7 +54,7 @@ impl App {
     pub(super) fn login(&mut self) {
         let Some(cfg) = google::config(&self.dir) else {
             self.modals.push(Modal::Msg(
-                tr("Login Google butuh berkas google.json dari Google Cloud di samping Aura.exe. Langkahnya ada di README.md.").into(),
+                tr("Google sign-in needs a google.json file from Google Cloud next to Aura.exe. The steps are in README.md.").into(),
             ));
             return;
         };
@@ -76,10 +76,10 @@ impl App {
         self.login = None;
         match r {
             Ok((a, photo, refresh)) => {
-                self.photo = None; // GDI+ mengunci berkas lama selama gambarnya dipakai
-                let file = self.dir.join("akun-foto");
+                self.photo = None; // GDI+ khóa tệp cũ trong lúc ảnh của nó được dùng
+                let file = self.dir.join("account-photo");
                 let _ = if photo.is_empty() { std::fs::remove_file(&file) } else { std::fs::write(&file, photo) };
-                Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "akun.json", &a);
+                Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "account.json", &a);
                 self.account = Some(a);
                 self.load_photo();
                 if self.set.drive_sync {
@@ -87,14 +87,14 @@ impl App {
                     self.start_sync();
                 }
             }
-            Err(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Login gagal. Coba lagi.")))),
+            Err(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Sign-in failed. Try again.")))),
         }
     }
 
     pub(super) fn logout(&mut self) {
         self.account = None;
         self.photo = None;
-        for f in ["akun.json", "akun-foto"] {
+        for f in ["account.json", "akun-foto"] {
             let _ = std::fs::remove_file(self.dir.join(f));
         }
         self.forget_sync();
@@ -110,7 +110,7 @@ impl App {
         }
     }
 
-    /// Kartu akun, dipakai di pengaturan dan di sambutan. Tingginya 104.
+    /// Thẻ tài khoản, dùng trong cài đặt và màn chào. Chiều cao 104.
     pub(super) fn account_card(&mut self, c: &Canvas, r: RECT) {
         let k = self.col();
         let dpi = self.dpi;
@@ -120,21 +120,21 @@ impl App {
         let (title, sub, label, hit, main) = match (&self.account, &self.login) {
             (Some(a), _) => {
                 let status = match self.sync_state {
-                    1 => tr("menyinkronkan…"),
-                    3 => tr("sinkron tertunda"),
-                    _ if self.refresh.is_some() => tr("tersinkron lewat Drive"),
+                    1 => tr("syncing…"),
+                    3 => tr("sync paused"),
+                    _ if self.refresh.is_some() => tr("synced via Drive"),
                     _ => "",
                 };
                 let sub = if status.is_empty() { a.email.clone() } else { format!("{} · {}", a.email, status) };
-                (a.name.clone(), sub, "Keluar dari akun", Hit::Logout, false)
+                (a.name.clone(), sub, "Sign out", Hit::Logout, false)
             }
             (None, Some(_)) => (
-                tr("Menunggu di browser…").to_string(), tr("Selesaikan login di browser yang baru terbuka").to_string(), "Batal", Hit::Logout, false,
+                tr("Waiting in your browser…").to_string(), tr("Finish signing in in the browser that just opened").to_string(), "Cancel", Hit::Logout, false,
             ),
             _ => {
                 let ready = google::config(&self.dir).is_some();
-                let sub = if ready { tr("Nama dan foto profilmu tampil di Aura") } else { tr("Login Google belum aktif: berkas google.json belum ada") };
-                (tr("Belum masuk").to_string(), sub.to_string(), "Masuk dengan Google", Hit::Login, ready)
+                let sub = if ready { tr("Your name and photo appear in Aura") } else { tr("Google sign-in is not set up yet: google.json is missing") };
+                (tr("Not signed in").to_string(), sub.to_string(), "Sign in with Google", Hit::Login, ready)
             }
         };
         let bw = c.text_width(tr(label), &self.fonts.semi) + s(40);
@@ -145,7 +145,7 @@ impl App {
         self.pill(c, b, "", label, hit, main);
     }
 
-    // ---- sambutan ----
+    // ---- màn chào ----
 
     pub(super) fn intro_start(&mut self) {
         self.intro = Some(Intro { step: 0, since: Instant::now() });
@@ -158,7 +158,7 @@ impl App {
         self.intro.as_ref().is_some_and(|i| i.since.elapsed() < Duration::from_millis(if i.step == 0 { 2600 } else { 500 }))
     }
 
-    /// 0 = lanjut, 1 = kembali, 2 = lewati semua.
+    /// 0 = tiếp tục, 1 = quay lại, 2 = bỏ qua tất cả.
     pub(super) fn intro_go(&mut self, how: u8) {
         let Some(i) = &mut self.intro else { return };
         match (how, i.step) {
@@ -194,7 +194,7 @@ impl App {
             self.paint_hello(&c, w, h, t);
         } else {
             self.paint_choices(&c, buf, w, h, step, ease(t / 0.45));
-            // titik langkah
+            // điểm bước
             for n in 0..3 {
                 let on = n + 1 == step as i32;
                 let dw = if on { s(26) } else { s(8) };
@@ -203,7 +203,7 @@ impl App {
                 if on { c.round(&r, s(4), op(self.ac())) } else { c.round(&r, s(4), 0x66ffffff) }
             }
         }
-        // tombol jendela tetap ada
+        // nút cửa sổ vẫn còn
         for (n, (g, hit)) in [("\u{E8BB}", Hit::Close), ("\u{E922}", Hit::Max), ("\u{E921}", Hit::Min)].into_iter().enumerate() {
             let r = rect(w - s(46) * (n as i32 + 1), 0, s(46), s(36));
             let v = self.glow(hit);
@@ -230,7 +230,7 @@ impl App {
             c.round(&rect(x as i32, y as i32, d, d), d / 2, a << 24 | lerp(ga & 0xffffff, gb & 0xffffff, r(7)));
         }
         let (cx, cy) = (w / 2, h / 2 - s(96));
-        // gelombang cahaya saat logo mendarat
+        // sóng ánh sáng khi logo chạm xuống
         for (delay, reach) in [(0.55, 210.0), (0.8, 300.0)] {
             let p = ((t - delay) / 1.3).clamp(0.0, 1.0);
             if p > 0.0 && p < 1.0 {
@@ -255,18 +255,18 @@ impl App {
                 c.text(text, &rect(0, y, w, height), f, lerp(0x1d1a15, 0xffffff, p), CENTER);
             }
         };
-        line(tr("Selamat datang di Aura"), 0.85, cy + s(96), s(60), &self.fonts.hello);
-        line(tr("Ringan, cepat, dan menghormati privasi"), 1.15, cy + s(158), s(30), &self.fonts.title);
+        line(tr("Welcome to Aura"), 0.85, cy + s(96), s(60), &self.fonts.hello);
+        line(tr("Light, fast, and privacy-respecting"), 1.15, cy + s(158), s(30), &self.fonts.title);
         let p = ease((t - 1.5) / 0.6);
         if p > 0.0 {
             let y = cy + s(222) + (s(40) as f32 * (1.0 - p)) as i32;
-            // bahasa dipilih paling awal
+            // ngôn ngữ được chọn sớm nhất
             let n = crate::lang::LANGS.map(|l| l.0);
             let half = (n.iter().map(|l| c.text_width(l, &self.fonts.semi) + s(26)).sum::<i32>() + s(8)) / 2;
             self.segments(c, cx + half, y + s(18), &n, self.set.lang, LANG);
-            self.pill(c, rect(cx - s(90), y + s(58), s(180), s(48)), "", "Mulai", Hit::Intro(0), true);
+            self.pill(c, rect(cx - s(90), y + s(58), s(180), s(48)), "", "Get started", Hit::Intro(0), true);
             let r = rect(cx - s(60), y + s(116), s(120), s(30));
-            c.text(tr("Lewati"), &r, &self.fonts.ui, lerp(0xcabfa8, 0xffffff, self.glow(Hit::Intro(2))), CENTER);
+            c.text(tr("Skip"), &r, &self.fonts.ui, lerp(0xcabfa8, 0xffffff, self.glow(Hit::Intro(2))), CENTER);
             self.hits.push((r, Hit::Intro(2)));
         }
     }
@@ -283,9 +283,9 @@ impl App {
         c.round(&inset(&card, -s(5)), s(29), 0x40000000);
         c.round(&card, s(24), op(k.page));
         let (title, sub) = match step {
-            1 => (tr("Pilih suasanamu"), tr("Wallpaper di belakang langsung ikut berubah")),
-            2 => (tr("Atur sesukamu"), tr("Semua ini bisa diubah lagi di Pengaturan")),
-            _ => (tr("Siapa yang memakai Aura?"), tr("Masuk kalau mau disapa dengan namamu. Boleh dilewati.")),
+            1 => (tr("Pick your mood"), tr("The wallpaper behind changes as you choose")),
+            2 => (tr("Make it yours"), tr("You can change all of this later in Settings")),
+            _ => (tr("Who is using Aura?"), tr("Sign in to be greeted by name. You can skip this.")),
         };
         c.logo(x + s(24), y + s(22), s(42));
         c.text(title, &rect(x + s(80), y + s(16), cw - s(100), s(34)), &self.fonts.head, k.text, LEFT);
@@ -310,13 +310,13 @@ impl App {
             }
             2 => {
                 let names: Vec<&str> = ENGINES.iter().map(|e| e.0).collect();
-                self.pick_row(c, rect(l, yy, iw, rh), "\u{E721}", "Mesin pencari", "Dipakai saat ketikan bukan alamat", &names, self.set.engine, ENGINE);
+                self.pick_row(c, rect(l, yy, iw, rh), "\u{E721}", "Search engine", "Used when what you type is not an address", &names, self.set.engine, ENGINE);
                 yy += rh + s(10);
                 self.limit_row(c, rect(l, yy, iw, rh));
                 for (g, t, u, i) in [
-                    ("\u{EA18}", "Blokir iklan dan pelacak", "Iklan, pelacak, dan jejak", 0),
-                    ("\u{E81C}", "Pulihkan tab saat Aura dibuka", "Halaman baru dimuat ketika tabnya diklik", 2),
-                    ("\u{E734}", "Bar bookmark", "Deretan bookmark di bawah kotak alamat", 1),
+                    ("\u{EA18}", "Block ads and trackers", "Ads, trackers, and traces", 0),
+                    ("\u{E81C}", "Restore tabs when Aura opens", "Pages load only when you click their tab", 2),
+                    ("\u{E734}", "Bookmarks bar", "Your bookmarks below the address bar", 1),
                 ] {
                     yy += rh + s(10);
                     self.toggle_row(c, rect(l, yy, iw, rh), g, t, tr(u), i);
@@ -325,13 +325,13 @@ impl App {
             _ => {
                 self.account_card(c, rect(l, yy, iw, s(104)));
                 yy += s(116);
-                c.text(tr("Hanya nama, email, dan foto yang disimpan, di komputer ini saja"), &rect(l, yy, iw, s(24)), &self.fonts.small, k.dim, CENTER);
+                c.text(tr("Only your name, email, and photo are kept, on this computer only"), &rect(l, yy, iw, s(24)), &self.fonts.small, k.dim, CENTER);
             }
         }
         let _ = right;
         let by = card.bottom - s(56);
-        self.pill(c, rect(l, by, s(120), s(40)), "", "Kembali", Hit::Intro(1), false);
-        let label = if step == 3 { "Mulai jelajah" } else { "Lanjutkan" };
+        self.pill(c, rect(l, by, s(120), s(40)), "", "Back", Hit::Intro(1), false);
+        let label = if step == 3 { "Start browsing" } else { "Continue" };
         let bw = (c.text_width(tr(label), &self.fonts.semi) + s(48)).max(s(140));
         self.pill(c, rect(l + iw - bw, by, bw, s(40)), "", label, Hit::Intro(0), true);
     }

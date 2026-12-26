@@ -1,663 +1,629 @@
-# Indonesia|English|Español|简体中文|العربية|Tiếng Việt. Kolom pertama adalah kunci di kode; {} diisi saat berjalan.
-Tab baru|New tab|Nueva pestaña|新标签页|علامة جديدة|Tab mới
-Riwayat|History|Historial|历史记录|السجل|Lịch sử
-Bookmark|Bookmarks|Marcadores|书签|الإشارات المرجعية|Dấu trang
-Pengaturan|Settings|Ajustes|设置|الإعدادات|Cài đặt
-Pemakaian memori|Memory usage|Uso de memoria|内存占用|استهلاك الذاكرة|Mức dùng bộ nhớ
-Unduhan|Downloads|Descargas|下载|التنزيلات|Tải xuống
-Tampilan|Appearance|Apariencia|外观|المظهر|Giao diện
-Wallpaper, warna, dan tema|Themes, wallpaper, and colors|Temas, fondo y colores|主题、壁纸与颜色|السمات والخلفية والألوان|Hình nền, màu sắc và chủ đề
-Khas Aura|Only in Aura|Propio de Aura|Aura 特色|حصريًا في Aura|Chỉ có ở Aura
-Fitur yang lahir di Aura|Features born in Aura|Funciones nacidas en Aura|源自 Aura 的功能|ميزات وُلدت في Aura|Tính năng sinh ra trong Aura
-Performa|Performance|Rendimiento|性能|الأداء|Hiệu năng
-Memori dan tab yang tidur|Memory and sleeping tabs|Memoria y pestañas dormidas|内存与休眠标签页|الذاكرة وعلامات التبويب النائمة|Bộ nhớ và tab đang ngủ
-Privasi|Privacy|Privacidad|隐私|الخصوصية|Quyền riêng tư
-Iklan, pelacak, dan jejak|Ads, trackers, and traces|Anuncios, rastreadores y huellas|广告、跟踪器与痕迹|الإعلانات وأدوات التتبع والآثار|Quảng cáo, trình theo dõi và dấu vết
-Umum|General|General|常规|عام|Chung
-Bahasa, pencarian, dan penyimpanan|Language, search, and storage|Idioma, búsqueda y datos|语言、搜索与存储|اللغة والبحث والتخزين|Ngôn ngữ, tìm kiếm và lưu trữ
-Pintasan|Shortcuts|Atajos|快捷键|الاختصارات|Phím tắt
-Semua tombol cepat|Every keyboard shortcut|Todos los atajos de teclado|所有键盘快捷键|كل اختصارات لوحة المفاتيح|Mọi phím tắt
-Akun|Account|Cuenta|账户|الحساب|Tài khoản
-Profil kamu di Aura|Your Aura profile|Tu perfil de Aura|你的 Aura 个人资料|ملفك الشخصي في Aura|Hồ sơ Aura của bạn
-Tentang|About|Acerca de|关于|حول|Giới thiệu
-Versi dan mesin|Version and engine|Versión y motor|版本与引擎|الإصدار والمحرك|Phiên bản và công cụ
-Api|Fire|Fuego|火焰|نار|Lửa
-Ungu|Violet|Violeta|紫罗兰|بنفسجي|Tím
-Laut|Ocean|Océano|海洋|محيط|Đại dương
-Hutan|Forest|Bosque|森林|غابة|Rừng
-Emas|Gold|Oro|金色|ذهبي|Vàng
-Mawar|Rose|Rosa|玫瑰|وردي|Hồng
-Kawah|Crater|Cráter|火山口|فوهة بركان|Miệng núi lửa
-Bara|Ember|Brasa|余烬|جمر|Than hồng
+# English|Indonesia|Español|简体中文|العربية|Tiếng Việt. First column is the key used in code; {} filled at runtime.
+New tab|Tab baru|Nueva pestaña|新标签页|علامة جديدة|Tab mới
+History|Riwayat|Historial|历史记录|السجل|Lịch sử
+Bookmarks|Bookmark|Marcadores|书签|الإشارات المرجعية|Dấu trang
+Settings|Pengaturan|Ajustes|设置|الإعدادات|Cài đặt
+Memory usage|Pemakaian memori|Uso de memoria|内存占用|استهلاك الذاكرة|Mức dùng bộ nhớ
+Downloads|Unduhan|Descargas|下载|التنزيلات|Tải xuống
+Appearance|Tampilan|Apariencia|外观|المظهر|Giao diện
+Themes, wallpaper, and colors|Wallpaper, warna, dan tema|Temas, fondo y colores|主题、壁纸与颜色|السمات والخلفية والألوان|Hình nền, màu sắc và chủ đề
+Only in Aura|Khas Aura|Propio de Aura|Aura 特色|حصريًا في Aura|Chỉ có ở Aura
+Features born in Aura|Fitur yang lahir di Aura|Funciones nacidas en Aura|源自 Aura 的功能|ميزات وُلدت في Aura|Tính năng sinh ra trong Aura
+Performance|Performa|Rendimiento|性能|الأداء|Hiệu năng
+Memory and sleeping tabs|Memori dan tab yang tidur|Memoria y pestañas dormidas|内存与休眠标签页|الذاكرة وعلامات التبويب النائمة|Bộ nhớ và tab đang ngủ
+Privacy|Privasi|Privacidad|隐私|الخصوصية|Quyền riêng tư
+Ads, trackers, and traces|Iklan, pelacak, dan jejak|Anuncios, rastreadores y huellas|广告、跟踪器与痕迹|الإعلانات وأدوات التتبع والآثار|Quảng cáo, trình theo dõi và dấu vết
+General|Umum|General|常规|عام|Chung
+Language, search, and storage|Bahasa, pencarian, dan penyimpanan|Idioma, búsqueda y datos|语言、搜索与存储|اللغة والبحث والتخزين|Ngôn ngữ, tìm kiếm và lưu trữ
+Shortcuts|Pintasan|Atajos|快捷键|الاختصارات|Phím tắt
+Every keyboard shortcut|Semua tombol cepat|Todos los atajos de teclado|所有键盘快捷键|كل اختصارات لوحة المفاتيح|Mọi phím tắt
+Account|Akun|Cuenta|账户|الحساب|Tài khoản
+Your Aura profile|Profil kamu di Aura|Tu perfil de Aura|你的 Aura 个人资料|ملفك الشخصي في Aura|Hồ sơ Aura của bạn
+About|Tentang|Acerca de|关于|حول|Giới thiệu
+Version and engine|Versi dan mesin|Versión y motor|版本与引擎|الإصدار والمحرك|Phiên bản và công cụ
+Fire|Api|Fuego|火焰|نار|Lửa
+Violet|Ungu|Violeta|紫罗兰|بنفسجي|Tím
+Ocean|Laut|Océano|海洋|محيط|Đại dương
+Forest|Hutan|Bosque|森林|غابة|Rừng
+Gold|Emas|Oro|金色|ذهبي|Vàng
+Rose|Mawar|Rosa|玫瑰|وردي|Hồng
+Crater|Kawah|Cráter|火山口|فوهة بركان|Miệng núi lửa
+Ember|Bara|Brasa|余烬|جمر|Than hồng
 Aurora|Aurora|Aurora|极光|شفق|Cực quang
-Batik Api|Fire Batik|Batik de fuego|火焰蜡染|باتيك ناري|Batik lửa
-Samudra|Sea|Mar|大海|بحر|Biển
+Fire Batik|Batik Api|Batik de fuego|火焰蜡染|باتيك ناري|Batik lửa
+Sea|Samudra|Mar|大海|بحر|Biển
 Nebula|Nebula|Nebulosa|星云|سديم|Tinh vân
-Gambar sendiri|Your own image|Tu propia imagen|自定义图片|صورتك الخاصة|Ảnh của riêng bạn
-Sudah hemat|Already lean|Ya optimizado|已是最省|خفيف بالفعل|Đã nhẹ sẵn
-Padam…|Dousing…|Apagando…|休眠中…|جارٍ الإخماد…|Đang dập lửa…
-Tab Bara|Ember tab|Pestaña Brasa|余烬标签页|علامة الجمر|Tab Than hồng
-Tab Bara  ·  hangus dalam {} menit  ·  tanpa riwayat|Ember tab  ·  burns out in {} min  ·  no history|Pestaña Brasa  ·  se apaga en {} min  ·  sin historial|余烬标签页  ·  {} 分钟后燃尽  ·  不留历史|علامة الجمر  ·  تحترق خلال {} دقيقة  ·  بلا سجل|Tab Than hồng  ·  cháy hết sau {} phút  ·  không lịch sử
-Selamat pagi|Good morning|Buenos días|早上好|صباح الخير|Chào buổi sáng
-Selamat siang|Good afternoon|Buenas tardes|下午好|مساء الخير|Chào buổi trưa
-Selamat sore|Good afternoon|Buenas tardes|下午好|مساء الخير|Chào buổi chiều
-Selamat malam|Good evening|Buenas noches|晚上好|مساء الخير|Chào buổi tối
-Cari di web atau ketik alamat|Search the web or type an address|Busca en la web o escribe una dirección|搜索网络或输入网址|ابحث في الويب أو اكتب عنوانًا|Tìm trên web hoặc nhập địa chỉ
-{} iklan dan pelacak diblokir|{} ads and trackers blocked|{} anuncios y rastreadores bloqueados|已拦截 {} 个广告和跟踪器|تم حظر {} من الإعلانات وأدوات التتبع|Đã chặn {} quảng cáo và trình theo dõi
+Your own image|Gambar sendiri|Tu propia imagen|自定义图片|صورتك الخاصة|Ảnh của riêng bạn
+Already lean|Sudah hemat|Ya optimizado|已是最省|خفيف بالفعل|Đã nhẹ sẵn
+Dousing…|Padam…|Apagando…|休眠中…|جارٍ الإخماد…|Đang dập lửa…
+Ember tab|Tab Bara|Pestaña Brasa|余烬标签页|علامة الجمر|Tab Than hồng
+Ember tab  ·  burns out in {} min  ·  no history|Tab Bara  ·  hangus dalam {} menit  ·  tanpa riwayat|Pestaña Brasa  ·  se apaga en {} min  ·  sin historial|余烬标签页  ·  {} 分钟后燃尽  ·  不留历史|علامة الجمر  ·  تحترق خلال {} دقيقة  ·  بلا سجل|Tab Than hồng  ·  cháy hết sau {} phút  ·  không lịch sử
+Good morning|Selamat pagi|Buenos días|早上好|صباح الخير|Chào buổi sáng
+Good midday|Selamat siang|Buenas tardes|下午好|مساء الخير|Chào buổi trưa
+Good afternoon|Selamat sore|Buenas tardes|下午好|مساء الخير|Chào buổi chiều
+Good evening|Selamat malam|Buenas noches|晚上好|مساء الخير|Chào buổi tối
+Search the web or type an address|Cari di web atau ketik alamat|Busca en la web o escribe una dirección|搜索网络或输入网址|ابحث في الويب أو اكتب عنوانًا|Tìm trên web hoặc nhập địa chỉ
+{} ads and trackers blocked|{} iklan dan pelacak diblokir|{} anuncios y rastreadores bloqueados|已拦截 {} 个广告和跟踪器|تم حظر {} من الإعلانات وأدوات التتبع|Đã chặn {} quảng cáo và trình theo dõi
 Wallpaper|Wallpaper|Fondo|壁纸|الخلفية|Hình nền
-Wallpaper home page|Home page wallpaper|Fondo de la página de inicio|主页壁纸|خلفية الصفحة الرئيسية|Hình nền trang chủ
-Otomatis|Automatic|Automático|自动|تلقائي|Tự động
-Gelap|Dark|Oscuro|深色|داكن|Tối
-Terang|Light|Claro|浅色|فاتح|Sáng
-Mode warna|Color mode|Modo de color|颜色模式|وضع الألوان|Chế độ màu
-Otomatis mengikuti Windows|Automatic follows Windows|Automático sigue a Windows|自动跟随 Windows|الوضع التلقائي يتبع Windows|Tự động theo Windows
-Bar bookmark|Bookmarks bar|Barra de marcadores|书签栏|شريط الإشارات المرجعية|Thanh dấu trang
-Deretan bookmark di bawah kotak alamat|Your bookmarks below the address bar|Tus marcadores bajo la barra de direcciones|在地址栏下方显示书签|إشاراتك المرجعية أسفل شريط العنوان|Dấu trang của bạn dưới thanh địa chỉ
-Kawah Hidup|Living Crater|Cráter vivo|活火山|الفوهة الحية|Miệng núi lửa sống
-Lava di wallpaper Kawah membesar saat memori naik, langitnya ikut jam|Lava grows as memory rises, and the sky follows the clock|La lava crece con la memoria y el cielo sigue la hora|内存越高熔岩越旺，天空随时间变化|تزداد الحمم مع ارتفاع الذاكرة، وتتغير السماء مع الوقت|Dung nham lớn dần khi bộ nhớ tăng, bầu trời theo giờ
-5 menit|5 min|5 min|5 分钟|5 دقائق|5 phút
-10 menit|10 min|10 min|10 分钟|10 دقائق|10 phút
-30 menit|30 min|30 min|30 分钟|30 دقيقة|30 phút
-1 jam|1 hour|1 hora|1 小时|ساعة واحدة|1 giờ
-Tab Bara: waktu hangus|Ember tab: burn time|Pestaña Brasa: duración|余烬标签页：燃尽时间|علامة الجمر: وقت الاحتراق|Tab Than hồng: thời gian cháy
-Tab privat yang menutup dirinya sendiri|A private tab that closes itself|Una pestaña privada que se cierra sola|会自动关闭的私密标签页|علامة تبويب خاصة تغلق نفسها بنفسها|Tab riêng tư tự đóng
-Buka Tab Bara|Open an Ember tab|Abrir una pestaña Brasa|打开余烬标签页|افتح علامة جمر|Mở tab Than hồng
-Riwayat dan cookie-nya ikut hangus. Ctrl+Shift+E|History and cookies burn with it. Ctrl+Shift+E|El historial y las cookies se queman con ella. Ctrl+Shift+E|历史和 Cookie 一并销毁。Ctrl+Shift+E|يحترق معها السجل وملفات تعريف الارتباط. Ctrl+Shift+E|Lịch sử và cookie cháy theo. Ctrl+Shift+E
-Nyalakan|Light it|Encender|点燃|أشعلها|Đốt
-Padamkan|Douse|Apagar|休眠|إخماد|Dập lửa
-Tidurkan semua tab lain sekarang, tanpa menutupnya|Put every other tab to sleep now, without closing it|Duerme ahora las demás pestañas sin cerrarlas|立即休眠其他标签页而不关闭|تنويم كل علامات التبويب الأخرى الآن دون إغلاقها|Cho mọi tab khác ngủ ngay, không đóng chúng
-Aplikasi Aura {} MB, sisanya mesin web|Aura app {} MB, the rest is the web engine|App Aura {} MB, el resto es el motor web|Aura 应用 {} MB，其余为网页引擎|تطبيق Aura ‎{} MB، والباقي لمحرك الويب|Ứng dụng Aura {} MB, còn lại là công cụ web
-{} tab tidur  ·  {} tab belum dimuat|{} tabs asleep  ·  {} tabs not loaded|{} pestañas dormidas  ·  {} sin cargar|{} 个休眠  ·  {} 个未加载|{} علامات نائمة  ·  {} علامات غير محملة|{} tab đang ngủ  ·  {} tab chưa tải
-Rincian|Details|Detalles|详情|التفاصيل|Chi tiết
-Mati|Off|No|关闭|إيقاف|Tắt
-Batas memori|Memory limit|Límite de memoria|内存上限|حد الذاكرة|Giới hạn bộ nhớ
-Lewat batas, tab lain langsung ditidurkan|Past the limit, other tabs go to sleep right away|Al superarlo, las demás pestañas se duermen|超过上限时立即休眠其他标签页|عند تجاوز الحد تنام العلامات الأخرى فورًا|Vượt giới hạn, các tab khác ngủ ngay
-15 dtk|15 s|15 s|15 秒|15 ث|15 giây
-30 dtk|30 s|30 s|30 秒|30 ث|30 giây
-1 mnt|1 min|1 min|1 分钟|دقيقة|1 phút
-5 mnt|5 min|5 min|5 分钟|5 د|5 phút
-15 mnt|15 min|15 min|15 分钟|15 د|15 phút
-30 mnt|30 min|30 min|30 分钟|30 د|30 phút
-Tidak|Never|Nunca|从不|أبدًا|Không bao giờ
-Tidurkan tab|Put tabs to sleep|Dormir pestañas|休眠标签页|تنويم علامات التبويب|Cho tab ngủ
-Kecuali yang bersuara atau mengunduh|Except tabs with sound or downloads|Salvo las que tienen audio o descargas|播放声音或下载中的除外|باستثناء العلامات التي تشغّل صوتًا أو تنزّل ملفات|Trừ tab có âm thanh hoặc đang tải
-Lepas dari memori|Unload from memory|Descargar de la memoria|从内存中卸载|التفريغ من الذاكرة|Giải phóng khỏi bộ nhớ
-Paling hemat, tapi isian formulir hilang|Saves the most, but form input is lost|Ahorra más, pero se pierden los formularios|最省内存，但会丢失表单内容|الأكثر توفيرًا، لكن بيانات النماذج تضيع|Tiết kiệm nhất, nhưng dữ liệu biểu mẫu sẽ mất
-Blokir iklan dan pelacak|Block ads and trackers|Bloquear anuncios y rastreadores|拦截广告和跟踪器|حظر الإعلانات وأدوات التتبع|Chặn quảng cáo và trình theo dõi
-{} permintaan diblokir sejak Aura dibuka|{} requests blocked since Aura opened|{} solicitudes bloqueadas desde que se abrió Aura|自启动以来已拦截 {} 个请求|تم حظر {} من الطلبات منذ فتح Aura|Đã chặn {} yêu cầu từ khi mở Aura
-{} halaman tersimpan di komputer ini|{} pages saved on this computer|{} páginas guardadas en este equipo|此电脑上保存了 {} 个页面|{} من الصفحات محفوظة على هذا الكمبيوتر|{} trang đã lưu trên máy này
-Hapus riwayat|Clear history|Borrar historial|清除历史|محو السجل|Xóa lịch sử
-Cookie, cache, dan data situs|Cookies, cache, and site data|Cookies, caché y datos de sitios|Cookie、缓存和网站数据|ملفات تعريف الارتباط وذاكرة التخزين المؤقت وبيانات المواقع|Cookie, bộ nhớ đệm và dữ liệu trang
-Kamu akan keluar dari semua akun di Aura|You will be signed out of every site|Se cerrará la sesión en todos los sitios|你将退出所有网站的登录|سيتم تسجيل خروجك من كل المواقع في Aura|Bạn sẽ bị đăng xuất khỏi mọi trang
-Hapus data|Clear data|Borrar datos|清除数据|محو البيانات|Xóa dữ liệu
-Bahasa|Language|Idioma|语言|اللغة|Ngôn ngữ
-Bahasa halaman web ikut berubah setelah Aura dibuka ulang|Websites follow after Aura restarts|Los sitios web cambian al reiniciar Aura|网页语言在重启 Aura 后生效|تتبعها لغة المواقع بعد إعادة تشغيل Aura|Trang web đổi theo sau khi khởi động lại Aura
-Mesin pencari|Search engine|Buscador|搜索引擎|محرك البحث|Công cụ tìm kiếm
-Dipakai saat ketikan bukan alamat|Used when what you type is not an address|Se usa cuando no escribes una dirección|输入内容不是网址时使用|يُستخدم عندما لا يكون ما تكتبه عنوانًا|Dùng khi nội dung nhập không phải địa chỉ
-Pulihkan tab saat Aura dibuka|Restore tabs when Aura opens|Restaurar pestañas al abrir Aura|启动时恢复标签页|استعادة علامات التبويب عند فتح Aura|Khôi phục tab khi mở Aura
-Halaman baru dimuat ketika tabnya diklik|Pages load only when you click their tab|Las páginas se cargan al hacer clic|点击标签页时才加载|لا تُحمّل الصفحة إلا عند النقر على علامتها|Trang chỉ tải khi bạn bấm vào tab
-Folder data|Data folder|Carpeta de datos|数据文件夹|مجلد البيانات|Thư mục dữ liệu
-Buka folder|Open folder|Abrir carpeta|打开文件夹|فتح المجلد|Mở thư mục
-Tutup tab|Close tab|Cerrar pestaña|关闭标签页|إغلاق علامة التبويب|Đóng tab
-Buka lagi tab tertutup|Reopen closed tab|Reabrir pestaña cerrada|重新打开关闭的标签页|إعادة فتح علامة مغلقة|Mở lại tab đã đóng
-Pindah tab|Switch tab|Cambiar de pestaña|切换标签页|التبديل بين العلامات|Chuyển tab
-Kotak alamat|Address bar|Barra de direcciones|地址栏|شريط العنوان|Thanh địa chỉ
-Bookmark halaman|Bookmark this page|Guardar en marcadores|收藏此页|إضافة الصفحة إلى الإشارات المرجعية|Đánh dấu trang này
-Cari di halaman|Find in page|Buscar en la página|页内查找|بحث في الصفحة|Tìm trong trang
-Jendela privat|Private window|Ventana privada|隐私窗口|نافذة خاصة|Cửa sổ riêng tư
-Muat ulang|Reload|Recargar|重新加载|إعادة التحميل|Tải lại
-Layar penuh|Full screen|Pantalla completa|全屏|ملء الشاشة|Toàn màn hình
+Home page wallpaper|Wallpaper home page|Fondo de la página de inicio|主页壁纸|خلفية الصفحة الرئيسية|Hình nền trang chủ
+Automatic|Otomatis|Automático|自动|تلقائي|Tự động
+Dark|Gelap|Oscuro|深色|داكن|Tối
+Light|Terang|Claro|浅色|فاتح|Sáng
+Color mode|Mode warna|Modo de color|颜色模式|وضع الألوان|Chế độ màu
+Automatic follows Windows|Otomatis mengikuti Windows|Automático sigue a Windows|自动跟随 Windows|الوضع التلقائي يتبع Windows|Tự động theo Windows
+Bookmarks bar|Bar bookmark|Barra de marcadores|书签栏|شريط الإشارات المرجعية|Thanh dấu trang
+Your bookmarks below the address bar|Deretan bookmark di bawah kotak alamat|Tus marcadores bajo la barra de direcciones|在地址栏下方显示书签|إشاراتك المرجعية أسفل شريط العنوان|Dấu trang của bạn dưới thanh địa chỉ
+Living Crater|Kawah Hidup|Cráter vivo|活火山|الفوهة الحية|Miệng núi lửa sống
+Lava grows as memory rises, and the sky follows the clock|Lava di wallpaper Kawah membesar saat memori naik, langitnya ikut jam|La lava crece con la memoria y el cielo sigue la hora|内存越高熔岩越旺，天空随时间变化|تزداد الحمم مع ارتفاع الذاكرة، وتتغير السماء مع الوقت|Dung nham lớn dần khi bộ nhớ tăng, bầu trời theo giờ
+5 min|5 menit|5 min|5 分钟|5 دقائق|5 phút
+10 min|10 menit|10 min|10 分钟|10 دقائق|10 phút
+30 min|30 menit|30 min|30 分钟|30 دقيقة|30 phút
+1 hour|1 jam|1 hora|1 小时|ساعة واحدة|1 giờ
+Ember tab: burn time|Tab Bara: waktu hangus|Pestaña Brasa: duración|余烬标签页：燃尽时间|علامة الجمر: وقت الاحتراق|Tab Than hồng: thời gian cháy
+A private tab that closes itself|Tab privat yang menutup dirinya sendiri|Una pestaña privada que se cierra sola|会自动关闭的私密标签页|علامة تبويب خاصة تغلق نفسها بنفسها|Tab riêng tư tự đóng
+Open an Ember tab|Buka Tab Bara|Abrir una pestaña Brasa|打开余烬标签页|افتح علامة جمر|Mở tab Than hồng
+History and cookies burn with it. Ctrl+Shift+E|Riwayat dan cookie-nya ikut hangus. Ctrl+Shift+E|El historial y las cookies se queman con ella. Ctrl+Shift+E|历史和 Cookie 一并销毁。Ctrl+Shift+E|يحترق معها السجل وملفات تعريف الارتباط. Ctrl+Shift+E|Lịch sử và cookie cháy theo. Ctrl+Shift+E
+Light it|Nyalakan|Encender|点燃|أشعلها|Đốt
+Douse|Padamkan|Apagar|休眠|إخماد|Dập lửa
+Put every other tab to sleep now, without closing it|Tidurkan semua tab lain sekarang, tanpa menutupnya|Duerme ahora las demás pestañas sin cerrarlas|立即休眠其他标签页而不关闭|تنويم كل علامات التبويب الأخرى الآن دون إغلاقها|Cho mọi tab khác ngủ ngay, không đóng chúng
+Aura app {} MB, the rest is the web engine|Aplikasi Aura {} MB, sisanya mesin web|App Aura {} MB, el resto es el motor web|Aura 应用 {} MB，其余为网页引擎|تطبيق Aura ‎{} MB، والباقي لمحرك الويب|Ứng dụng Aura {} MB, còn lại là công cụ web
+{} tabs asleep  ·  {} tabs not loaded|{} tab tidur  ·  {} tab belum dimuat|{} pestañas dormidas  ·  {} sin cargar|{} 个休眠  ·  {} 个未加载|{} علامات نائمة  ·  {} علامات غير محملة|{} tab đang ngủ  ·  {} tab chưa tải
+Details|Rincian|Detalles|详情|التفاصيل|Chi tiết
+Off|Mati|No|关闭|إيقاف|Tắt
+Memory limit|Batas memori|Límite de memoria|内存上限|حد الذاكرة|Giới hạn bộ nhớ
+Past the limit, other tabs go to sleep right away|Lewat batas, tab lain langsung ditidurkan|Al superarlo, las demás pestañas se duermen|超过上限时立即休眠其他标签页|عند تجاوز الحد تنام العلامات الأخرى فورًا|Vượt giới hạn, các tab khác ngủ ngay
+15 s|15 dtk|15 s|15 秒|15 ث|15 giây
+30 s|30 dtk|30 s|30 秒|30 ث|30 giây
+1 min|1 mnt|1 min|1 分钟|دقيقة|1 phút
+15 min|15 mnt|15 min|15 分钟|15 د|15 phút
+Never|Tidak|Nunca|从不|أبدًا|Không bao giờ
+Put tabs to sleep|Tidurkan tab|Dormir pestañas|休眠标签页|تنويم علامات التبويب|Cho tab ngủ
+Except tabs with sound or downloads|Kecuali yang bersuara atau mengunduh|Salvo las que tienen audio o descargas|播放声音或下载中的除外|باستثناء العلامات التي تشغّل صوتًا أو تنزّل ملفات|Trừ tab có âm thanh hoặc đang tải
+Unload from memory|Lepas dari memori|Descargar de la memoria|从内存中卸载|التفريغ من الذاكرة|Giải phóng khỏi bộ nhớ
+Saves the most, but form input is lost|Paling hemat, tapi isian formulir hilang|Ahorra más, pero se pierden los formularios|最省内存，但会丢失表单内容|الأكثر توفيرًا، لكن بيانات النماذج تضيع|Tiết kiệm nhất, nhưng dữ liệu biểu mẫu sẽ mất
+Block ads and trackers|Blokir iklan dan pelacak|Bloquear anuncios y rastreadores|拦截广告和跟踪器|حظر الإعلانات وأدوات التتبع|Chặn quảng cáo và trình theo dõi
+{} requests blocked since Aura opened|{} permintaan diblokir sejak Aura dibuka|{} solicitudes bloqueadas desde que se abrió Aura|自启动以来已拦截 {} 个请求|تم حظر {} من الطلبات منذ فتح Aura|Đã chặn {} yêu cầu từ khi mở Aura
+{} pages saved on this computer|{} halaman tersimpan di komputer ini|{} páginas guardadas en este equipo|此电脑上保存了 {} 个页面|{} من الصفحات محفوظة على هذا الكمبيوتر|{} trang đã lưu trên máy này
+Clear history|Hapus riwayat|Borrar historial|清除历史|محو السجل|Xóa lịch sử
+Cookies, cache, and site data|Cookie, cache, dan data situs|Cookies, caché y datos de sitios|Cookie、缓存和网站数据|ملفات تعريف الارتباط وذاكرة التخزين المؤقت وبيانات المواقع|Cookie, bộ nhớ đệm và dữ liệu trang
+You will be signed out of every site|Kamu akan keluar dari semua akun di Aura|Se cerrará la sesión en todos los sitios|你将退出所有网站的登录|سيتم تسجيل خروجك من كل المواقع في Aura|Bạn sẽ bị đăng xuất khỏi mọi trang
+Clear data|Hapus data|Borrar datos|清除数据|محو البيانات|Xóa dữ liệu
+Language|Bahasa|Idioma|语言|اللغة|Ngôn ngữ
+Websites follow after Aura restarts|Bahasa halaman web ikut berubah setelah Aura dibuka ulang|Los sitios web cambian al reiniciar Aura|网页语言在重启 Aura 后生效|تتبعها لغة المواقع بعد إعادة تشغيل Aura|Trang web đổi theo sau khi khởi động lại Aura
+Search engine|Mesin pencari|Buscador|搜索引擎|محرك البحث|Công cụ tìm kiếm
+Used when what you type is not an address|Dipakai saat ketikan bukan alamat|Se usa cuando no escribes una dirección|输入内容不是网址时使用|يُستخدم عندما لا يكون ما تكتبه عنوانًا|Dùng khi nội dung nhập không phải địa chỉ
+Restore tabs when Aura opens|Pulihkan tab saat Aura dibuka|Restaurar pestañas al abrir Aura|启动时恢复标签页|استعادة علامات التبويب عند فتح Aura|Khôi phục tab khi mở Aura
+Pages load only when you click their tab|Halaman baru dimuat ketika tabnya diklik|Las páginas se cargan al hacer clic|点击标签页时才加载|لا تُحمّل الصفحة إلا عند النقر على علامتها|Trang chỉ tải khi bạn bấm vào tab
+Data folder|Folder data|Carpeta de datos|数据文件夹|مجلد البيانات|Thư mục dữ liệu
+Open folder|Buka folder|Abrir carpeta|打开文件夹|فتح المجلد|Mở thư mục
+Close tab|Tutup tab|Cerrar pestaña|关闭标签页|إغلاق علامة التبويب|Đóng tab
+Reopen closed tab|Buka lagi tab tertutup|Reabrir pestaña cerrada|重新打开关闭的标签页|إعادة فتح علامة مغلقة|Mở lại tab đã đóng
+Switch tab|Pindah tab|Cambiar de pestaña|切换标签页|التبديل بين العلامات|Chuyển tab
+Address bar|Kotak alamat|Barra de direcciones|地址栏|شريط العنوان|Thanh địa chỉ
+Bookmark this page|Bookmark halaman|Guardar en marcadores|收藏此页|إضافة الصفحة إلى الإشارات المرجعية|Đánh dấu trang này
+Find in page|Cari di halaman|Buscar en la página|页内查找|بحث في الصفحة|Tìm trong trang
+Private window|Jendela privat|Ventana privada|隐私窗口|نافذة خاصة|Cửa sổ riêng tư
+Reload|Muat ulang|Recargar|重新加载|إعادة التحميل|Tải lại
+Full screen|Layar penuh|Pantalla completa|全屏|ملء الشاشة|Toàn màn hình
 Home page|Home page|Página de inicio|主页|الصفحة الرئيسية|Trang chủ
-Versi {}|Version {}|Versión {}|版本 {}|الإصدار {}|Phiên bản {}
-Aplikasi ditulis dengan Rust  ·  Mesin web: WebView2 {}|App written in Rust  ·  Web engine: WebView2 {}|App escrita en Rust  ·  Motor web: WebView2 {}|应用使用 Rust 编写  ·  网页引擎：WebView2 {}|التطبيق مكتوب بلغة Rust  ·  محرك الويب: WebView2 {}|Ứng dụng viết bằng Rust  ·  Công cụ web: WebView2 {}
-Putar ulang sambutan|Replay the welcome tour|Repetir la bienvenida|重播欢迎向导|إعادة عرض الترحيب|Xem lại màn hình chào
-Animasi pembuka dan pilihan awal|Opening animation and first choices|Animación inicial y primeras opciones|开场动画与初始选项|الحركة الافتتاحية والاختيارات الأولى|Hoạt ảnh mở đầu và lựa chọn ban đầu
-Putar|Play|Ver|播放|تشغيل|Phát
-{} kunjungan tersimpan di komputer ini|{} visits saved on this computer|{} visitas guardadas en este equipo|此电脑上保存了 {} 次访问|{} من الزيارات محفوظة على هذا الكمبيوتر|{} lượt truy cập đã lưu trên máy này
-{} situs tersimpan|{} saved sites|{} sitios guardados|已保存 {} 个网站|{} من المواقع المحفوظة|{} trang đã lưu
-Total {} MB  ·  diperbarui otomatis|Total {} MB  ·  updates by itself|Total {} MB  ·  se actualiza solo|共 {} MB  ·  自动更新|الإجمالي ‎{} MB  ·  يتحدث تلقائيًا|Tổng {} MB  ·  tự cập nhật
-Hapus semua|Clear all|Borrar todo|全部清除|محو الكل|Xóa tất cả
-Belum ada riwayat|No history yet|Aún no hay historial|暂无历史记录|لا يوجد سجل بعد|Chưa có lịch sử
-Belum ada bookmark. Klik bintang di kotak alamat untuk menambah.|No bookmarks yet. Click the star in the address bar to add one.|Aún no hay marcadores. Haz clic en la estrella para añadir uno.|暂无书签。点击地址栏中的星标即可添加。|لا توجد إشارات مرجعية بعد. انقر على النجمة في شريط العنوان لإضافة واحدة.|Chưa có dấu trang. Bấm ngôi sao trên thanh địa chỉ để thêm.
-{} MB terpakai  ·  {} tab, {} tidur|{} MB used  ·  {} tabs, {} asleep|{} MB en uso  ·  {} pestañas, {} dormidas|已用 {} MB  ·  {} 个标签页，{} 个休眠|‎{} MB مستخدمة  ·  {} علامات، {} نائمة|Đã dùng {} MB  ·  {} tab, {} đang ngủ
-Privat|Private|Privada|隐私|خاص|Riêng tư
+Version {}|Versi {}|Versión {}|版本 {}|الإصدار {}|Phiên bản {}
+App written in Rust  ·  Web engine: WebView2 {}|Aplikasi ditulis dengan Rust  ·  Mesin web: WebView2 {}|App escrita en Rust  ·  Motor web: WebView2 {}|应用使用 Rust 编写  ·  网页引擎：WebView2 {}|التطبيق مكتوب بلغة Rust  ·  محرك الويب: WebView2 {}|Ứng dụng viết bằng Rust  ·  Công cụ web: WebView2 {}
+Replay the welcome tour|Putar ulang sambutan|Repetir la bienvenida|重播欢迎向导|إعادة عرض الترحيب|Xem lại màn hình chào
+Opening animation and first choices|Animasi pembuka dan pilihan awal|Animación inicial y primeras opciones|开场动画与初始选项|الحركة الافتتاحية والاختيارات الأولى|Hoạt ảnh mở đầu và lựa chọn ban đầu
+Play|Putar|Ver|播放|تشغيل|Phát
+{} visits saved on this computer|{} kunjungan tersimpan di komputer ini|{} visitas guardadas en este equipo|此电脑上保存了 {} 次访问|{} من الزيارات محفوظة على هذا الكمبيوتر|{} lượt truy cập đã lưu trên máy này
+{} saved sites|{} situs tersimpan|{} sitios guardados|已保存 {} 个网站|{} من المواقع المحفوظة|{} trang đã lưu
+Total {} MB  ·  updates by itself|Total {} MB  ·  diperbarui otomatis|Total {} MB  ·  se actualiza solo|共 {} MB  ·  自动更新|الإجمالي ‎{} MB  ·  يتحدث تلقائيًا|Tổng {} MB  ·  tự cập nhật
+Clear all|Hapus semua|Borrar todo|全部清除|محو الكل|Xóa tất cả
+No history yet|Belum ada riwayat|Aún no hay historial|暂无历史记录|لا يوجد سجل بعد|Chưa có lịch sử
+No bookmarks yet. Click the star in the address bar to add one.|Belum ada bookmark. Klik bintang di kotak alamat untuk menambah.|Aún no hay marcadores. Haz clic en la estrella para añadir uno.|暂无书签。点击地址栏中的星标即可添加。|لا توجد إشارات مرجعية بعد. انقر على النجمة في شريط العنوان لإضافة واحدة.|Chưa có dấu trang. Bấm ngôi sao trên thanh địa chỉ để thêm.
+{} MB used  ·  {} tabs, {} asleep|{} MB terpakai  ·  {} tab, {} tidur|{} MB en uso  ·  {} pestañas, {} dormidas|已用 {} MB  ·  {} 个标签页，{} 个休眠|‎{} MB مستخدمة  ·  {} علامات، {} نائمة|Đã dùng {} MB  ·  {} tab, {} đang ngủ
+Private|Privat|Privada|隐私|خاص|Riêng tư
 Zoom|Zoom|Zoom|缩放|التكبير|Thu phóng
-Cetak|Print|Imprimir|打印|طباعة|In
-Keluar|Exit|Salir|退出|خروج|Thoát
-tanpa batas|no limit|sin límite|无上限|بلا حد|không giới hạn
-batas {} MB|limit {} MB|límite {} MB|上限 {} MB|الحد ‎{} MB|giới hạn {} MB
-{} MB terpakai, {}|{} MB used, {}|{} MB en uso, {}|已用 {} MB，{}|‎{} MB مستخدمة، {}|Đã dùng {} MB, {}
-Padamkan {} tab lain|Douse {} other tabs|Apagar {} pestañas más|休眠其他 {} 个标签页|إخماد {} من العلامات الأخرى|Dập {} tab khác
-Padamkan tab lain|Douse other tabs|Apagar las demás pestañas|休眠其他标签页|إخماد العلامات الأخرى|Dập các tab khác
-Rincian memori|Memory details|Detalles de memoria|内存详情|تفاصيل الذاكرة|Chi tiết bộ nhớ
-Atur batas memori|Set the memory limit|Fijar el límite de memoria|设置内存上限|ضبط حد الذاكرة|Đặt giới hạn bộ nhớ
-Duplikat tab|Duplicate tab|Duplicar pestaña|复制标签页|تكرار علامة التبويب|Nhân bản tab
-Bunyikan tab|Unmute tab|Activar sonido|取消静音|إلغاء كتم علامة التبويب|Bật tiếng tab
-Bisukan tab|Mute tab|Silenciar pestaña|静音标签页|كتم علامة التبويب|Tắt tiếng tab
-Isi ulang waktu hangus|Refill burn time|Recargar el tiempo|重新计时|تجديد وقت الاحتراق|Nạp lại thời gian cháy
-Tutup tab lainnya|Close other tabs|Cerrar las demás|关闭其他标签页|إغلاق العلامات الأخرى|Đóng các tab khác
-Buka di tab baru|Open in a new tab|Abrir en pestaña nueva|在新标签页中打开|فتح في علامة تبويب جديدة|Mở trong tab mới
-Hapus bookmark|Delete bookmark|Eliminar marcador|删除书签|حذف الإشارة المرجعية|Xóa dấu trang
-Pilih gambar sendiri|Choose your own image|Elegir tu propia imagen|选择自己的图片|اختر صورتك الخاصة|Chọn ảnh của riêng bạn
-Pengaturan tampilan|Appearance settings|Ajustes de apariencia|外观设置|إعدادات المظهر|Cài đặt giao diện
-Oke|OK|Aceptar|好|موافق|OK
-Batal|Cancel|Cancelar|取消|إلغاء|Hủy
-Hapus|Delete|Eliminar|删除|حذف|Xóa
-Tab ini masih mengunduh berkas. Tutup dan batalkan unduhannya?|This tab is still downloading a file. Close it and cancel the download?|Esta pestaña sigue descargando. ¿Cerrarla y cancelar la descarga?|此标签页仍在下载文件。要关闭并取消下载吗？|ما زالت هذه العلامة تنزّل ملفًا. هل تريد إغلاقها وإلغاء التنزيل؟|Tab này vẫn đang tải tệp. Đóng và hủy lượt tải?
-Masih ada unduhan yang berjalan. Keluar dan batalkan unduhannya?|Downloads are still running. Exit and cancel them?|Aún hay descargas en curso. ¿Salir y cancelarlas?|仍有下载正在进行。要退出并取消吗？|ما زالت هناك تنزيلات جارية. هل تريد الخروج وإلغاءها؟|Vẫn còn lượt tải đang chạy. Thoát và hủy chúng?
-Hapus semua riwayat? Tindakan ini tidak bisa dibatalkan.|Clear all history? This cannot be undone.|¿Borrar todo el historial? No se puede deshacer.|清除所有历史记录？此操作无法撤销。|هل تريد محو السجل كله؟ لا يمكن التراجع عن ذلك.|Xóa toàn bộ lịch sử? Không thể hoàn tác.
-Hapus semua cookie, cache, data situs, dan password tersimpan? Kamu akan keluar dari semua akun di Aura.|Delete all cookies, cache, site data, and saved passwords? You will be signed out of every account in Aura.|¿Borrar todas las cookies, la caché, los datos de sitios y las contraseñas guardadas? Se cerrará la sesión de todas tus cuentas en Aura.|删除所有 Cookie、缓存、网站数据和已保存的密码？你将退出 Aura 中的所有账户。|هل تريد حذف كل ملفات تعريف الارتباط وذاكرة التخزين المؤقت وبيانات المواقع وكلمات المرور المحفوظة؟ سيتم تسجيل خروجك من كل الحسابات في Aura.|Xóa mọi cookie, bộ nhớ đệm, dữ liệu trang và mật khẩu đã lưu? Bạn sẽ bị đăng xuất khỏi mọi tài khoản trong Aura.
-Halaman tidak bisa dibuka.|The page could not be opened.|No se pudo abrir la página.|无法打开页面。|تعذر فتح الصفحة.|Không mở được trang.
-Mesin web (WebView2 Runtime) tidak bisa dijalankan. Pastikan sudah terpasang dan disk tidak penuh.|The web engine (WebView2 Runtime) could not start. Make sure it is installed and the disk is not full.|El motor web (WebView2 Runtime) no pudo iniciarse. Comprueba que esté instalado y que haya espacio.|网页引擎（WebView2 Runtime）无法启动。请确认已安装且磁盘未满。|تعذر تشغيل محرك الويب (WebView2 Runtime). تأكد من تثبيته ومن أن القرص غير ممتلئ.|Công cụ web (WebView2 Runtime) không khởi động được. Hãy chắc chắn đã cài và đĩa không đầy.
-Alamat tidak valid:|Invalid address:|Dirección no válida:|网址无效：|عنوان غير صالح:|Địa chỉ không hợp lệ:
-Data Aura gagal disimpan. Periksa ruang kosong di disk.|Aura could not save its data. Check the free disk space.|Aura no pudo guardar sus datos. Revisa el espacio en disco.|Aura 无法保存数据。请检查磁盘空间。|تعذر على Aura حفظ بياناته. تحقق من المساحة الخالية على القرص.|Aura không lưu được dữ liệu. Kiểm tra dung lượng đĩa trống.
-Mesin web berhenti berulang kali. Tab dikembalikan ke home page.|The web engine keeps stopping. The tab went back to the home page.|El motor web se detiene una y otra vez. La pestaña volvió al inicio.|网页引擎反复停止。标签页已返回主页。|يتوقف محرك الويب مرارًا. عادت العلامة إلى الصفحة الرئيسية.|Công cụ web liên tục dừng. Tab đã quay về trang chủ.
-Cookie, cache, dan data situs dihapus.|Cookies, cache, and site data were cleared.|Se borraron las cookies, la caché y los datos.|Cookie、缓存和网站数据已清除。|تم محو ملفات تعريف الارتباط وذاكرة التخزين المؤقت وبيانات المواقع.|Đã xóa cookie, bộ nhớ đệm và dữ liệu trang.
-Buka satu situs dulu, lalu coba lagi. Mesin web sedang tidak menyala.|Open any website first, then try again. The web engine is not running.|Abre un sitio web e inténtalo de nuevo. El motor web no está activo.|请先打开任意网站再重试。网页引擎未运行。|افتح أي موقع أولًا ثم حاول مرة أخرى. محرك الويب لا يعمل الآن.|Mở một trang web trước rồi thử lại. Công cụ web chưa chạy.
-Buka halaman web dulu untuk memakai fitur ini.|Open a web page first to use this.|Abre una página web para usar esta función.|请先打开网页再使用此功能。|افتح صفحة ويب أولًا لاستخدام هذه الميزة.|Mở một trang web trước để dùng tính năng này.
-Gambar itu tidak bisa dibaca. Pakai berkas JPG, PNG, atau BMP.|That image could not be read. Use a JPG, PNG, or BMP file.|No se pudo leer la imagen. Usa un archivo JPG, PNG o BMP.|无法读取该图片。请使用 JPG、PNG 或 BMP 文件。|تعذرت قراءة الصورة. استخدم ملف JPG أو PNG أو BMP.|Không đọc được ảnh đó. Dùng tệp JPG, PNG hoặc BMP.
-Wallpaper gagal disimpan.|The wallpaper could not be saved.|No se pudo guardar el fondo.|无法保存壁纸。|تعذر حفظ الخلفية.|Không lưu được hình nền.
-Jendela privat gagal dibuka.|The private window could not be opened.|No se pudo abrir la ventana privada.|无法打开隐私窗口。|تعذر فتح النافذة الخاصة.|Không mở được cửa sổ riêng tư.
-Aplikasi Aura (Rust)|Aura app (Rust)|App Aura (Rust)|Aura 应用（Rust）|تطبيق Aura (Rust)|Ứng dụng Aura (Rust)
-Mesin web: induk|Web engine: main|Motor web: principal|网页引擎：主进程|محرك الويب: الرئيسي|Công cụ web: chính
-Mesin web: halaman|Web engine: page|Motor web: página|网页引擎：页面|محرك الويب: صفحة|Công cụ web: trang
-Mesin web: grafis (GPU)|Web engine: graphics (GPU)|Motor web: gráficos (GPU)|网页引擎：图形（GPU）|محرك الويب: الرسوميات (GPU)|Công cụ web: đồ họa (GPU)
-Mesin web: jaringan/audio/penyimpanan|Web engine: network/audio/storage|Motor web: red/audio/almacenamiento|网页引擎：网络/音频/存储|محرك الويب: الشبكة/الصوت/التخزين|Công cụ web: mạng/âm thanh/lưu trữ
-Mesin web: lainnya|Web engine: other|Motor web: otros|网页引擎：其他|محرك الويب: أخرى|Công cụ web: khác
-Pilih wallpaper|Choose a wallpaper|Elige un fondo|选择壁纸|اختر خلفية|Chọn hình nền
-{} berjalan  ·  {}/dtk|{} running  ·  {}/s|{} en curso  ·  {}/s|{} 个进行中  ·  {}/秒|{} قيد التنزيل  ·  {}/ث|{} đang chạy  ·  {}/giây
-{} berkas|{} in the list|{} en la lista|列表中有 {} 个|{} من الملفات|{} tệp trong danh sách
-Belum ada unduhan|No downloads yet|Aún no hay descargas|暂无下载|لا توجد تنزيلات بعد|Chưa có lượt tải nào
-{} dari {}  ·  {}/dtk  ·  sisa {}|{} of {}  ·  {}/s  ·  {} left|{} de {}  ·  {}/s  ·  quedan {}|{} / {}  ·  {}/秒  ·  剩余 {}|{} من {}  ·  {}/ث  ·  يتبقى {}|{} / {}  ·  {}/giây  ·  còn {}
-{}  ·  {}/dtk|{}  ·  {}/s|{}  ·  {}/s|{}  ·  {}/秒|{}  ·  {}/ث|{}  ·  {}/giây
-Dijeda  ·  {} dari {}|Paused  ·  {} of {}|En pausa  ·  {} de {}|已暂停  ·  {} / {}|متوقف مؤقتًا  ·  {} من {}|Đã tạm dừng  ·  {} / {}
-Selesai  ·  {}  ·  rata-rata {}/dtk|Done  ·  {}  ·  average {}/s|Lista  ·  {}  ·  media {}/s|已完成  ·  {}  ·  平均 {}/秒|اكتمل  ·  {}  ·  المتوسط {}/ث|Xong  ·  {}  ·  trung bình {}/giây
-Selesai  ·  {}|Done  ·  {}|Lista  ·  {}|已完成  ·  {}|اكتمل  ·  {}|Xong  ·  {}
-Selesai|Done|Lista|已完成|اكتمل|Xong
-Dijeda|Paused|En pausa|已暂停|متوقف مؤقتًا|Đã tạm dừng
-Dibatalkan|Canceled|Cancelada|已取消|أُلغي|Đã hủy
-Ditahan pemeriksaan keamanan|Held by the security check|Retenida por el control de seguridad|被安全检查拦截|أوقفه فحص الأمان|Bị giữ bởi kiểm tra bảo mật
-Ruang disk tidak cukup|Not enough disk space|No hay espacio en disco|磁盘空间不足|لا توجد مساحة كافية على القرص|Không đủ dung lượng đĩa
-Koneksi terputus|Connection lost|Conexión perdida|连接已断开|انقطع الاتصال|Mất kết nối
-Server menolak unduhan ini|The server refused this download|El servidor rechazó la descarga|服务器拒绝了此下载|رفض الخادم هذا التنزيل|Máy chủ từ chối lượt tải này
-Berkas gagal ditulis|The file could not be written|No se pudo escribir el archivo|无法写入文件|تعذرت كتابة الملف|Không ghi được tệp
-Buka|Open|Abrir|打开|فتح|Mở
+Print|Cetak|Imprimir|打印|طباعة|In
+Exit|Keluar|Salir|退出|خروج|Thoát
+no limit|tanpa batas|sin límite|无上限|بلا حد|không giới hạn
+limit {} MB|batas {} MB|límite {} MB|上限 {} MB|الحد ‎{} MB|giới hạn {} MB
+{} MB used, {}|{} MB terpakai, {}|{} MB en uso, {}|已用 {} MB，{}|‎{} MB مستخدمة، {}|Đã dùng {} MB, {}
+Douse {} other tabs|Padamkan {} tab lain|Apagar {} pestañas más|休眠其他 {} 个标签页|إخماد {} من العلامات الأخرى|Dập {} tab khác
+Douse other tabs|Padamkan tab lain|Apagar las demás pestañas|休眠其他标签页|إخماد العلامات الأخرى|Dập các tab khác
+Memory details|Rincian memori|Detalles de memoria|内存详情|تفاصيل الذاكرة|Chi tiết bộ nhớ
+Set the memory limit|Atur batas memori|Fijar el límite de memoria|设置内存上限|ضبط حد الذاكرة|Đặt giới hạn bộ nhớ
+Duplicate tab|Duplikat tab|Duplicar pestaña|复制标签页|تكرار علامة التبويب|Nhân bản tab
+Unmute tab|Bunyikan tab|Activar sonido|取消静音|إلغاء كتم علامة التبويب|Bật tiếng tab
+Mute tab|Bisukan tab|Silenciar pestaña|静音标签页|كتم علامة التبويب|Tắt tiếng tab
+Refill burn time|Isi ulang waktu hangus|Recargar el tiempo|重新计时|تجديد وقت الاحتراق|Nạp lại thời gian cháy
+Close other tabs|Tutup tab lainnya|Cerrar las demás|关闭其他标签页|إغلاق العلامات الأخرى|Đóng các tab khác
+Open in a new tab|Buka di tab baru|Abrir en pestaña nueva|在新标签页中打开|فتح في علامة تبويب جديدة|Mở trong tab mới
+Delete bookmark|Hapus bookmark|Eliminar marcador|删除书签|حذف الإشارة المرجعية|Xóa dấu trang
+Choose your own image|Pilih gambar sendiri|Elegir tu propia imagen|选择自己的图片|اختر صورتك الخاصة|Chọn ảnh của riêng bạn
+Appearance settings|Pengaturan tampilan|Ajustes de apariencia|外观设置|إعدادات المظهر|Cài đặt giao diện
+OK|Oke|Aceptar|好|موافق|OK
+Cancel|Batal|Cancelar|取消|إلغاء|Hủy
+Delete|Hapus|Eliminar|删除|حذف|Xóa
+This tab is still downloading a file. Close it and cancel the download?|Tab ini masih mengunduh berkas. Tutup dan batalkan unduhannya?|Esta pestaña sigue descargando. ¿Cerrarla y cancelar la descarga?|此标签页仍在下载文件。要关闭并取消下载吗？|ما زالت هذه العلامة تنزّل ملفًا. هل تريد إغلاقها وإلغاء التنزيل؟|Tab này vẫn đang tải tệp. Đóng và hủy lượt tải?
+Downloads are still running. Exit and cancel them?|Masih ada unduhan yang berjalan. Keluar dan batalkan unduhannya?|Aún hay descargas en curso. ¿Salir y cancelarlas?|仍有下载正在进行。要退出并取消吗？|ما زالت هناك تنزيلات جارية. هل تريد الخروج وإلغاءها؟|Vẫn còn lượt tải đang chạy. Thoát và hủy chúng?
+Clear all history? This cannot be undone.|Hapus semua riwayat? Tindakan ini tidak bisa dibatalkan.|¿Borrar todo el historial? No se puede deshacer.|清除所有历史记录？此操作无法撤销。|هل تريد محو السجل كله؟ لا يمكن التراجع عن ذلك.|Xóa toàn bộ lịch sử? Không thể hoàn tác.
+Delete all cookies, cache, site data, and saved passwords? You will be signed out of every account in Aura.|Hapus semua cookie, cache, data situs, dan password tersimpan? Kamu akan keluar dari semua akun di Aura.|¿Borrar todas las cookies, la caché, los datos de sitios y las contraseñas guardadas? Se cerrará la sesión de todas tus cuentas en Aura.|删除所有 Cookie、缓存、网站数据和已保存的密码？你将退出 Aura 中的所有账户。|هل تريد حذف كل ملفات تعريف الارتباط وذاكرة التخزين المؤقت وبيانات المواقع وكلمات المرور المحفوظة؟ سيتم تسجيل خروجك من كل الحسابات في Aura.|Xóa mọi cookie, bộ nhớ đệm, dữ liệu trang và mật khẩu đã lưu? Bạn sẽ bị đăng xuất khỏi mọi tài khoản trong Aura.
+The page could not be opened.|Halaman tidak bisa dibuka.|No se pudo abrir la página.|无法打开页面。|تعذر فتح الصفحة.|Không mở được trang.
+The web engine (WebView2 Runtime) could not start. Make sure it is installed and the disk is not full.|Mesin web (WebView2 Runtime) tidak bisa dijalankan. Pastikan sudah terpasang dan disk tidak penuh.|El motor web (WebView2 Runtime) no pudo iniciarse. Comprueba que esté instalado y que haya espacio.|网页引擎（WebView2 Runtime）无法启动。请确认已安装且磁盘未满。|تعذر تشغيل محرك الويب (WebView2 Runtime). تأكد من تثبيته ومن أن القرص غير ممتلئ.|Công cụ web (WebView2 Runtime) không khởi động được. Hãy chắc chắn đã cài và đĩa không đầy.
+Invalid address:|Alamat tidak valid:|Dirección no válida:|网址无效：|عنوان غير صالح:|Địa chỉ không hợp lệ:
+Aura could not save its data. Check the free disk space.|Data Aura gagal disimpan. Periksa ruang kosong di disk.|Aura no pudo guardar sus datos. Revisa el espacio en disco.|Aura 无法保存数据。请检查磁盘空间。|تعذر على Aura حفظ بياناته. تحقق من المساحة الخالية على القرص.|Aura không lưu được dữ liệu. Kiểm tra dung lượng đĩa trống.
+The web engine keeps stopping. The tab went back to the home page.|Mesin web berhenti berulang kali. Tab dikembalikan ke home page.|El motor web se detiene una y otra vez. La pestaña volvió al inicio.|网页引擎反复停止。标签页已返回主页。|يتوقف محرك الويب مرارًا. عادت العلامة إلى الصفحة الرئيسية.|Công cụ web liên tục dừng. Tab đã quay về trang chủ.
+Cookies, cache, and site data were cleared.|Cookie, cache, dan data situs dihapus.|Se borraron las cookies, la caché y los datos.|Cookie、缓存和网站数据已清除。|تم محو ملفات تعريف الارتباط وذاكرة التخزين المؤقت وبيانات المواقع.|Đã xóa cookie, bộ nhớ đệm và dữ liệu trang.
+Open any website first, then try again. The web engine is not running.|Buka satu situs dulu, lalu coba lagi. Mesin web sedang tidak menyala.|Abre un sitio web e inténtalo de nuevo. El motor web no está activo.|请先打开任意网站再重试。网页引擎未运行。|افتح أي موقع أولًا ثم حاول مرة أخرى. محرك الويب لا يعمل الآن.|Mở một trang web trước rồi thử lại. Công cụ web chưa chạy.
+Open a web page first to use this.|Buka halaman web dulu untuk memakai fitur ini.|Abre una página web para usar esta función.|请先打开网页再使用此功能。|افتح صفحة ويب أولًا لاستخدام هذه الميزة.|Mở một trang web trước để dùng tính năng này.
+That image could not be read. Use a JPG, PNG, or BMP file.|Gambar itu tidak bisa dibaca. Pakai berkas JPG, PNG, atau BMP.|No se pudo leer la imagen. Usa un archivo JPG, PNG o BMP.|无法读取该图片。请使用 JPG、PNG 或 BMP 文件。|تعذرت قراءة الصورة. استخدم ملف JPG أو PNG أو BMP.|Không đọc được ảnh đó. Dùng tệp JPG, PNG hoặc BMP.
+The wallpaper could not be saved.|Wallpaper gagal disimpan.|No se pudo guardar el fondo.|无法保存壁纸。|تعذر حفظ الخلفية.|Không lưu được hình nền.
+The private window could not be opened.|Jendela privat gagal dibuka.|No se pudo abrir la ventana privada.|无法打开隐私窗口。|تعذر فتح النافذة الخاصة.|Không mở được cửa sổ riêng tư.
+Aura app (Rust)|Aplikasi Aura (Rust)|App Aura (Rust)|Aura 应用（Rust）|تطبيق Aura (Rust)|Ứng dụng Aura (Rust)
+Web engine: main|Mesin web: induk|Motor web: principal|网页引擎：主进程|محرك الويب: الرئيسي|Công cụ web: chính
+Web engine: page|Mesin web: halaman|Motor web: página|网页引擎：页面|محرك الويب: صفحة|Công cụ web: trang
+Web engine: graphics (GPU)|Mesin web: grafis (GPU)|Motor web: gráficos (GPU)|网页引擎：图形（GPU）|محرك الويب: الرسوميات (GPU)|Công cụ web: đồ họa (GPU)
+Web engine: network/audio/storage|Mesin web: jaringan/audio/penyimpanan|Motor web: red/audio/almacenamiento|网页引擎：网络/音频/存储|محرك الويب: الشبكة/الصوت/التخزين|Công cụ web: mạng/âm thanh/lưu trữ
+Web engine: other|Mesin web: lainnya|Motor web: otros|网页引擎：其他|محرك الويب: أخرى|Công cụ web: khác
+Choose a wallpaper|Pilih wallpaper|Elige un fondo|选择壁纸|اختر خلفية|Chọn hình nền
+{} running  ·  {}/s|{} berjalan  ·  {}/dtk|{} en curso  ·  {}/s|{} 个进行中  ·  {}/秒|{} قيد التنزيل  ·  {}/ث|{} đang chạy  ·  {}/giây
+{} in the list|{} berkas|{} en la lista|列表中有 {} 个|{} من الملفات|{} tệp trong danh sách
+No downloads yet|Belum ada unduhan|Aún no hay descargas|暂无下载|لا توجد تنزيلات بعد|Chưa có lượt tải nào
+{} of {}  ·  {}/s  ·  {} left|{} dari {}  ·  {}/dtk  ·  sisa {}|{} de {}  ·  {}/s  ·  quedan {}|{} / {}  ·  {}/秒  ·  剩余 {}|{} من {}  ·  {}/ث  ·  يتبقى {}|{} / {}  ·  {}/giây  ·  còn {}
+{}  ·  {}/s|{}  ·  {}/dtk|{}  ·  {}/s|{}  ·  {}/秒|{}  ·  {}/ث|{}  ·  {}/giây
+Paused  ·  {} of {}|Dijeda  ·  {} dari {}|En pausa  ·  {} de {}|已暂停  ·  {} / {}|متوقف مؤقتًا  ·  {} من {}|Đã tạm dừng  ·  {} / {}
+Done  ·  {}  ·  average {}/s|Selesai  ·  {}  ·  rata-rata {}/dtk|Lista  ·  {}  ·  media {}/s|已完成  ·  {}  ·  平均 {}/秒|اكتمل  ·  {}  ·  المتوسط {}/ث|Xong  ·  {}  ·  trung bình {}/giây
+Done  ·  {}|Selesai  ·  {}|Lista  ·  {}|已完成  ·  {}|اكتمل  ·  {}|Xong  ·  {}
+Done|Selesai|Lista|已完成|اكتمل|Xong
+Paused|Dijeda|En pausa|已暂停|متوقف مؤقتًا|Đã tạm dừng
+Canceled|Dibatalkan|Cancelada|已取消|أُلغي|Đã hủy
+Held by the security check|Ditahan pemeriksaan keamanan|Retenida por el control de seguridad|被安全检查拦截|أوقفه فحص الأمان|Bị giữ bởi kiểm tra bảo mật
+Not enough disk space|Ruang disk tidak cukup|No hay espacio en disco|磁盘空间不足|لا توجد مساحة كافية على القرص|Không đủ dung lượng đĩa
+Connection lost|Koneksi terputus|Conexión perdida|连接已断开|انقطع الاتصال|Mất kết nối
+The server refused this download|Server menolak unduhan ini|El servidor rechazó la descarga|服务器拒绝了此下载|رفض الخادم هذا التنزيل|Máy chủ từ chối lượt tải này
+The file could not be written|Berkas gagal ditulis|No se pudo escribir el archivo|无法写入文件|تعذرت كتابة الملف|Không ghi được tệp
+Open|Buka|Abrir|打开|فتح|Mở
 Folder|Folder|Carpeta|文件夹|المجلد|Thư mục
-Jeda|Pause|Pausar|暂停|إيقاف مؤقت|Tạm dừng
-Lanjut|Resume|Reanudar|继续|استئناف|Tiếp tục
-Tinjau|Review|Revisar|查看|مراجعة|Xem xét
-Berkasnya sudah tidak ada di folder unduhan.|The file is no longer in the downloads folder.|El archivo ya no está en la carpeta de descargas.|文件已不在下载文件夹中。|لم يعد الملف موجودًا في مجلد التنزيلات.|Tệp không còn trong thư mục tải xuống.
-{} dtk|{} s|{} s|{} 秒|{} ث|{} giây
-{} mnt {} dtk|{} min {} s|{} min {} s|{} 分 {} 秒|{} د {} ث|{} phút {} giây
-{} jam {} mnt|{} h {} min|{} h {} min|{} 小时 {} 分|{} س {} د|{} giờ {} phút
-Selamat datang di Aura|Welcome to Aura|Te damos la bienvenida a Aura|欢迎使用 Aura|مرحبًا بك في Aura|Chào mừng đến với Aura
-Ringan dan cepat|Light and fast|Ligero y rápido|轻巧快速|خفيف وسريع|Nhẹ và nhanh
-Mulai|Get started|Empezar|开始|ابدأ|Bắt đầu
-Pilih suasanamu|Pick your mood|Elige tu ambiente|选择你的风格|اختر أجواءك|Chọn tâm trạng của bạn
-Wallpaper di belakang langsung ikut berubah|The wallpaper behind changes as you choose|El fondo cambia mientras eliges|背后的壁纸会随选择变化|تتغير الخلفية فورًا مع اختيارك|Hình nền phía sau đổi ngay khi bạn chọn
-Atur sesukamu|Make it yours|Hazlo tuyo|随心设置|اضبطه كما تحب|Tùy chỉnh theo ý bạn
-Semua ini bisa diubah lagi di Pengaturan|You can change all of this later in Settings|Podrás cambiarlo todo en Ajustes|以后都可在设置中更改|يمكنك تغيير كل هذا لاحقًا من الإعدادات|Mọi thứ đều đổi lại được trong Cài đặt
-Siapa yang memakai Aura?|Who is using Aura?|¿Quién usa Aura?|谁在使用 Aura？|من يستخدم Aura؟|Ai đang dùng Aura?
-Masuk kalau mau disapa dengan namamu. Boleh dilewati.|Sign in to be greeted by name. You can skip this.|Inicia sesión para un saludo con tu nombre. Puedes omitirlo.|登录后将以你的名字问候。可以跳过。|سجّل الدخول ليرحب بك باسمك. يمكنك تخطي ذلك.|Đăng nhập để được chào bằng tên. Có thể bỏ qua.
-Kembali|Back|Atrás|返回|رجوع|Quay lại
-Lanjutkan|Continue|Continuar|继续|متابعة|Tiếp tục
-Lewati|Skip|Omitir|跳过|تخطٍّ|Bỏ qua
-Mulai jelajah|Start browsing|Empezar a navegar|开始浏览|ابدأ التصفح|Bắt đầu duyệt web
-Masuk dengan Google|Sign in with Google|Iniciar sesión con Google|使用 Google 登录|تسجيل الدخول باستخدام Google|Đăng nhập bằng Google
-Belum masuk|Not signed in|Sin iniciar sesión|未登录|لم تسجّل الدخول|Chưa đăng nhập
-Nama dan foto profilmu tampil di Aura|Your name and photo appear in Aura|Tu nombre y foto aparecen en Aura|你的名字和头像将显示在 Aura 中|يظهر اسمك وصورتك في Aura|Tên và ảnh của bạn hiện trong Aura
-Keluar dari akun|Sign out|Cerrar sesión|退出登录|تسجيل الخروج|Đăng xuất
-Menunggu di browser…|Waiting in your browser…|Esperando en tu navegador…|正在浏览器中等待…|بانتظار المتصفح…|Đang chờ trong trình duyệt…
-Selesaikan login di browser yang baru terbuka|Finish signing in in the browser that just opened|Termina de iniciar sesión en el navegador que se abrió|请在刚打开的浏览器中完成登录|أكمل تسجيل الدخول في المتصفح الذي فُتح للتو|Hoàn tất đăng nhập trong trình duyệt vừa mở
-Login Google belum aktif: berkas google.json belum ada|Google sign-in is not set up yet: google.json is missing|El inicio con Google no está configurado: falta google.json|Google 登录尚未配置：缺少 google.json|تسجيل الدخول باستخدام Google غير مُعد بعد: ملف google.json غير موجود|Đăng nhập Google chưa được thiết lập: thiếu google.json
-Login Google butuh berkas google.json dari Google Cloud di samping Aura.exe. Langkahnya ada di README.md.|Google sign-in needs a google.json file from Google Cloud next to Aura.exe. The steps are in README.md.|El inicio con Google necesita un archivo google.json de Google Cloud junto a Aura.exe. Los pasos están en README.md.|Google 登录需要将 Google Cloud 的 google.json 放在 Aura.exe 旁边。步骤见 README.md。|يحتاج تسجيل الدخول باستخدام Google إلى ملف google.json من Google Cloud بجانب Aura.exe. الخطوات في README.md.|Đăng nhập Google cần tệp google.json từ Google Cloud đặt cạnh Aura.exe. Các bước có trong README.md.
-Login gagal. Coba lagi.|Sign-in failed. Try again.|No se pudo iniciar sesión. Inténtalo de nuevo.|登录失败，请重试。|فشل تسجيل الدخول. حاول مرة أخرى.|Đăng nhập thất bại. Thử lại.
-Privasi akun|Account privacy|Privacidad de la cuenta|账户隐私|خصوصية الحساب|Quyền riêng tư tài khoản
-Tema|Theme|Tema|主题|السمة|Chủ đề
-Es|Ice|Hielo|冰蓝|جليد|Băng
+Pause|Jeda|Pausar|暂停|إيقاف مؤقت|Tạm dừng
+Resume|Lanjut|Reanudar|继续|استئناف|Tiếp tục
+Review|Tinjau|Revisar|查看|مراجعة|Xem xét
+The file is no longer in the downloads folder.|Berkasnya sudah tidak ada di folder unduhan.|El archivo ya no está en la carpeta de descargas.|文件已不在下载文件夹中。|لم يعد الملف موجودًا في مجلد التنزيلات.|Tệp không còn trong thư mục tải xuống.
+{} s|{} dtk|{} s|{} 秒|{} ث|{} giây
+{} min {} s|{} mnt {} dtk|{} min {} s|{} 分 {} 秒|{} د {} ث|{} phút {} giây
+{} h {} min|{} jam {} mnt|{} h {} min|{} 小时 {} 分|{} س {} د|{} giờ {} phút
+Welcome to Aura|Selamat datang di Aura|Te damos la bienvenida a Aura|欢迎使用 Aura|مرحبًا بك في Aura|Chào mừng đến với Aura
+Light and fast|Ringan dan cepat|Ligero y rápido|轻巧快速|خفيف وسريع|Nhẹ và nhanh
+Get started|Mulai|Empezar|开始|ابدأ|Bắt đầu
+Pick your mood|Pilih suasanamu|Elige tu ambiente|选择你的风格|اختر أجواءك|Chọn tâm trạng của bạn
+The wallpaper behind changes as you choose|Wallpaper di belakang langsung ikut berubah|El fondo cambia mientras eliges|背后的壁纸会随选择变化|تتغير الخلفية فورًا مع اختيارك|Hình nền phía sau đổi ngay khi bạn chọn
+Make it yours|Atur sesukamu|Hazlo tuyo|随心设置|اضبطه كما تحب|Tùy chỉnh theo ý bạn
+You can change all of this later in Settings|Semua ini bisa diubah lagi di Pengaturan|Podrás cambiarlo todo en Ajustes|以后都可在设置中更改|يمكنك تغيير كل هذا لاحقًا من الإعدادات|Mọi thứ đều đổi lại được trong Cài đặt
+Who is using Aura?|Siapa yang memakai Aura?|¿Quién usa Aura?|谁在使用 Aura？|من يستخدم Aura؟|Ai đang dùng Aura?
+Sign in to be greeted by name. You can skip this.|Masuk kalau mau disapa dengan namamu. Boleh dilewati.|Inicia sesión para un saludo con tu nombre. Puedes omitirlo.|登录后将以你的名字问候。可以跳过。|سجّل الدخول ليرحب بك باسمك. يمكنك تخطي ذلك.|Đăng nhập để được chào bằng tên. Có thể bỏ qua.
+Back|Kembali|Atrás|返回|رجوع|Quay lại
+Continue|Lanjutkan|Continuar|继续|متابعة|Tiếp tục
+Skip|Lewati|Omitir|跳过|تخطٍّ|Bỏ qua
+Start browsing|Mulai jelajah|Empezar a navegar|开始浏览|ابدأ التصفح|Bắt đầu duyệt web
+Sign in with Google|Masuk dengan Google|Iniciar sesión con Google|使用 Google 登录|تسجيل الدخول باستخدام Google|Đăng nhập bằng Google
+Not signed in|Belum masuk|Sin iniciar sesión|未登录|لم تسجّل الدخول|Chưa đăng nhập
+Your name and photo appear in Aura|Nama dan foto profilmu tampil di Aura|Tu nombre y foto aparecen en Aura|你的名字和头像将显示在 Aura 中|يظهر اسمك وصورتك في Aura|Tên và ảnh của bạn hiện trong Aura
+Sign out|Keluar dari akun|Cerrar sesión|退出登录|تسجيل الخروج|Đăng xuất
+Waiting in your browser…|Menunggu di browser…|Esperando en tu navegador…|正在浏览器中等待…|بانتظار المتصفح…|Đang chờ trong trình duyệt…
+Finish signing in in the browser that just opened|Selesaikan login di browser yang baru terbuka|Termina de iniciar sesión en el navegador que se abrió|请在刚打开的浏览器中完成登录|أكمل تسجيل الدخول في المتصفح الذي فُتح للتو|Hoàn tất đăng nhập trong trình duyệt vừa mở
+Google sign-in is not set up yet: google.json is missing|Login Google belum aktif: berkas google.json belum ada|El inicio con Google no está configurado: falta google.json|Google 登录尚未配置：缺少 google.json|تسجيل الدخول باستخدام Google غير مُعد بعد: ملف google.json غير موجود|Đăng nhập Google chưa được thiết lập: thiếu google.json
+Google sign-in needs a google.json file from Google Cloud next to Aura.exe. The steps are in README.md.|Login Google butuh berkas google.json dari Google Cloud di samping Aura.exe. Langkahnya ada di README.md.|El inicio con Google necesita un archivo google.json de Google Cloud junto a Aura.exe. Los pasos están en README.md.|Google 登录需要将 Google Cloud 的 google.json 放在 Aura.exe 旁边。步骤见 README.md。|يحتاج تسجيل الدخول باستخدام Google إلى ملف google.json من Google Cloud بجانب Aura.exe. الخطوات في README.md.|Đăng nhập Google cần tệp google.json từ Google Cloud đặt cạnh Aura.exe. Các bước có trong README.md.
+Sign-in failed. Try again.|Login gagal. Coba lagi.|No se pudo iniciar sesión. Inténtalo de nuevo.|登录失败，请重试。|فشل تسجيل الدخول. حاول مرة أخرى.|Đăng nhập thất bại. Thử lại.
+Account privacy|Privasi akun|Privacidad de la cuenta|账户隐私|خصوصية الحساب|Quyền riêng tư tài khoản
+Theme|Tema|Tema|主题|السمة|Chủ đề
+Ice|Es|Hielo|冰蓝|جليد|Băng
 Neon|Neon|Neón|霓虹|نيون|Neon
-Senja|Sunset|Atardecer|日落|غروب|Hoàng hôn
+Sunset|Senja|Atardecer|日落|غروب|Hoàng hôn
 Matcha|Matcha|Matcha|抹茶|ماتشا|Matcha
-Kopi|Coffee|Café|咖啡|قهوة|Cà phê
-Grafit|Graphite|Grafito|石墨|غرافيت|Than chì
+Coffee|Kopi|Café|咖啡|قهوة|Cà phê
+Graphite|Grafit|Grafito|石墨|غرافيت|Than chì
 DNS|DNS|DNS|DNS|DNS|DNS
-Server alamat yang dipakai Aura|The address server Aura uses|El servidor de direcciones de Aura|Aura 使用的域名服务器|خادم العناوين الذي يستخدمه Aura|Máy chủ địa chỉ Aura sử dụng
-Sistem|System|Sistema|系统|النظام|Hệ thống
-Ikut pengaturan Windows|Follows Windows settings|Sigue los ajustes de Windows|跟随 Windows 设置|يتبع إعدادات Windows|Theo cài đặt Windows
-Blokir situs berbahaya|Blocks harmful sites|Bloquea sitios dañinos|拦截恶意网站|يحظر المواقع الضارة|Chặn trang nguy hiểm
-Blokir iklan|Blocks ads|Bloquea anuncios|拦截广告|يحظر الإعلانات|Chặn quảng cáo
-Aman untuk keluarga|Family friendly|Apto para la familia|家庭友好|مناسب للعائلة|An toàn cho gia đình
-Alamat sendiri|Custom|Personalizado|自定义|مخصص|Tùy chỉnh
-Server DoH pilihanmu|Your own DoH server|Tu propio servidor DoH|你自己的 DoH 服务器|خادم DoH من اختيارك|Máy chủ DoH của riêng bạn
-Alamat DNS harus berupa server DoH, contohnya dns:https://dns.google/dns-query|A DNS address must be a DoH server, for example dns:https://dns.google/dns-query|La dirección DNS debe ser un servidor DoH, por ejemplo dns:https://dns.google/dns-query|DNS 地址必须是 DoH 服务器，例如 dns:https://dns.google/dns-query|يجب أن يكون عنوان DNS خادم DoH، مثل dns:https://dns.google/dns-query|Địa chỉ DNS phải là máy chủ DoH, ví dụ dns:https://dns.google/dns-query
-Terapkan sekarang|Apply now|Aplicar ahora|立即应用|تطبيق الآن|Áp dụng ngay
-Semua halaman yang terbuka akan dimuat ulang|Every open page will reload|Se recargarán todas las páginas abiertas|所有打开的页面都会重新加载|سيعاد تحميل كل الصفحات المفتوحة|Mọi trang đang mở sẽ tải lại
-Terapkan|Apply|Aplicar|应用|تطبيق|Áp dụng
-DNS bawaan sistem dipakai|Using the system DNS|Usando el DNS del sistema|正在使用系统 DNS|يُستخدم DNS الخاص بالنظام|Đang dùng DNS hệ thống
-DNS pilihanmu dipakai|Using your chosen DNS|Usando el DNS que elegiste|正在使用你选择的 DNS|يُستخدم DNS الذي اخترته|Đang dùng DNS bạn chọn
-DNS Windows kamu tidak diubah|Your Windows DNS is not changed|No se cambia el DNS de Windows|不会更改 Windows 的 DNS|لم يتغير DNS في Windows|DNS của Windows không bị thay đổi
-Terenkripsi, dan hanya berlaku di Aura|Encrypted, and only inside Aura|Cifrado, y solo dentro de Aura|已加密，仅在 Aura 内生效|مشفّر، وداخل Aura فقط|Được mã hóa, chỉ trong Aura
-Tunggu unduhan selesai dulu, lalu coba lagi.|Wait for the downloads to finish, then try again.|Espera a que terminen las descargas e inténtalo de nuevo.|请等待下载完成后再试。|انتظر حتى تنتهي التنزيلات ثم حاول مرة أخرى.|Chờ tải xuống xong rồi thử lại.
-Alamat ini tidak ditemukan|This address was not found|No se encontró esta dirección|找不到此网址|لم يُعثر على هذا العنوان|Không tìm thấy địa chỉ này
-Periksa ejaannya, koneksi internet, atau pilihan DNS|Check the spelling, your connection, or your DNS choice|Revisa la ortografía, la conexión o el DNS|请检查拼写、网络连接或 DNS 设置|تحقق من الكتابة أو الاتصال أو اختيار DNS|Kiểm tra chính tả, kết nối hoặc lựa chọn DNS
-Situs ini terlalu lama menjawab|This site took too long to answer|Este sitio tardó demasiado en responder|此网站响应时间过长|استغرق هذا الموقع وقتًا طويلًا في الرد|Trang này phản hồi quá lâu
-Coba lagi sebentar lagi|Try again in a moment|Inténtalo de nuevo en un momento|请稍后重试|حاول مرة أخرى بعد قليل|Thử lại sau ít phút
-Koneksi ke situs ini tidak aman|The connection to this site is not secure|La conexión con este sitio no es segura|与此网站的连接不安全|الاتصال بهذا الموقع غير آمن|Kết nối tới trang này không an toàn
-Sertifikatnya bermasalah, jadi Aura tidak membukanya|Its certificate has a problem, so Aura did not open it|Su certificado tiene un problema y Aura no lo abrió|其证书存在问题，因此 Aura 未打开它|توجد مشكلة في شهادته، لذلك لم يفتحه Aura|Chứng chỉ của trang có vấn đề nên Aura không mở
-Situs ini tidak bisa dihubungi|This site can't be reached|No se puede acceder a este sitio|无法访问此网站|يتعذر الوصول إلى هذا الموقع|Không liên lạc được trang này
-Periksa koneksi internet, lalu coba lagi|Check your internet connection, then try again|Revisa tu conexión a internet e inténtalo de nuevo|请检查网络连接后重试|تحقق من اتصال الإنترنت ثم حاول مرة أخرى|Kiểm tra kết nối internet rồi thử lại
-Coba lagi|Try again|Reintentar|重试|حاول مرة أخرى|Thử lại
-Pilih DNS|Choose DNS|Elegir DNS|选择 DNS|اختر DNS|Chọn DNS
-Beri tahu versi baru|Tell me about new versions|Avisar de nuevas versiones|有新版本时通知我|أخبرني بالإصدارات الجديدة|Báo khi có phiên bản mới
-Aura menanyakan rilis terbaru ke GitHub|Aura asks GitHub for the latest release|Aura consulta en GitHub la última versión|Aura 向 GitHub 查询最新版本|يسأل Aura موقع GitHub عن أحدث إصدار|Aura hỏi GitHub bản phát hành mới nhất
-Aura {} sudah tersedia|Aura {} is available|Aura {} ya está disponible|Aura {} 已发布|يتوفر Aura {}|Đã có Aura {}
-Aura dibuka ulang setelah diperbarui, tab kamu tetap ada|Aura reopens after updating, and your tabs stay|Aura se reabre tras actualizarse y conserva tus pestañas|更新后 Aura 会重新打开，标签页会保留|يُعاد فتح Aura بعد التحديث، وتبقى علاماتك كما هي|Aura mở lại sau khi cập nhật, tab của bạn vẫn còn
-Perbarui|Update|Actualizar|更新|تحديث|Cập nhật
-Mengunduh…|Downloading…|Descargando…|正在下载…|جارٍ التنزيل…|Đang tải…
-Pembaruan gagal. Coba lagi nanti.|The update failed. Try again later.|La actualización falló. Inténtalo más tarde.|更新失败，请稍后重试。|فشل التحديث. حاول لاحقًا.|Cập nhật thất bại. Thử lại sau.
-Pasang Aura|Install Aura|Instalar Aura|安装 Aura|تثبيت Aura|Cài Aura
-Browser ringan yang ditulis dengan Rust|A light browser written in Rust|Un navegador ligero escrito en Rust|用 Rust 编写的轻量浏览器|متصفح خفيف مكتوب بلغة Rust|Trình duyệt nhẹ viết bằng Rust
-Pintasan di desktop|Desktop shortcut|Acceso en el escritorio|桌面快捷方式|اختصار على سطح المكتب|Phím tắt trên màn hình
-Pintasan di menu Start|Start menu shortcut|Acceso en el menú Inicio|开始菜单快捷方式|اختصار في قائمة ابدأ|Phím tắt trong menu Start
-Pasang sekarang|Install now|Instalar ahora|立即安装|تثبيت الآن|Cài ngay
-Menyalakan api…|Lighting the fire…|Encendiendo el fuego…|正在点燃火焰…|جارٍ إشعال النار…|Đang nhóm lửa…
-Memperbarui Aura…|Updating Aura…|Actualizando Aura…|正在更新 Aura…|جارٍ تحديث Aura…|Đang cập nhật Aura…
-Aura siap dipakai|Aura is ready|Aura está listo|Aura 已准备就绪|Aura جاهز|Aura đã sẵn sàng
-Selamat menjelajah|Enjoy browsing|Disfruta navegando|尽情浏览吧|تصفحًا ممتعًا|Chúc duyệt web vui vẻ
-Buka Aura|Open Aura|Abrir Aura|打开 Aura|فتح Aura|Mở Aura
-Copot Aura|Uninstall Aura|Desinstalar Aura|卸载 Aura|إزالة تثبيت Aura|Gỡ Aura
-Aplikasi dan pintasannya akan dihapus dari komputer ini|The app and its shortcuts will be removed from this computer|Se eliminarán la app y sus accesos de este equipo|将从此电脑移除应用及其快捷方式|سيُزال التطبيق واختصاراته من هذا الكمبيوتر|Ứng dụng và phím tắt sẽ bị xóa khỏi máy này
-Hapus juga bookmark, riwayat, dan pengaturan|Also delete bookmarks, history, and settings|Borrar también marcadores, historial y ajustes|同时删除书签、历史和设置|حذف الإشارات المرجعية والسجل والإعدادات أيضًا|Xóa cả dấu trang, lịch sử và cài đặt
-Copot|Uninstall|Desinstalar|卸载|إزالة التثبيت|Gỡ cài đặt
-Tidak jadi|Keep Aura|Conservar Aura|保留 Aura|الاحتفاظ بـ Aura|Giữ lại Aura
-Memadamkan api…|Putting out the fire…|Apagando el fuego…|正在熄灭火焰…|جارٍ إخماد النار…|Đang dập lửa…
-Aura sudah dicopot|Aura was removed|Aura se ha eliminado|Aura 已卸载|أُزيل Aura|Đã gỡ Aura
-Terima kasih sudah memakai Aura|Thank you for using Aura|Gracias por usar Aura|感谢使用 Aura|شكرًا لاستخدامك Aura|Cảm ơn bạn đã dùng Aura
-Data kamu tetap disimpan di komputer ini|Your data is still kept on this computer|Tus datos siguen en este equipo|你的数据仍保留在此电脑上|ما زالت بياناتك محفوظة على هذا الكمبيوتر|Dữ liệu của bạn vẫn được giữ trên máy này
-Tutup|Close|Cerrar|关闭|إغلاق|Đóng
-Tutup Aura dulu, lalu coba lagi|Close Aura first, then try again|Cierra Aura e inténtalo de nuevo|请先关闭 Aura，然后重试|أغلق Aura أولًا ثم حاول مرة أخرى|Đóng Aura trước rồi thử lại
-Pemasangan gagal|The installation failed|La instalación falló|安装失败|فشل التثبيت|Cài đặt thất bại
-Pencopotan gagal|The uninstall failed|La desinstalación falló|卸载失败|فشلت إزالة التثبيت|Gỡ cài đặt thất bại
-Perlu WebView2 Runtime dari Microsoft untuk membuka situs|Opening websites needs Microsoft's WebView2 Runtime|Para abrir sitios hace falta WebView2 Runtime de Microsoft|打开网站需要 Microsoft 的 WebView2 Runtime|يتطلب فتح المواقع WebView2 Runtime من Microsoft|Mở trang web cần WebView2 Runtime của Microsoft
-Perbarui Aura|Update Aura|Actualizar Aura|更新 Aura|تحديث Aura|Cập nhật Aura
-Versi {} terpasang, versi {} siap dipasang|Version {} is installed, version {} is ready|Tienes la versión {}, la {} está lista|已安装版本 {}，可更新到版本 {}|الإصدار {} مثبّت، والإصدار {} جاهز للتثبيت|Đã cài phiên bản {}, phiên bản {} đã sẵn sàng
-Aura sudah terpasang|Aura is already installed|Aura ya está instalado|Aura 已安装|Aura مثبّت بالفعل|Aura đã được cài
-Versi {}, sama dengan installer ini|Version {}, the same as this installer|Versión {}, la misma que este instalador|版本 {}，与此安装程序相同|الإصدار {}، وهو نفس إصدار برنامج التثبيت هذا|Phiên bản {}, giống trình cài này
-Versi {} lebih baru dari installer ini ({})|Version {} is newer than this installer ({})|La versión {} es más reciente que este instalador ({})|版本 {} 比此安装程序 ({}) 更新|الإصدار {} أحدث من برنامج التثبيت هذا ({})|Phiên bản {} mới hơn trình cài này ({})
-Pasang ulang|Reinstall|Reinstalar|重新安装|إعادة التثبيت|Cài lại
-Tab vertikal|Vertical tabs|Pestañas verticales|垂直标签页|علامات تبويب عمودية|Tab dọc
-Tab mendatar|Horizontal tabs|Pestañas horizontales|水平标签页|علامات تبويب أفقية|Tab ngang
-Tab berjajar ke bawah di sisi kiri. Ctrl+Shift+,|Tabs run down the left side. Ctrl+Shift+,|Las pestañas van en el lado izquierdo. Ctrl+Shift+,|标签页显示在左侧。Ctrl+Shift+,|تصطف العلامات عموديًا على الجانب الأيسر. Ctrl+Shift+,|Tab chạy dọc bên trái. Ctrl+Shift+,
-Browser default|Default browser|Navegador predeterminado|默认浏览器|المتصفح الافتراضي|Trình duyệt mặc định
-Tautan dari aplikasi lain dibuka di Aura|Links from other apps open in Aura|Los enlaces de otras aplicaciones se abren en Aura|其他应用中的链接会在 Aura 中打开|تُفتح روابط التطبيقات الأخرى في Aura|Liên kết từ ứng dụng khác mở trong Aura
-Buka pengaturan Windows, lalu pilih Aura|Opens Windows settings, where you choose Aura|Abre la configuración de Windows para elegir Aura|打开 Windows 设置并选择 Aura|يفتح إعدادات Windows حيث تختار Aura|Mở cài đặt Windows, nơi bạn chọn Aura
-Jadikan default|Make default|Predeterminar|设为默认|تعيين كافتراضي|Đặt làm mặc định
-Pengaturan Windows tidak bisa dibuka.|Windows settings could not be opened.|No se pudo abrir la configuración de Windows.|无法打开 Windows 设置。|تعذر فتح إعدادات Windows.|Không mở được cài đặt Windows.
-Impor bookmark|Import bookmarks|Importar marcadores|导入书签|استيراد الإشارات المرجعية|Nhập dấu trang
-Dari browser lain di komputer ini, atau dari berkas HTML|From another browser on this computer, or from an HTML file|Desde otro navegador de este equipo o desde un archivo HTML|从此电脑上的其他浏览器或 HTML 文件导入|من متصفح آخر على هذا الكمبيوتر أو من ملف HTML|Từ trình duyệt khác trên máy này, hoặc từ tệp HTML
-Impor|Import|Importar|导入|استيراد|Nhập
-Bookmark itu tidak bisa dibaca.|Those bookmarks could not be read.|No se pudieron leer esos marcadores.|无法读取这些书签。|تعذرت قراءة هذه الإشارات المرجعية.|Không đọc được dấu trang đó.
-{} bookmark ditambahkan. Yang sudah ada tidak digandakan.|{} bookmarks added. Ones you already had were skipped.|{} marcadores añadidos. Se omitieron los que ya tenías.|已添加 {} 个书签，已有的书签已跳过。|تمت إضافة {} من الإشارات المرجعية. لم تتكرر الموجودة مسبقًا.|Đã thêm {} dấu trang. Dấu trang đã có được bỏ qua.
-Video di jendela kecil|Picture-in-picture|Imagen en imagen|画中画|صورة داخل صورة|Hình trong hình
-Tidak ada video yang bisa dipindah di halaman ini. Putar videonya dulu, lalu coba lagi.|No video on this page can be moved. Play the video first, then try again.|Ningún vídeo de esta página se puede mover. Reprodúcelo primero e inténtalo de nuevo.|此页面没有可移动的视频。请先播放视频，然后重试。|لا يوجد في هذه الصفحة فيديو يمكن نقله. شغّل الفيديو أولًا ثم حاول مرة أخرى.|Không có video nào trên trang này chuyển được. Phát video trước rồi thử lại.
-Ekstensi|Extensions|Extensiones|扩展程序|الإضافات|Tiện ích mở rộng
-{} terpasang|{} installed|{} instaladas|已安装 {} 个|{} مثبّتة|Đã cài {}
-Terpasang|Installed|Instalada|已安装|مثبّتة|Đã cài
-Pasang di Aura|Add to Aura|Añadir a Aura|添加到 Aura|أضف إلى Aura|Thêm vào Aura
-Pasang|Install|Instalar|安装|تثبيت|Cài đặt
-Pasang {}?|Install {}?|¿Instalar {}?|安装 {}？|هل تريد تثبيت {}؟|Cài {}?
-Ekstensi ini bisa:|This extension can:|Esta extensión puede:|此扩展程序可以：|يمكن لهذه الإضافة:|Tiện ích này có thể:
-Ekstensi ini tidak meminta izin khusus.|This extension asks for no special permissions.|Esta extensión no pide permisos especiales.|此扩展程序不需要特殊权限。|لا تطلب هذه الإضافة أذونات خاصة.|Tiện ích này không yêu cầu quyền đặc biệt.
-Membaca dan mengubah isi semua situs yang kamu buka|Read and change content on every site you open|Leer y cambiar el contenido de todos los sitios que abras|读取和更改你打开的所有网站的内容|قراءة وتغيير محتوى كل المواقع التي تفتحها|Đọc và thay đổi nội dung mọi trang bạn mở
-Membaca dan mengubah isi {}|Read and change content on {}|Leer y cambiar el contenido de {}|读取和更改 {} 的内容|قراءة وتغيير محتوى {}|Đọc và thay đổi nội dung trên {}
-Melihat alamat yang kamu kunjungi|See the addresses you visit|Ver las direcciones que visitas|查看你访问的网址|رؤية العناوين التي تزورها|Xem địa chỉ bạn truy cập
-Mengatur unduhan|Manage downloads|Gestionar las descargas|管理下载内容|إدارة التنزيلات|Quản lý tải xuống
-Membaca papan klip|Read the clipboard|Leer el portapapeles|读取剪贴板|قراءة الحافظة|Đọc bảng tạm
-Mengendalikan koneksi atau halaman|Control your connection or pages|Controlar la conexión o las páginas|控制你的连接或页面|التحكم في الاتصال أو الصفحات|Kiểm soát kết nối hoặc trang của bạn
-Berbicara dengan aplikasi lain di komputer ini|Talk to other apps on this computer|Comunicarse con otras aplicaciones de este equipo|与此电脑上的其他应用通信|التواصل مع تطبيقات أخرى على هذا الكمبيوتر|Nói chuyện với ứng dụng khác trên máy này
-Mengatur ekstensi lain|Manage other extensions|Gestionar otras extensiones|管理其他扩展程序|إدارة الإضافات الأخرى|Quản lý tiện ích khác
-Paket ekstensinya rusak.|The extension package is damaged.|El paquete de la extensión está dañado.|扩展程序包已损坏。|حزمة الإضافة تالفة.|Gói tiện ích bị hỏng.
-Ini tema atau aplikasi Chrome, bukan ekstensi.|This is a Chrome theme or app, not an extension.|Esto es un tema o una aplicación de Chrome, no una extensión.|这是 Chrome 主题或应用，不是扩展程序。|هذه سمة أو تطبيق Chrome وليست إضافة.|Đây là chủ đề hoặc ứng dụng Chrome, không phải tiện ích.
-Ekstensi ini memakai format lama (Manifest V2) yang sudah tidak didukung mesin Chromium.|This extension uses the old Manifest V2 format, which the Chromium engine no longer supports.|Esta extensión usa el formato antiguo Manifest V2, que el motor Chromium ya no admite.|此扩展程序使用旧的 Manifest V2 格式，Chromium 引擎已不再支持。|تستخدم هذه الإضافة صيغة Manifest V2 القديمة التي لم يعد محرك Chromium يدعمها.|Tiện ích này dùng định dạng cũ (Manifest V2) mà công cụ Chromium không còn hỗ trợ.
-Chrome Web Store tidak menyediakan ekstensi ini untuk Aura.|Chrome Web Store does not offer this extension to Aura.|Chrome Web Store no ofrece esta extensión para Aura.|Chrome 应用商店未向 Aura 提供此扩展程序。|لا يوفر Chrome Web Store هذه الإضافة لـ Aura.|Chrome Web Store không cung cấp tiện ích này cho Aura.
-Ekstensi tidak bisa dipasang.|The extension could not be installed.|No se pudo instalar la extensión.|无法安装扩展程序。|تعذر تثبيت الإضافة.|Không cài được tiện ích.
-{} sudah terpasang. Muat ulang halaman yang sudah terbuka supaya ikut berjalan di sana.|{} is installed. Reload pages that are already open to use it there.|{} está instalada. Recarga las páginas abiertas para usarla en ellas.|{} 已安装。重新加载已打开的页面即可使用。|تم تثبيت {}. أعد تحميل الصفحات المفتوحة لاستخدامها هناك.|Đã cài {}. Tải lại các trang đang mở để dùng ở đó.
-Hapus {}? Pengaturan ekstensi ini ikut terhapus.|Remove {}? Its settings will be deleted too.|¿Eliminar {}? También se borrará su configuración.|删除 {}？其设置也会一并删除。|هل تريد إزالة {}؟ ستُحذف إعداداتها أيضًا.|Xóa {}? Cài đặt của tiện ích sẽ bị xóa.
-Kelola ekstensi|Manage extensions|Gestionar extensiones|管理扩展程序|إدارة الإضافات|Quản lý tiện ích
-Muat dari berkas .crx|Load from .crx file|Cargar desde archivo .crx|从 .crx 文件加载|تحميل من ملف ‎.crx|Tải từ tệp .crx
-Pilih berkas ekstensi (.crx)|Choose extension file (.crx)|Elige el archivo de extensión (.crx)|选择扩展程序文件 (.crx)|اختر ملف الإضافة (.crx)|Chọn tệp tiện ích (.crx)
-Ekstensi tidak berjalan di jendela privat.|Extensions do not run in private windows.|Las extensiones no funcionan en ventanas privadas.|扩展程序不会在隐私窗口中运行。|لا تعمل الإضافات في النوافذ الخاصة.|Tiện ích không chạy trong cửa sổ riêng tư.
-Belum ada ekstensi. Buka Chrome Web Store, pilih satu, lalu klik Pasang di Aura.|No extensions yet. Open Chrome Web Store, pick one, then click Add to Aura.|Aún no hay extensiones. Abre Chrome Web Store, elige una y haz clic en Añadir a Aura.|还没有扩展程序。打开 Chrome 应用商店，选择一个，然后点击“添加到 Aura”。|لا توجد إضافات بعد. افتح Chrome Web Store واختر واحدة ثم انقر على «أضف إلى Aura».|Chưa có tiện ích. Mở Chrome Web Store, chọn một tiện ích rồi bấm Thêm vào Aura.
-Tambah|Add|Añadir|添加|إضافة|Thêm
-Tambah bookmark|Add bookmark|Añadir marcador|添加书签|إضافة إشارة مرجعية|Thêm dấu trang
-Nama|Name|Nombre|名称|الاسم|Tên
-Alamat|Address|Dirección|网址|العنوان|Địa chỉ
-Simpan|Save|Guardar|保存|حفظ|Lưu
-Hapus dari riwayat|Remove from history|Eliminar del historial|从历史记录中删除|إزالة من السجل|Xóa khỏi lịch sử
-Mode Baca|Reader mode|Modo lectura|阅读模式|وضع القراءة|Chế độ đọc
-Sematkan tab|Pin tab|Fijar pestaña|固定标签页|تثبيت علامة التبويب|Ghim tab
-Matikan|Turn off|Apagar|关闭|إيقاف التشغيل|Tắt
-Sematkan ke toolbar|Pin to toolbar|Fijar en la barra|固定到工具栏|تثبيت في شريط الأدوات|Ghim lên thanh công cụ
-Lepas dari toolbar|Unpin from toolbar|Quitar de la barra|从工具栏取消固定|إزالة من شريط الأدوات|Bỏ ghim khỏi thanh công cụ
-Lepas sematan|Unpin tab|Dejar de fijar|取消固定|إلغاء تثبيت العلامة|Bỏ ghim tab
-Grup warna|Color group|Grupo de color|颜色分组|مجموعة لونية|Nhóm màu
-Tanpa grup|No group|Sin grupo|无分组|بلا مجموعة|Không nhóm
-Merah|Red|Rojo|红色|أحمر|Đỏ
-Oranye|Orange|Naranja|橙色|برتقالي|Cam
-Kuning|Yellow|Amarillo|黄色|أصفر|Vàng
-Hijau|Green|Verde|绿色|أخضر|Xanh lá
-Biru|Blue|Azul|蓝色|أزرق|Xanh dương
-Ungu|Purple|Morado|紫色|بنفسجي|Tím
-Grup {}|Group {}|Grupo {}|组 {}|المجموعة {}|Nhóm {}
-Grup baru|New group|Grupo nuevo|新建分组|مجموعة جديدة|Nhóm mới
-Ganti nama grup|Rename group|Renombrar grupo|重命名分组|إعادة تسمية المجموعة|Đổi tên nhóm
-Lipat grup|Collapse group|Contraer grupo|折叠分组|طي المجموعة|Thu gọn nhóm
-Buka grup|Expand group|Expandir grupo|展开分组|توسيع المجموعة|Mở rộng nhóm
-Keluarkan dari grup|Remove from group|Quitar del grupo|移出分组|إزالة من المجموعة|Loại khỏi nhóm
-Nama grup|Group name|Nombre del grupo|分组名称|اسم المجموعة|Tên nhóm
-menyinkronkan…|syncing…|sincronizando…|正在同步…|جارٍ المزامنة…|đang đồng bộ…
-sinkron tertunda|sync paused|sincronización en pausa|同步暂停|المزامنة مؤجلة|đồng bộ tạm dừng
-tersinkron lewat Drive|synced via Drive|sincronizado vía Drive|已通过 Drive 同步|تمت المزامنة عبر Drive|đã đồng bộ qua Drive
-Utama|Main|Principal|主要|الرئيسي|Chính
-Profil|Profile|Perfil|用户配置|الملف الشخصي|Hồ sơ
-Profil baru|New profile|Perfil nuevo|新建用户配置|ملف شخصي جديد|Hồ sơ mới
-Profil baru…|New profile…|Perfil nuevo…|新建用户配置…|ملف شخصي جديد…|Hồ sơ mới…
-Nama profil|Profile name|Nombre del perfil|用户配置名称|اسم الملف الشخصي|Tên hồ sơ
-Buat|Create|Crear|创建|إنشاء|Tạo
-Tiap profil punya bookmark, riwayat, dan akun sendiri|Each profile has its own bookmarks, history, and account|Cada perfil tiene sus propios marcadores, historial y cuenta|每个用户配置都有自己的书签、历史记录和账户|لكل ملف شخصي إشاراته المرجعية وسجله وحسابه|Mỗi hồ sơ có dấu trang, lịch sử và tài khoản riêng
-{} perlu menyalakan ulang mesin web supaya bisa mengatur suara tab. Semua tab akan dimuat ulang. Lanjutkan sekarang?|{} needs to restart the web engine before it can control tab audio. All tabs will reload. Continue now?|{} necesita reiniciar el motor web para controlar el audio de las pestañas. Se recargarán todas las pestañas. ¿Continuar ahora?|{} 需要重启网页引擎才能控制标签页声音。所有标签页都会重新加载。现在继续吗？|يحتاج {} إلى إعادة تشغيل محرك الويب ليتحكم في صوت العلامات. سيعاد تحميل كل العلامات. هل تريد المتابعة الآن؟|{} cần khởi động lại công cụ web trước khi điều khiển âm thanh tab. Mọi tab sẽ tải lại. Tiếp tục ngay?
-Nyalakan ulang|Restart|Reiniciar|重启|إعادة التشغيل|Khởi động lại
-Setelan mesin web belum berlaku karena jendela privat masih terbuka. Tutup jendela privat, lalu buka ulang Aura.|The web engine setting is not active yet because a private window is still open. Close the private window, then reopen Aura.|El ajuste del motor web aún no está activo porque hay una ventana privada abierta. Ciérrala y vuelve a abrir Aura.|由于隐私窗口仍处于打开状态，网页引擎设置尚未生效。请关闭隐私窗口，然后重新打开 Aura。|لم يُطبَّق إعداد محرك الويب بعد لأن نافذة خاصة ما زالت مفتوحة. أغلقها ثم أعد فتح Aura.|Cài đặt công cụ web chưa áp dụng vì cửa sổ riêng tư vẫn đang mở. Đóng cửa sổ riêng tư rồi mở lại Aura.
-Dari berkas HTML…|From an HTML file…|Desde un archivo HTML…|从 HTML 文件导入…|من ملف HTML…|Từ tệp HTML…
-Ekspor bookmark|Export bookmarks|Exportar marcadores|导出书签|تصدير الإشارات المرجعية|Xuất dấu trang
-Berkas HTML yang bisa dibuka browser lain|An HTML file that other browsers can open|Un archivo HTML que otros navegadores pueden abrir|其他浏览器可以打开的 HTML 文件|ملف HTML يمكن للمتصفحات الأخرى فتحه|Tệp HTML mở được bằng trình duyệt khác
-Ekspor|Export|Exportar|导出|تصدير|Xuất
-{} bookmark disimpan ke berkas.|{} bookmarks saved to the file.|{} marcadores guardados en el archivo.|已将 {} 个书签保存到文件。|تم حفظ {} من الإشارات المرجعية في الملف.|Đã lưu {} dấu trang vào tệp.
-Bookmark gagal disimpan ke berkas.|The bookmarks could not be saved to the file.|No se pudieron guardar los marcadores en el archivo.|无法将书签保存到文件。|تعذر حفظ الإشارات المرجعية في الملف.|Không lưu được dấu trang vào tệp.
-Kurangi penulisan ke SSD|Reduce SSD writes|Reducir escrituras en el SSD|减少 SSD 写入|تقليل الكتابة على SSD|Giảm ghi lên SSD
-Cache web hanya di memori. Halaman yang pernah dibuka bisa dimuat lebih lama|Web cache stays in memory only. Pages you visited before may load more slowly|La caché web se queda solo en memoria. Las páginas ya visitadas pueden cargar más lento|网页缓存仅保留在内存中，访问过的页面加载可能会变慢|تبقى ذاكرة الويب المؤقتة في الذاكرة فقط. قد تُحمّل الصفحات التي زرتها ببطء أكبر|Bộ nhớ đệm web chỉ ở RAM. Trang đã mở có thể tải chậm hơn
-Setelan ini berlaku setelah mesin web dinyalakan ulang. Semua tab akan dimuat ulang. Lanjutkan sekarang?|This setting takes effect after the web engine restarts. All tabs will reload. Continue now?|Este ajuste se aplica al reiniciar el motor web. Se recargarán todas las pestañas. ¿Continuar ahora?|此设置在重启网页引擎后生效。所有标签页都会重新加载。现在继续吗？|يُطبَّق هذا الإعداد بعد إعادة تشغيل محرك الويب. سيعاد تحميل كل العلامات. هل تريد المتابعة الآن؟|Cài đặt này áp dụng sau khi khởi động lại công cụ web. Mọi tab sẽ tải lại. Tiếp tục ngay?
-Hanya nama, email, dan foto yang disimpan, di komputer ini saja|Only your name, email, and photo are kept, on this computer only|Solo se guardan tu nombre, correo y foto, en este equipo|仅在此电脑上保存姓名、邮箱和头像|يُحفظ اسمك وبريدك وصورتك فقط، على هذا الكمبيوتر وحده|Chỉ tên, email và ảnh được giữ, chỉ trên máy này
-Impor bookmark dan riwayat|Import bookmarks and history|Importar marcadores e historial|导入书签和历史记录|استيراد الإشارات المرجعية والسجل|Nhập dấu trang và lịch sử
-Impor dari Chrome atau browser lain|Import from Chrome or another browser|Importar desde Chrome u otro navegador|从 Chrome 或其他浏览器导入|استيراد من Chrome أو متصفح آخر|Nhập từ Chrome hoặc trình duyệt khác
-Bookmark dan riwayat dari profil di komputer ini|Bookmarks and history from a profile on this computer|Marcadores e historial de un perfil de este equipo|来自此电脑上用户配置的书签和历史记录|الإشارات المرجعية والسجل من ملف شخصي على هذا الكمبيوتر|Dấu trang và lịch sử từ một hồ sơ trên máy này
-Sinkron antarperangkat (opsional)|Sync across devices (optional)|Sincronizar entre dispositivos (opcional)|跨设备同步（可选）|المزامنة بين الأجهزة (اختيارية)|Đồng bộ giữa thiết bị (tùy chọn)
-Menyalin bookmark, riwayat, dan pengaturan ke Google Drive milikmu|Copies bookmarks, history, and settings to your own Google Drive|Copia marcadores, historial y ajustes a tu propio Google Drive|将书签、历史记录和设置复制到你自己的 Google 云端硬盘|تنسخ الإشارات المرجعية والسجل والإعدادات إلى Google Drive الخاص بك|Sao chép dấu trang, lịch sử và cài đặt lên Google Drive của bạn
-Keluar dari akun lalu masuk lagi, supaya Google menanyakan izin Drive.|Sign out, then sign in again so Google can ask for Drive access.|Cierra sesión y vuelve a entrar para que Google pida acceso a Drive.|请退出账户后重新登录，以便 Google 请求云端硬盘权限。|سجّل الخروج ثم الدخول مجددًا ليطلب Google إذن Drive.|Đăng xuất rồi đăng nhập lại để Google hỏi quyền truy cập Drive.
-Sinkron mulai setelah kamu masuk dengan Google.|Sync starts after you sign in with Google.|La sincronización empezará cuando entres con Google.|使用 Google 登录后开始同步。|تبدأ المزامنة بعد تسجيل الدخول باستخدام Google.|Đồng bộ bắt đầu sau khi bạn đăng nhập Google.
-{} bookmark dan {} riwayat ditambahkan. Yang sudah ada tidak digandakan.|{} bookmarks and {} history entries added. Existing ones were not duplicated.|Se añadieron {} marcadores y {} entradas del historial. No se duplicaron los existentes.|已添加 {} 个书签和 {} 条历史记录，已有的未重复添加。|تمت إضافة {} من الإشارات المرجعية و{} من عناصر السجل. لم تتكرر الموجودة مسبقًا.|Đã thêm {} dấu trang và {} mục lịch sử. Mục đã có được bỏ qua.
-Menjalankan skrip tambahan yang kamu pasang di dalamnya|Run extra scripts that you add to it|Ejecutar scripts adicionales que añadas en ella|运行你在其中添加的脚本|تشغيل نصوص برمجية إضافية تضيفها إليها|Chạy thêm script bạn cài vào trong đó
-Semua bookmark|All bookmarks|Todos los marcadores|所有书签|كل الإشارات المرجعية|Mọi dấu trang
-{} bookmark|{} bookmarks|{} marcadores|{} 个书签|{} إشارة مرجعية|{} dấu trang
-Pindahkan ke folder|Move to folder|Mover a carpeta|移到文件夹|نقل إلى مجلد|Chuyển vào thư mục
-Folder baru…|New folder…|Nueva carpeta…|新建文件夹…|مجلد جديد…|Thư mục mới…
-Folder baru|New folder|Nueva carpeta|新建文件夹|مجلد جديد|Thư mục mới
-Nama folder|Folder name|Nombre de la carpeta|文件夹名称|اسم المجلد|Tên thư mục
-Ganti nama folder|Rename folder|Renombrar carpeta|重命名文件夹|إعادة تسمية المجلد|Đổi tên thư mục
-Keluarkan dari folder|Remove from folder|Sacar de la carpeta|移出文件夹|إخراج من المجلد|Loại khỏi thư mục
-Lihat semua ({})|See all ({})|Ver todos ({})|查看全部（{}）|عرض الكل ({})|Xem tất cả ({})
-Buka semua di tab baru|Open all in new tabs|Abrir todos en pestañas nuevas|全部在新标签页中打开|فتح الكل في علامات تبويب جديدة|Mở tất cả trong tab mới
-Keluarkan semua isinya|Move everything out|Sacar todo su contenido|移出全部内容|إخراج كل المحتوى|Chuyển mọi thứ ra ngoài
-Hapus folder dan isinya|Delete folder and its contents|Eliminar la carpeta y su contenido|删除文件夹及其内容|حذف المجلد ومحتوياته|Xóa thư mục và nội dung
-Hapus folder {} beserta {} bookmark di dalamnya? Tindakan ini tidak bisa dibatalkan.|Delete the folder {} and the {} bookmarks in it? This cannot be undone.|¿Eliminar la carpeta {} y sus {} marcadores? Esta acción no se puede deshacer.|删除文件夹 {} 及其中的 {} 个书签？此操作无法撤销。|هل تريد حذف المجلد {} و{} إشارة مرجعية بداخله؟ لا يمكن التراجع عن هذا الإجراء.|Xóa thư mục {} và {} dấu trang bên trong? Không thể hoàn tác.
-Memeriksa berkas…  ·  {}|Checking the file…  ·  {}|Comprobando el archivo…  ·  {}|正在检查文件…  ·  {}|جارٍ فحص الملف…  ·  {}|Đang kiểm tra tệp…  ·  {}
-Bar bookmark hanya di tab baru|Bookmarks bar only on new tab|Barra de marcadores solo en pestaña nueva|仅在新标签页显示书签栏|شريط الإشارات في علامة التبويب الجديدة فقط|Thanh dấu trang chỉ ở tab mới
-Disembunyikan saat membuka situs|Hidden while you browse websites|Se oculta al navegar por sitios|浏览网站时隐藏|يُخفى أثناء تصفح المواقع|Ẩn khi bạn duyệt trang web
-Tab vertikal ringkas|Compact vertical tabs|Pestañas verticales compactas|紧凑垂直标签页|علامات تبويب عمودية مدمجة|Tab dọc thu gọn
-Hanya ikon, melebar saat disentuh kursor|Icons only, expands when you hover over it|Solo iconos, se amplía al pasar el cursor|仅显示图标，悬停时展开|أيقونات فقط، تتوسع عند مرور المؤشر|Chỉ biểu tượng, mở rộng khi rê chuột
-Terjemahkan halaman|Translate page|Traducir página|翻译页面|ترجمة الصفحة|Dịch trang
-Tampilkan halaman asli|Show original|Mostrar original|显示原文|إظهار النص الأصلي|Hiện trang gốc
-Terjemahan cepat saat memilih teks|Quick translate on selection|Traducción rápida al seleccionar|划词快速翻译|ترجمة سريعة عند تحديد النص|Dịch nhanh khi chọn văn bản
-Bahasa tujuan|Target language|Idioma de destino|目标语言|لغة الترجمة|Ngôn ngữ đích
-Menerjemahkan… klik untuk batal|Translating… click to cancel|Traduciendo… clic para cancelar|正在翻译… 点击取消|جارٍ الترجمة… انقر للإلغاء|Đang dịch… bấm để hủy
-Terjemahan gagal|Translation failed|Error al traducir|翻译失败|فشلت الترجمة|Dịch thất bại
-Dengarkan|Listen|Escuchar|朗读|استماع|Nghe
-Salin|Copy|Copiar|复制|نسخ|Sao chép
+The address server Aura uses|Server alamat yang dipakai Aura|El servidor de direcciones de Aura|Aura 使用的域名服务器|خادم العناوين الذي يستخدمه Aura|Máy chủ địa chỉ Aura sử dụng
+System|Sistem|Sistema|系统|النظام|Hệ thống
+Follows Windows settings|Ikut pengaturan Windows|Sigue los ajustes de Windows|跟随 Windows 设置|يتبع إعدادات Windows|Theo cài đặt Windows
+Blocks harmful sites|Blokir situs berbahaya|Bloquea sitios dañinos|拦截恶意网站|يحظر المواقع الضارة|Chặn trang nguy hiểm
+Blocks ads|Blokir iklan|Bloquea anuncios|拦截广告|يحظر الإعلانات|Chặn quảng cáo
+Family friendly|Aman untuk keluarga|Apto para la familia|家庭友好|مناسب للعائلة|An toàn cho gia đình
+Custom|Alamat sendiri|Personalizado|自定义|مخصص|Tùy chỉnh
+Your own DoH server|Server DoH pilihanmu|Tu propio servidor DoH|你自己的 DoH 服务器|خادم DoH من اختيارك|Máy chủ DoH của riêng bạn
+A DNS address must be a DoH server, for example dns:https://dns.google/dns-query|Alamat DNS harus berupa server DoH, contohnya dns:https://dns.google/dns-query|La dirección DNS debe ser un servidor DoH, por ejemplo dns:https://dns.google/dns-query|DNS 地址必须是 DoH 服务器，例如 dns:https://dns.google/dns-query|يجب أن يكون عنوان DNS خادم DoH، مثل dns:https://dns.google/dns-query|Địa chỉ DNS phải là máy chủ DoH, ví dụ dns:https://dns.google/dns-query
+Apply now|Terapkan sekarang|Aplicar ahora|立即应用|تطبيق الآن|Áp dụng ngay
+Every open page will reload|Semua halaman yang terbuka akan dimuat ulang|Se recargarán todas las páginas abiertas|所有打开的页面都会重新加载|سيعاد تحميل كل الصفحات المفتوحة|Mọi trang đang mở sẽ tải lại
+Apply|Terapkan|Aplicar|应用|تطبيق|Áp dụng
+Using the system DNS|DNS bawaan sistem dipakai|Usando el DNS del sistema|正在使用系统 DNS|يُستخدم DNS الخاص بالنظام|Đang dùng DNS hệ thống
+Using your chosen DNS|DNS pilihanmu dipakai|Usando el DNS que elegiste|正在使用你选择的 DNS|يُستخدم DNS الذي اخترته|Đang dùng DNS bạn chọn
+Your Windows DNS is not changed|DNS Windows kamu tidak diubah|No se cambia el DNS de Windows|不会更改 Windows 的 DNS|لم يتغير DNS في Windows|DNS của Windows không bị thay đổi
+Encrypted, and only inside Aura|Terenkripsi, dan hanya berlaku di Aura|Cifrado, y solo dentro de Aura|已加密，仅在 Aura 内生效|مشفّر، وداخل Aura فقط|Được mã hóa, chỉ trong Aura
+Wait for the downloads to finish, then try again.|Tunggu unduhan selesai dulu, lalu coba lagi.|Espera a que terminen las descargas e inténtalo de nuevo.|请等待下载完成后再试。|انتظر حتى تنتهي التنزيلات ثم حاول مرة أخرى.|Chờ tải xuống xong rồi thử lại.
+This address was not found|Alamat ini tidak ditemukan|No se encontró esta dirección|找不到此网址|لم يُعثر على هذا العنوان|Không tìm thấy địa chỉ này
+Check the spelling, your connection, or your DNS choice|Periksa ejaannya, koneksi internet, atau pilihan DNS|Revisa la ortografía, la conexión o el DNS|请检查拼写、网络连接或 DNS 设置|تحقق من الكتابة أو الاتصال أو اختيار DNS|Kiểm tra chính tả, kết nối hoặc lựa chọn DNS
+This site took too long to answer|Situs ini terlalu lama menjawab|Este sitio tardó demasiado en responder|此网站响应时间过长|استغرق هذا الموقع وقتًا طويلًا في الرد|Trang này phản hồi quá lâu
+Try again in a moment|Coba lagi sebentar lagi|Inténtalo de nuevo en un momento|请稍后重试|حاول مرة أخرى بعد قليل|Thử lại sau ít phút
+The connection to this site is not secure|Koneksi ke situs ini tidak aman|La conexión con este sitio no es segura|与此网站的连接不安全|الاتصال بهذا الموقع غير آمن|Kết nối tới trang này không an toàn
+Its certificate has a problem, so Aura did not open it|Sertifikatnya bermasalah, jadi Aura tidak membukanya|Su certificado tiene un problema y Aura no lo abrió|其证书存在问题，因此 Aura 未打开它|توجد مشكلة في شهادته، لذلك لم يفتحه Aura|Chứng chỉ của trang có vấn đề nên Aura không mở
+This site can't be reached|Situs ini tidak bisa dihubungi|No se puede acceder a este sitio|无法访问此网站|يتعذر الوصول إلى هذا الموقع|Không liên lạc được trang này
+Check your internet connection, then try again|Periksa koneksi internet, lalu coba lagi|Revisa tu conexión a internet e inténtalo de nuevo|请检查网络连接后重试|تحقق من اتصال الإنترنت ثم حاول مرة أخرى|Kiểm tra kết nối internet rồi thử lại
+Try again|Coba lagi|Reintentar|重试|حاول مرة أخرى|Thử lại
+Choose DNS|Pilih DNS|Elegir DNS|选择 DNS|اختر DNS|Chọn DNS
+Tell me about new versions|Beri tahu versi baru|Avisar de nuevas versiones|有新版本时通知我|أخبرني بالإصدارات الجديدة|Báo khi có phiên bản mới
+Aura asks GitHub for the latest release|Aura menanyakan rilis terbaru ke GitHub|Aura consulta en GitHub la última versión|Aura 向 GitHub 查询最新版本|يسأل Aura موقع GitHub عن أحدث إصدار|Aura hỏi GitHub bản phát hành mới nhất
+Aura {} is available|Aura {} sudah tersedia|Aura {} ya está disponible|Aura {} 已发布|يتوفر Aura {}|Đã có Aura {}
+Aura reopens after updating, and your tabs stay|Aura dibuka ulang setelah diperbarui, tab kamu tetap ada|Aura se reabre tras actualizarse y conserva tus pestañas|更新后 Aura 会重新打开，标签页会保留|يُعاد فتح Aura بعد التحديث، وتبقى علاماتك كما هي|Aura mở lại sau khi cập nhật, tab của bạn vẫn còn
+Update|Perbarui|Actualizar|更新|تحديث|Cập nhật
+Downloading…|Mengunduh…|Descargando…|正在下载…|جارٍ التنزيل…|Đang tải…
+The update failed. Try again later.|Pembaruan gagal. Coba lagi nanti.|La actualización falló. Inténtalo más tarde.|更新失败，请稍后重试。|فشل التحديث. حاول لاحقًا.|Cập nhật thất bại. Thử lại sau.
+Install Aura|Pasang Aura|Instalar Aura|安装 Aura|تثبيت Aura|Cài Aura
+A light browser written in Rust|Browser ringan yang ditulis dengan Rust|Un navegador ligero escrito en Rust|用 Rust 编写的轻量浏览器|متصفح خفيف مكتوب بلغة Rust|Trình duyệt nhẹ viết bằng Rust
+Desktop shortcut|Pintasan di desktop|Acceso en el escritorio|桌面快捷方式|اختصار على سطح المكتب|Phím tắt trên màn hình
+Start menu shortcut|Pintasan di menu Start|Acceso en el menú Inicio|开始菜单快捷方式|اختصار في قائمة ابدأ|Phím tắt trong menu Start
+Install now|Pasang sekarang|Instalar ahora|立即安装|تثبيت الآن|Cài ngay
+Lighting the fire…|Menyalakan api…|Encendiendo el fuego…|正在点燃火焰…|جارٍ إشعال النار…|Đang nhóm lửa…
+Updating Aura…|Memperbarui Aura…|Actualizando Aura…|正在更新 Aura…|جارٍ تحديث Aura…|Đang cập nhật Aura…
+Aura is ready|Aura siap dipakai|Aura está listo|Aura 已准备就绪|Aura جاهز|Aura đã sẵn sàng
+Enjoy browsing|Selamat menjelajah|Disfruta navegando|尽情浏览吧|تصفحًا ممتعًا|Chúc duyệt web vui vẻ
+Open Aura|Buka Aura|Abrir Aura|打开 Aura|فتح Aura|Mở Aura
+Uninstall Aura|Copot Aura|Desinstalar Aura|卸载 Aura|إزالة تثبيت Aura|Gỡ Aura
+The app and its shortcuts will be removed from this computer|Aplikasi dan pintasannya akan dihapus dari komputer ini|Se eliminarán la app y sus accesos de este equipo|将从此电脑移除应用及其快捷方式|سيُزال التطبيق واختصاراته من هذا الكمبيوتر|Ứng dụng và phím tắt sẽ bị xóa khỏi máy này
+Also delete bookmarks, history, and settings|Hapus juga bookmark, riwayat, dan pengaturan|Borrar también marcadores, historial y ajustes|同时删除书签、历史和设置|حذف الإشارات المرجعية والسجل والإعدادات أيضًا|Xóa cả dấu trang, lịch sử và cài đặt
+Uninstall|Copot|Desinstalar|卸载|إزالة التثبيت|Gỡ cài đặt
+Keep Aura|Tidak jadi|Conservar Aura|保留 Aura|الاحتفاظ بـ Aura|Giữ lại Aura
+Putting out the fire…|Memadamkan api…|Apagando el fuego…|正在熄灭火焰…|جارٍ إخماد النار…|Đang dập lửa…
+Aura was removed|Aura sudah dicopot|Aura se ha eliminado|Aura 已卸载|أُزيل Aura|Đã gỡ Aura
+Thank you for using Aura|Terima kasih sudah memakai Aura|Gracias por usar Aura|感谢使用 Aura|شكرًا لاستخدامك Aura|Cảm ơn bạn đã dùng Aura
+Your data is still kept on this computer|Data kamu tetap disimpan di komputer ini|Tus datos siguen en este equipo|你的数据仍保留在此电脑上|ما زالت بياناتك محفوظة على هذا الكمبيوتر|Dữ liệu của bạn vẫn được giữ trên máy này
+Close|Tutup|Cerrar|关闭|إغلاق|Đóng
+Close Aura first, then try again|Tutup Aura dulu, lalu coba lagi|Cierra Aura e inténtalo de nuevo|请先关闭 Aura，然后重试|أغلق Aura أولًا ثم حاول مرة أخرى|Đóng Aura trước rồi thử lại
+The installation failed|Pemasangan gagal|La instalación falló|安装失败|فشل التثبيت|Cài đặt thất bại
+The uninstall failed|Pencopotan gagal|La desinstalación falló|卸载失败|فشلت إزالة التثبيت|Gỡ cài đặt thất bại
+Opening websites needs Microsoft's WebView2 Runtime|Perlu WebView2 Runtime dari Microsoft untuk membuka situs|Para abrir sitios hace falta WebView2 Runtime de Microsoft|打开网站需要 Microsoft 的 WebView2 Runtime|يتطلب فتح المواقع WebView2 Runtime من Microsoft|Mở trang web cần WebView2 Runtime của Microsoft
+Update Aura|Perbarui Aura|Actualizar Aura|更新 Aura|تحديث Aura|Cập nhật Aura
+Version {} is installed, version {} is ready|Versi {} terpasang, versi {} siap dipasang|Tienes la versión {}, la {} está lista|已安装版本 {}，可更新到版本 {}|الإصدار {} مثبّت، والإصدار {} جاهز للتثبيت|Đã cài phiên bản {}, phiên bản {} đã sẵn sàng
+Aura is already installed|Aura sudah terpasang|Aura ya está instalado|Aura 已安装|Aura مثبّت بالفعل|Aura đã được cài
+Version {}, the same as this installer|Versi {}, sama dengan installer ini|Versión {}, la misma que este instalador|版本 {}，与此安装程序相同|الإصدار {}، وهو نفس إصدار برنامج التثبيت هذا|Phiên bản {}, giống trình cài này
+Version {} is newer than this installer ({})|Versi {} lebih baru dari installer ini ({})|La versión {} es más reciente que este instalador ({})|版本 {} 比此安装程序 ({}) 更新|الإصدار {} أحدث من برنامج التثبيت هذا ({})|Phiên bản {} mới hơn trình cài này ({})
+Reinstall|Pasang ulang|Reinstalar|重新安装|إعادة التثبيت|Cài lại
+Vertical tabs|Tab vertikal|Pestañas verticales|垂直标签页|علامات تبويب عمودية|Tab dọc
+Horizontal tabs|Tab mendatar|Pestañas horizontales|水平标签页|علامات تبويب أفقية|Tab ngang
+Tabs run down the left side. Ctrl+Shift+,|Tab berjajar ke bawah di sisi kiri. Ctrl+Shift+,|Las pestañas van en el lado izquierdo. Ctrl+Shift+,|标签页显示在左侧。Ctrl+Shift+,|تصطف العلامات عموديًا على الجانب الأيسر. Ctrl+Shift+,|Tab chạy dọc bên trái. Ctrl+Shift+,
+Default browser|Browser default|Navegador predeterminado|默认浏览器|المتصفح الافتراضي|Trình duyệt mặc định
+Links from other apps open in Aura|Tautan dari aplikasi lain dibuka di Aura|Los enlaces de otras aplicaciones se abren en Aura|其他应用中的链接会在 Aura 中打开|تُفتح روابط التطبيقات الأخرى في Aura|Liên kết từ ứng dụng khác mở trong Aura
+Opens Windows settings, where you choose Aura|Buka pengaturan Windows, lalu pilih Aura|Abre la configuración de Windows para elegir Aura|打开 Windows 设置并选择 Aura|يفتح إعدادات Windows حيث تختار Aura|Mở cài đặt Windows, nơi bạn chọn Aura
+Make default|Jadikan default|Predeterminar|设为默认|تعيين كافتراضي|Đặt làm mặc định
+Windows settings could not be opened.|Pengaturan Windows tidak bisa dibuka.|No se pudo abrir la configuración de Windows.|无法打开 Windows 设置。|تعذر فتح إعدادات Windows.|Không mở được cài đặt Windows.
+Import bookmarks|Impor bookmark|Importar marcadores|导入书签|استيراد الإشارات المرجعية|Nhập dấu trang
+From another browser on this computer, or from an HTML file|Dari browser lain di komputer ini, atau dari berkas HTML|Desde otro navegador de este equipo o desde un archivo HTML|从此电脑上的其他浏览器或 HTML 文件导入|من متصفح آخر على هذا الكمبيوتر أو من ملف HTML|Từ trình duyệt khác trên máy này, hoặc từ tệp HTML
+Import|Impor|Importar|导入|استيراد|Nhập
+Those bookmarks could not be read.|Bookmark itu tidak bisa dibaca.|No se pudieron leer esos marcadores.|无法读取这些书签。|تعذرت قراءة هذه الإشارات المرجعية.|Không đọc được dấu trang đó.
+{} bookmarks added. Ones you already had were skipped.|{} bookmark ditambahkan. Yang sudah ada tidak digandakan.|{} marcadores añadidos. Se omitieron los que ya tenías.|已添加 {} 个书签，已有的书签已跳过。|تمت إضافة {} من الإشارات المرجعية. لم تتكرر الموجودة مسبقًا.|Đã thêm {} dấu trang. Dấu trang đã có được bỏ qua.
+Picture-in-picture|Video di jendela kecil|Imagen en imagen|画中画|صورة داخل صورة|Hình trong hình
+No video on this page can be moved. Play the video first, then try again.|Tidak ada video yang bisa dipindah di halaman ini. Putar videonya dulu, lalu coba lagi.|Ningún vídeo de esta página se puede mover. Reprodúcelo primero e inténtalo de nuevo.|此页面没有可移动的视频。请先播放视频，然后重试。|لا يوجد في هذه الصفحة فيديو يمكن نقله. شغّل الفيديو أولًا ثم حاول مرة أخرى.|Không có video nào trên trang này chuyển được. Phát video trước rồi thử lại.
+Extensions|Ekstensi|Extensiones|扩展程序|الإضافات|Tiện ích mở rộng
+{} installed|{} terpasang|{} instaladas|已安装 {} 个|{} مثبّتة|Đã cài {}
+Installed|Terpasang|Instalada|已安装|مثبّتة|Đã cài
+Add to Aura|Pasang di Aura|Añadir a Aura|添加到 Aura|أضف إلى Aura|Thêm vào Aura
+Install|Pasang|Instalar|安装|تثبيت|Cài đặt
+Install {}?|Pasang {}?|¿Instalar {}?|安装 {}？|هل تريد تثبيت {}؟|Cài {}?
+This extension can:|Ekstensi ini bisa:|Esta extensión puede:|此扩展程序可以：|يمكن لهذه الإضافة:|Tiện ích này có thể:
+This extension asks for no special permissions.|Ekstensi ini tidak meminta izin khusus.|Esta extensión no pide permisos especiales.|此扩展程序不需要特殊权限。|لا تطلب هذه الإضافة أذونات خاصة.|Tiện ích này không yêu cầu quyền đặc biệt.
+Read and change content on every site you open|Membaca dan mengubah isi semua situs yang kamu buka|Leer y cambiar el contenido de todos los sitios que abras|读取和更改你打开的所有网站的内容|قراءة وتغيير محتوى كل المواقع التي تفتحها|Đọc và thay đổi nội dung mọi trang bạn mở
+Read and change content on {}|Membaca dan mengubah isi {}|Leer y cambiar el contenido de {}|读取和更改 {} 的内容|قراءة وتغيير محتوى {}|Đọc và thay đổi nội dung trên {}
+See the addresses you visit|Melihat alamat yang kamu kunjungi|Ver las direcciones que visitas|查看你访问的网址|رؤية العناوين التي تزورها|Xem địa chỉ bạn truy cập
+Manage downloads|Mengatur unduhan|Gestionar las descargas|管理下载内容|إدارة التنزيلات|Quản lý tải xuống
+Read the clipboard|Membaca papan klip|Leer el portapapeles|读取剪贴板|قراءة الحافظة|Đọc bảng tạm
+Control your connection or pages|Mengendalikan koneksi atau halaman|Controlar la conexión o las páginas|控制你的连接或页面|التحكم في الاتصال أو الصفحات|Kiểm soát kết nối hoặc trang của bạn
+Talk to other apps on this computer|Berbicara dengan aplikasi lain di komputer ini|Comunicarse con otras aplicaciones de este equipo|与此电脑上的其他应用通信|التواصل مع تطبيقات أخرى على هذا الكمبيوتر|Nói chuyện với ứng dụng khác trên máy này
+Manage other extensions|Mengatur ekstensi lain|Gestionar otras extensiones|管理其他扩展程序|إدارة الإضافات الأخرى|Quản lý tiện ích khác
+The extension package is damaged.|Paket ekstensinya rusak.|El paquete de la extensión está dañado.|扩展程序包已损坏。|حزمة الإضافة تالفة.|Gói tiện ích bị hỏng.
+This is a Chrome theme or app, not an extension.|Ini tema atau aplikasi Chrome, bukan ekstensi.|Esto es un tema o una aplicación de Chrome, no una extensión.|这是 Chrome 主题或应用，不是扩展程序。|هذه سمة أو تطبيق Chrome وليست إضافة.|Đây là chủ đề hoặc ứng dụng Chrome, không phải tiện ích.
+This extension uses the old Manifest V2 format, which the Chromium engine no longer supports.|Ekstensi ini memakai format lama (Manifest V2) yang sudah tidak didukung mesin Chromium.|Esta extensión usa el formato antiguo Manifest V2, que el motor Chromium ya no admite.|此扩展程序使用旧的 Manifest V2 格式，Chromium 引擎已不再支持。|تستخدم هذه الإضافة صيغة Manifest V2 القديمة التي لم يعد محرك Chromium يدعمها.|Tiện ích này dùng định dạng cũ (Manifest V2) mà công cụ Chromium không còn hỗ trợ.
+Chrome Web Store does not offer this extension to Aura.|Chrome Web Store tidak menyediakan ekstensi ini untuk Aura.|Chrome Web Store no ofrece esta extensión para Aura.|Chrome 应用商店未向 Aura 提供此扩展程序。|لا يوفر Chrome Web Store هذه الإضافة لـ Aura.|Chrome Web Store không cung cấp tiện ích này cho Aura.
+The extension could not be installed.|Ekstensi tidak bisa dipasang.|No se pudo instalar la extensión.|无法安装扩展程序。|تعذر تثبيت الإضافة.|Không cài được tiện ích.
+{} is installed. Reload pages that are already open to use it there.|{} sudah terpasang. Muat ulang halaman yang sudah terbuka supaya ikut berjalan di sana.|{} está instalada. Recarga las páginas abiertas para usarla en ellas.|{} 已安装。重新加载已打开的页面即可使用。|تم تثبيت {}. أعد تحميل الصفحات المفتوحة لاستخدامها هناك.|Đã cài {}. Tải lại các trang đang mở để dùng ở đó.
+Remove {}? Its settings will be deleted too.|Hapus {}? Pengaturan ekstensi ini ikut terhapus.|¿Eliminar {}? También se borrará su configuración.|删除 {}？其设置也会一并删除。|هل تريد إزالة {}؟ ستُحذف إعداداتها أيضًا.|Xóa {}? Cài đặt của tiện ích sẽ bị xóa.
+Manage extensions|Kelola ekstensi|Gestionar extensiones|管理扩展程序|إدارة الإضافات|Quản lý tiện ích
+Load from .crx file|Muat dari berkas .crx|Cargar desde archivo .crx|从 .crx 文件加载|تحميل من ملف ‎.crx|Tải từ tệp .crx
+Choose extension file (.crx)|Pilih berkas ekstensi (.crx)|Elige el archivo de extensión (.crx)|选择扩展程序文件 (.crx)|اختر ملف الإضافة (.crx)|Chọn tệp tiện ích (.crx)
+Extensions do not run in private windows.|Ekstensi tidak berjalan di jendela privat.|Las extensiones no funcionan en ventanas privadas.|扩展程序不会在隐私窗口中运行。|لا تعمل الإضافات في النوافذ الخاصة.|Tiện ích không chạy trong cửa sổ riêng tư.
+No extensions yet. Open Chrome Web Store, pick one, then click Add to Aura.|Belum ada ekstensi. Buka Chrome Web Store, pilih satu, lalu klik Pasang di Aura.|Aún no hay extensiones. Abre Chrome Web Store, elige una y haz clic en Añadir a Aura.|还没有扩展程序。打开 Chrome 应用商店，选择一个，然后点击“添加到 Aura”。|لا توجد إضافات بعد. افتح Chrome Web Store واختر واحدة ثم انقر على «أضف إلى Aura».|Chưa có tiện ích. Mở Chrome Web Store, chọn một tiện ích rồi bấm Thêm vào Aura.
+Add|Tambah|Añadir|添加|إضافة|Thêm
+Add bookmark|Tambah bookmark|Añadir marcador|添加书签|إضافة إشارة مرجعية|Thêm dấu trang
+Name|Nama|Nombre|名称|الاسم|Tên
+Address|Alamat|Dirección|网址|العنوان|Địa chỉ
+Save|Simpan|Guardar|保存|حفظ|Lưu
+Remove from history|Hapus dari riwayat|Eliminar del historial|从历史记录中删除|إزالة من السجل|Xóa khỏi lịch sử
+Reader mode|Mode Baca|Modo lectura|阅读模式|وضع القراءة|Chế độ đọc
+Pin tab|Sematkan tab|Fijar pestaña|固定标签页|تثبيت علامة التبويب|Ghim tab
+Turn off|Matikan|Apagar|关闭|إيقاف التشغيل|Tắt
+Pin to toolbar|Sematkan ke toolbar|Fijar en la barra|固定到工具栏|تثبيت في شريط الأدوات|Ghim lên thanh công cụ
+Unpin from toolbar|Lepas dari toolbar|Quitar de la barra|从工具栏取消固定|إزالة من شريط الأدوات|Bỏ ghim khỏi thanh công cụ
+Unpin tab|Lepas sematan|Dejar de fijar|取消固定|إلغاء تثبيت العلامة|Bỏ ghim tab
+Color group|Grup warna|Grupo de color|颜色分组|مجموعة لونية|Nhóm màu
+No group|Tanpa grup|Sin grupo|无分组|بلا مجموعة|Không nhóm
+Red|Merah|Rojo|红色|أحمر|Đỏ
+Orange|Oranye|Naranja|橙色|برتقالي|Cam
+Yellow|Kuning|Amarillo|黄色|أصفر|Vàng
+Green|Hijau|Verde|绿色|أخضر|Xanh lá
+Blue|Biru|Azul|蓝色|أزرق|Xanh dương
+Purple|Ungu|Morado|紫色|بنفسجي|Tím
+Group {}|Grup {}|Grupo {}|组 {}|المجموعة {}|Nhóm {}
+New group|Grup baru|Grupo nuevo|新建分组|مجموعة جديدة|Nhóm mới
+Rename group|Ganti nama grup|Renombrar grupo|重命名分组|إعادة تسمية المجموعة|Đổi tên nhóm
+Collapse group|Lipat grup|Contraer grupo|折叠分组|طي المجموعة|Thu gọn nhóm
+Expand group|Buka grup|Expandir grupo|展开分组|توسيع المجموعة|Mở rộng nhóm
+Remove from group|Keluarkan dari grup|Quitar del grupo|移出分组|إزالة من المجموعة|Loại khỏi nhóm
+Group name|Nama grup|Nombre del grupo|分组名称|اسم المجموعة|Tên nhóm
+syncing…|menyinkronkan…|sincronizando…|正在同步…|جارٍ المزامنة…|đang đồng bộ…
+sync paused|sinkron tertunda|sincronización en pausa|同步暂停|المزامنة مؤجلة|đồng bộ tạm dừng
+synced via Drive|tersinkron lewat Drive|sincronizado vía Drive|已通过 Drive 同步|تمت المزامنة عبر Drive|đã đồng bộ qua Drive
+Main|Utama|Principal|主要|الرئيسي|Chính
+Profile|Profil|Perfil|用户配置|الملف الشخصي|Hồ sơ
+New profile|Profil baru|Perfil nuevo|新建用户配置|ملف شخصي جديد|Hồ sơ mới
+New profile…|Profil baru…|Perfil nuevo…|新建用户配置…|ملف شخصي جديد…|Hồ sơ mới…
+Profile name|Nama profil|Nombre del perfil|用户配置名称|اسم الملف الشخصي|Tên hồ sơ
+Create|Buat|Crear|创建|إنشاء|Tạo
+Each profile has its own bookmarks, history, and account|Tiap profil punya bookmark, riwayat, dan akun sendiri|Cada perfil tiene sus propios marcadores, historial y cuenta|每个用户配置都有自己的书签、历史记录和账户|لكل ملف شخصي إشاراته المرجعية وسجله وحسابه|Mỗi hồ sơ có dấu trang, lịch sử và tài khoản riêng
+{} needs to restart the web engine before it can control tab audio. All tabs will reload. Continue now?|{} perlu menyalakan ulang mesin web supaya bisa mengatur suara tab. Semua tab akan dimuat ulang. Lanjutkan sekarang?|{} necesita reiniciar el motor web para controlar el audio de las pestañas. Se recargarán todas las pestañas. ¿Continuar ahora?|{} 需要重启网页引擎才能控制标签页声音。所有标签页都会重新加载。现在继续吗？|يحتاج {} إلى إعادة تشغيل محرك الويب ليتحكم في صوت العلامات. سيعاد تحميل كل العلامات. هل تريد المتابعة الآن؟|{} cần khởi động lại công cụ web trước khi điều khiển âm thanh tab. Mọi tab sẽ tải lại. Tiếp tục ngay?
+Restart|Nyalakan ulang|Reiniciar|重启|إعادة التشغيل|Khởi động lại
+The web engine setting is not active yet because a private window is still open. Close the private window, then reopen Aura.|Setelan mesin web belum berlaku karena jendela privat masih terbuka. Tutup jendela privat, lalu buka ulang Aura.|El ajuste del motor web aún no está activo porque hay una ventana privada abierta. Ciérrala y vuelve a abrir Aura.|由于隐私窗口仍处于打开状态，网页引擎设置尚未生效。请关闭隐私窗口，然后重新打开 Aura。|لم يُطبَّق إعداد محرك الويب بعد لأن نافذة خاصة ما زالت مفتوحة. أغلقها ثم أعد فتح Aura.|Cài đặt công cụ web chưa áp dụng vì cửa sổ riêng tư vẫn đang mở. Đóng cửa sổ riêng tư rồi mở lại Aura.
+From an HTML file…|Dari berkas HTML…|Desde un archivo HTML…|从 HTML 文件导入…|من ملف HTML…|Từ tệp HTML…
+Export bookmarks|Ekspor bookmark|Exportar marcadores|导出书签|تصدير الإشارات المرجعية|Xuất dấu trang
+An HTML file that other browsers can open|Berkas HTML yang bisa dibuka browser lain|Un archivo HTML que otros navegadores pueden abrir|其他浏览器可以打开的 HTML 文件|ملف HTML يمكن للمتصفحات الأخرى فتحه|Tệp HTML mở được bằng trình duyệt khác
+Export|Ekspor|Exportar|导出|تصدير|Xuất
+{} bookmarks saved to the file.|{} bookmark disimpan ke berkas.|{} marcadores guardados en el archivo.|已将 {} 个书签保存到文件。|تم حفظ {} من الإشارات المرجعية في الملف.|Đã lưu {} dấu trang vào tệp.
+The bookmarks could not be saved to the file.|Bookmark gagal disimpan ke berkas.|No se pudieron guardar los marcadores en el archivo.|无法将书签保存到文件。|تعذر حفظ الإشارات المرجعية في الملف.|Không lưu được dấu trang vào tệp.
+Reduce SSD writes|Kurangi penulisan ke SSD|Reducir escrituras en el SSD|减少 SSD 写入|تقليل الكتابة على SSD|Giảm ghi lên SSD
+Web cache stays in memory only. Pages you visited before may load more slowly|Cache web hanya di memori. Halaman yang pernah dibuka bisa dimuat lebih lama|La caché web se queda solo en memoria. Las páginas ya visitadas pueden cargar más lento|网页缓存仅保留在内存中，访问过的页面加载可能会变慢|تبقى ذاكرة الويب المؤقتة في الذاكرة فقط. قد تُحمّل الصفحات التي زرتها ببطء أكبر|Bộ nhớ đệm web chỉ ở RAM. Trang đã mở có thể tải chậm hơn
+This setting takes effect after the web engine restarts. All tabs will reload. Continue now?|Setelan ini berlaku setelah mesin web dinyalakan ulang. Semua tab akan dimuat ulang. Lanjutkan sekarang?|Este ajuste se aplica al reiniciar el motor web. Se recargarán todas las pestañas. ¿Continuar ahora?|此设置在重启网页引擎后生效。所有标签页都会重新加载。现在继续吗？|يُطبَّق هذا الإعداد بعد إعادة تشغيل محرك الويب. سيعاد تحميل كل العلامات. هل تريد المتابعة الآن؟|Cài đặt này áp dụng sau khi khởi động lại công cụ web. Mọi tab sẽ tải lại. Tiếp tục ngay?
+Only your name, email, and photo are kept, on this computer only|Hanya nama, email, dan foto yang disimpan, di komputer ini saja|Solo se guardan tu nombre, correo y foto, en este equipo|仅在此电脑上保存姓名、邮箱和头像|يُحفظ اسمك وبريدك وصورتك فقط، على هذا الكمبيوتر وحده|Chỉ tên, email và ảnh được giữ, chỉ trên máy này
+Import bookmarks and history|Impor bookmark dan riwayat|Importar marcadores e historial|导入书签和历史记录|استيراد الإشارات المرجعية والسجل|Nhập dấu trang và lịch sử
+Import from Chrome or another browser|Impor dari Chrome atau browser lain|Importar desde Chrome u otro navegador|从 Chrome 或其他浏览器导入|استيراد من Chrome أو متصفح آخر|Nhập từ Chrome hoặc trình duyệt khác
+Bookmarks and history from a profile on this computer|Bookmark dan riwayat dari profil di komputer ini|Marcadores e historial de un perfil de este equipo|来自此电脑上用户配置的书签和历史记录|الإشارات المرجعية والسجل من ملف شخصي على هذا الكمبيوتر|Dấu trang và lịch sử từ một hồ sơ trên máy này
+Sync across devices (optional)|Sinkron antarperangkat (opsional)|Sincronizar entre dispositivos (opcional)|跨设备同步（可选）|المزامنة بين الأجهزة (اختيارية)|Đồng bộ giữa thiết bị (tùy chọn)
+Copies bookmarks, history, and settings to your own Google Drive|Menyalin bookmark, riwayat, dan pengaturan ke Google Drive milikmu|Copia marcadores, historial y ajustes a tu propio Google Drive|将书签、历史记录和设置复制到你自己的 Google 云端硬盘|تنسخ الإشارات المرجعية والسجل والإعدادات إلى Google Drive الخاص بك|Sao chép dấu trang, lịch sử và cài đặt lên Google Drive của bạn
+Sign out, then sign in again so Google can ask for Drive access.|Keluar dari akun lalu masuk lagi, supaya Google menanyakan izin Drive.|Cierra sesión y vuelve a entrar para que Google pida acceso a Drive.|请退出账户后重新登录，以便 Google 请求云端硬盘权限。|سجّل الخروج ثم الدخول مجددًا ليطلب Google إذن Drive.|Đăng xuất rồi đăng nhập lại để Google hỏi quyền truy cập Drive.
+Sync starts after you sign in with Google.|Sinkron mulai setelah kamu masuk dengan Google.|La sincronización empezará cuando entres con Google.|使用 Google 登录后开始同步。|تبدأ المزامنة بعد تسجيل الدخول باستخدام Google.|Đồng bộ bắt đầu sau khi bạn đăng nhập Google.
+{} bookmarks and {} history entries added. Existing ones were not duplicated.|{} bookmark dan {} riwayat ditambahkan. Yang sudah ada tidak digandakan.|Se añadieron {} marcadores y {} entradas del historial. No se duplicaron los existentes.|已添加 {} 个书签和 {} 条历史记录，已有的未重复添加。|تمت إضافة {} من الإشارات المرجعية و{} من عناصر السجل. لم تتكرر الموجودة مسبقًا.|Đã thêm {} dấu trang và {} mục lịch sử. Mục đã có được bỏ qua.
+Run extra scripts that you add to it|Menjalankan skrip tambahan yang kamu pasang di dalamnya|Ejecutar scripts adicionales que añadas en ella|运行你在其中添加的脚本|تشغيل نصوص برمجية إضافية تضيفها إليها|Chạy thêm script bạn cài vào trong đó
+All bookmarks|Semua bookmark|Todos los marcadores|所有书签|كل الإشارات المرجعية|Mọi dấu trang
+{} bookmarks|{} bookmark|{} marcadores|{} 个书签|{} إشارة مرجعية|{} dấu trang
+Move to folder|Pindahkan ke folder|Mover a carpeta|移到文件夹|نقل إلى مجلد|Chuyển vào thư mục
+New folder…|Folder baru…|Nueva carpeta…|新建文件夹…|مجلد جديد…|Thư mục mới…
+New folder|Folder baru|Nueva carpeta|新建文件夹|مجلد جديد|Thư mục mới
+Folder name|Nama folder|Nombre de la carpeta|文件夹名称|اسم المجلد|Tên thư mục
+Rename folder|Ganti nama folder|Renombrar carpeta|重命名文件夹|إعادة تسمية المجلد|Đổi tên thư mục
+Remove from folder|Keluarkan dari folder|Sacar de la carpeta|移出文件夹|إخراج من المجلد|Loại khỏi thư mục
+See all ({})|Lihat semua ({})|Ver todos ({})|查看全部（{}）|عرض الكل ({})|Xem tất cả ({})
+Open all in new tabs|Buka semua di tab baru|Abrir todos en pestañas nuevas|全部在新标签页中打开|فتح الكل في علامات تبويب جديدة|Mở tất cả trong tab mới
+Move everything out|Keluarkan semua isinya|Sacar todo su contenido|移出全部内容|إخراج كل المحتوى|Chuyển mọi thứ ra ngoài
+Delete folder and its contents|Hapus folder dan isinya|Eliminar la carpeta y su contenido|删除文件夹及其内容|حذف المجلد ومحتوياته|Xóa thư mục và nội dung
+Delete the folder {} and the {} bookmarks in it? This cannot be undone.|Hapus folder {} beserta {} bookmark di dalamnya? Tindakan ini tidak bisa dibatalkan.|¿Eliminar la carpeta {} y sus {} marcadores? Esta acción no se puede deshacer.|删除文件夹 {} 及其中的 {} 个书签？此操作无法撤销。|هل تريد حذف المجلد {} و{} إشارة مرجعية بداخله؟ لا يمكن التراجع عن هذا الإجراء.|Xóa thư mục {} và {} dấu trang bên trong? Không thể hoàn tác.
+Checking the file…  ·  {}|Memeriksa berkas…  ·  {}|Comprobando el archivo…  ·  {}|正在检查文件…  ·  {}|جارٍ فحص الملف…  ·  {}|Đang kiểm tra tệp…  ·  {}
+Bookmarks bar only on new tab|Bar bookmark hanya di tab baru|Barra de marcadores solo en pestaña nueva|仅在新标签页显示书签栏|شريط الإشارات في علامة التبويب الجديدة فقط|Thanh dấu trang chỉ ở tab mới
+Hidden while you browse websites|Disembunyikan saat membuka situs|Se oculta al navegar por sitios|浏览网站时隐藏|يُخفى أثناء تصفح المواقع|Ẩn khi bạn duyệt trang web
+Compact vertical tabs|Tab vertikal ringkas|Pestañas verticales compactas|紧凑垂直标签页|علامات تبويب عمودية مدمجة|Tab dọc thu gọn
+Icons only, expands when you hover over it|Hanya ikon, melebar saat disentuh kursor|Solo iconos, se amplía al pasar el cursor|仅显示图标，悬停时展开|أيقونات فقط، تتوسع عند مرور المؤشر|Chỉ biểu tượng, mở rộng khi rê chuột
+Translate page|Terjemahkan halaman|Traducir página|翻译页面|ترجمة الصفحة|Dịch trang
+Show original|Tampilkan halaman asli|Mostrar original|显示原文|إظهار النص الأصلي|Hiện trang gốc
+Quick translate on selection|Terjemahan cepat saat memilih teks|Traducción rápida al seleccionar|划词快速翻译|ترجمة سريعة عند تحديد النص|Dịch nhanh khi chọn văn bản
+Target language|Bahasa tujuan|Idioma de destino|目标语言|لغة الترجمة|Ngôn ngữ đích
+Translating… click to cancel|Menerjemahkan… klik untuk batal|Traduciendo… clic para cancelar|正在翻译… 点击取消|جارٍ الترجمة… انقر للإلغاء|Đang dịch… bấm để hủy
+Translation failed|Terjemahan gagal|Error al traducir|翻译失败|فشلت الترجمة|Dịch thất bại
+Listen|Dengarkan|Escuchar|朗读|استماع|Nghe
+Copy|Salin|Copiar|复制|نسخ|Sao chép
 Proxy|Proxy|Proxy|代理|الوكيل|Proxy
-Proxy untuk profil ini|Proxy for this profile|Proxy para este perfil|此配置文件的代理|الوكيل لهذا الملف|Proxy cho hồ sơ này
-Tidak memakai proxy|No proxy|Sin proxy|不使用代理|بدون وكيل|Không dùng proxy
-Langsung, tanpa proxy|Direct connection, no proxy|Conexión directa, sin proxy|直连，不用代理|اتصال مباشر، بدون وكيل|Kết nối trực tiếp, không proxy
-Proxy HTTP|HTTP proxy|Proxy HTTP|HTTP 代理|وكيل HTTP|Proxy HTTP
-Proxy SOCKS5|SOCKS5 proxy|Proxy SOCKS5|SOCKS5 代理|وكيل SOCKS5|Proxy SOCKS5
-Atur proxy|Set proxy|Configurar proxy|设置代理|تعيين الوكيل|Đặt proxy
-Ketik di kotak alamat, contohnya proxy:host:port:user:pass|Type it in the address bar, for example proxy:host:port:user:pass|Escríbelo en la barra de direcciones, por ejemplo proxy:host:port:user:pass|在地址栏输入，例如 proxy:host:port:user:pass|اكتبه في شريط العنوان، مثال proxy:host:port:user:pass|Nhập trên thanh địa chỉ, ví dụ proxy:host:port:user:pass
-Proxy dipakai profil ini|This profile uses a proxy|Este perfil usa un proxy|此配置文件使用代理|هذا الملف يستخدم وكيلًا|Hồ sơ này đang dùng proxy
-Proxy mati untuk profil ini|Proxy is off for this profile|El proxy está apagado para este perfil|此配置文件的代理已关闭|الوكيل متوقف لهذا الملف|Proxy đang tắt cho hồ sơ này
-Hanya berlaku di profil ini|Applies to this profile only|Solo se aplica a este perfil|仅适用于此配置文件|ينطبق على هذا الملف فقط|Chỉ áp dụng cho hồ sơ này
-Belum diatur|Not set yet|Sin configurar|尚未设置|غير مُعد بعد|Chưa đặt
-Alamat proxy harus seperti proxy:host:port:user:pass atau proxy:socks5://host:port|A proxy address looks like proxy:host:port:user:pass or proxy:socks5://host:port|Una dirección de proxy es como proxy:host:port:user:pass o proxy:socks5://host:port|代理地址应如 proxy:host:port:user:pass 或 proxy:socks5://host:port|عنوان الوكيل يكون مثل proxy:host:port:user:pass أو proxy:socks5://host:port|Địa chỉ proxy dạng proxy:host:port:user:pass hoặc proxy:socks5://host:port
-Cari di {}: {}|Search {} for: {}|Buscar en {}: {}|在 {} 中搜索：{}|ابحث في {} عن: {}|Tìm trên {}: {}
-Cari: {}|Search: {}|Buscar: {}|搜索：{}|بحث: {}|Tìm kiếm: {}
-Buka {}|Open {}|Abrir {}|打开 {}|افتح {}|Mở {}
-Buka situs|Open site|Abrir sitio|打开网站|افتح الموقع|Mở trang web
-Tab yang terbuka|Open tab|Pestaña abierta|已打开的标签页|علامة مفتوحة|Tab đang mở
-Pintasan pencarian|Search shortcuts|Atajos de búsqueda|搜索快捷方式|اختصارات البحث|Phím tắt tìm kiếm
-Ketik @youtube, @github, !yt, !gh, !w, @maps, @shopee… lalu kata kunci di kotak alamat|Type @youtube, @github, !yt, !gh, !w, @maps, @shopee… then keywords in the address box|Escribe @youtube, @github, !yt, !gh, !w, @maps, @shopee… y luego palabras clave en la barra de direcciones|在地址栏输入 @youtube、@github、!yt、!gh、!w、@maps、@shopee… 再加关键词|اكتب @youtube أو @github أو !yt أو !gh أو !w أو @maps أو @shopee… ثم كلمات البحث في شريط العنوان|Gõ @youtube, @github, !yt, !gh, !w, @maps, @shopee… rồi từ khóa trên thanh địa chỉ
-Salin tautan bersih|Copy clean link|Copiar enlace limpio|复制干净链接|نسخ رابط نظيف|Sao chép link sạch
-Tautan bersih disalin: {}|Clean link copied: {}|Enlace limpio copiado: {}|已复制干净链接：{}|تم نسخ الرابط النظيف: {}|Đã sao chép link sạch: {}
-Aura {} sudah tersedia|Aura {} is available|Aura {} ya está disponible|Aura {} 已发布|يتوفر Aura {}|Đã có Aura {}
-Aura dibuka ulang setelah diperbarui, tab kamu tetap ada|Aura reopens after updating, and your tabs stay|Aura se reabre tras actualizarse y conserva tus pestañas|更新后 Aura 会重新打开，标签页会保留|يُعاد فتح Aura بعد التحديث، وتبقى علاماتك كما هي|Aura mở lại sau khi cập nhật, tab của bạn vẫn còn
-Đang ngủ…|Sleeping…|Durmiendo…|休眠中…|نائم…|Đang ngủ…
-Tab Sementara  ·  tertutup dalam {} menit  ·  tanpa riwayat|Temporary tab  ·  closes in {} min  ·  no history|Pestaña temporal  ·  se cierra en {} min  ·  sin historial|临时标签页  ·  {} 分钟后关闭  ·  不留历史|علامة مؤقتة  ·  تُغلق خلال {} دقيقة  ·  بلا سجل|Tab Tạm  ·  tự đóng sau {} phút  ·  không lưu lịch sử
-Belum ada tugas. Tulis di Pengaturan, bagian Tampilan.|No tasks yet. Add them in Settings, Appearance.|Aún no hay tareas. Añádelas en Ajustes, Apariencia.|暂无任务。在设置的外观中添加。|لا مهام بعد. أضفها من الإعدادات، المظهر.|Chưa có việc nào. Ghi ở Cài đặt, mục Giao diện.
-Chưa có ghi chú nào.|No notes yet.|Aún no hay notas.|暂无笔记。|لا ملاحظات بعد.|Chưa có ghi chú nào.
-Tin tức sẽ hiện ở đây khi có nguồn tin.|News will appear here once a source is set.|Las noticias aparecerán aquí cuando haya una fuente.|设置新闻源后，新闻会显示在这里。|ستظهر الأخبار هنا عند توفر مصدر.|Tin tức sẽ hiện ở đây khi có nguồn tin.
-Tab Sementara|Temporary tab|Pestaña temporal|临时标签页|علامة مؤقتة|Tab Tạm
-Sesuaikan halaman ini|Customize this page|Personalizar esta página|自定义此页|تخصيص هذه الصفحة|Tùy chỉnh trang này
-Aplikasi Aura {} MB, sisanya mesin web|Aura app {} MB, the rest is the web engine|App Aura {} MB, el resto es el motor web|Aura 应用 {} MB，其余为网页引擎|تطبيق Aura ‎{} MB، والباقي لمحرك الويب|Ứng dụng Aura {} MB, còn lại là công cụ web
-{} permintaan diblokir sejak Aura dibuka|{} requests blocked since Aura opened|{} solicitudes bloqueadas desde que se abrió Aura|自启动以来已拦截 {} 个请求|تم حظر {} من الطلبات منذ فتح Aura|Đã chặn {} yêu cầu từ khi mở Aura
-Aura phát triển từ Aura của madriztra, giấy phép MIT|Aura is built on Aura by madriztra, MIT license|Aura se basa en Aura de madriztra, licencia MIT|Aura 基于 madriztra 的 Aura，MIT 许可证|Aura مبني على Aura من madriztra، ترخيص MIT|Aura phát triển từ Aura của madriztra, giấy phép MIT
-Phông chữ Be Vietnam Pro, giấy phép SIL OFL 1.1|Be Vietnam Pro font, SIL OFL 1.1 license|Fuente Be Vietnam Pro, licencia SIL OFL 1.1|Be Vietnam Pro 字体，SIL OFL 1.1 许可证|خط Be Vietnam Pro، ترخيص SIL OFL 1.1|Phông chữ Be Vietnam Pro, giấy phép SIL OFL 1.1
-Warna utama|Accent color|Color principal|主题色|اللون الرئيسي|Màu chủ đạo
-Tidurkan {} tab lain|Sleep {} other tabs|Dormir {} pestañas más|休眠另外 {} 个标签页|إسبات {} علامات أخرى|Cho {} tab khác ngủ
-Tidurkan tab lain|Sleep other tabs|Dormir las demás pestañas|休眠其他标签页|إسبات العلامات الأخرى|Cho tab khác ngủ
-Tidurkan|Sleep|Dormir|休眠|إسبات|Cho ngủ
-Login Google butuh berkas google.json dari Google Cloud di samping Aura.exe. Langkahnya ada di README.md.|Google sign-in needs a google.json file from Google Cloud next to Aura.exe. The steps are in README.md.|El inicio con Google necesita un archivo google.json de Google Cloud junto a Aura.exe. Los pasos están en README.md.|Google 登录需要将 Google Cloud 的 google.json 放在 Aura.exe 旁边。步骤见 README.md。|يحتاج تسجيل الدخول باستخدام Google إلى ملف google.json من Google Cloud بجانب Aura.exe. الخطوات في README.md.|Đăng nhập Google cần tệp google.json từ Google Cloud đặt cạnh Aura.exe. Các bước có trong README.md.
-Nama dan foto profilmu tampil di Aura|Your name and photo appear in Aura|Tu nombre y foto aparecen en Aura|你的名字和头像将显示在 Aura 中|يظهر اسمك وصورتك في Aura|Tên và ảnh của bạn hiện trong Aura
-Selamat datang di Aura|Welcome to Aura|Te damos la bienvenida a Aura|欢迎使用 Aura|مرحبًا بك في Aura|Chào mừng đến với Aura
-Ringan, cepat, dan menghormati privasi|Light, fast, and privacy-respecting|Ligero, rápido y respetuoso con la privacidad|轻巧、快速、尊重隐私|خفيف وسريع ويحترم الخصوصية|Nhẹ, nhanh và tôn trọng quyền riêng tư
-Siapa yang memakai Aura?|Who is using Aura?|¿Quién usa Aura?|谁在使用 Aura？|من يستخدم Aura؟|Ai đang dùng Aura?
-Khas Aura|Only in Aura|Propio de Aura|Aura 特色|حصريًا في Aura|Chỉ có ở Aura
-Fitur yang lahir di Aura|Features born in Aura|Funciones nacidas en Aura|源自 Aura 的功能|ميزات وُلدت في Aura|Tính năng sinh ra trong Aura
-Profil kamu di Aura|Your Aura profile|Tu perfil de Aura|你的 Aura 个人资料|ملفك الشخصي في Aura|Hồ sơ Aura của bạn
-Server alamat yang dipakai Aura|The address server Aura uses|El servidor de direcciones de Aura|Aura 使用的域名服务器|خادم العناوين الذي يستخدمه Aura|Máy chủ địa chỉ Aura sử dụng
-Mode mengikuti jam|Follow the clock|Seguir la hora|随时间变化|اتباع الساعة|Giao diện theo giờ
-Jam dan sapaan|Clock and greeting|Reloj y saludo|时钟与问候|الساعة والتحية|Đồng hồ và lời chào
-Pintasan situs favorit|Favorite site shortcuts|Accesos a sitios favoritos|常用网站快捷方式|اختصارات المواقع المفضلة|Lối tắt trang yêu thích
-Tugas hari ini|Today's tasks|Tareas de hoy|今日任务|مهام اليوم|Việc hôm nay
-Catatan cepat|Quick notes|Notas rápidas|快速笔记|ملاحظات سريعة|Ghi chú nhanh
-Berita|News|Noticias|新闻|الأخبار|Tin tức
-Aura hidup|Living Aura|Aura vivo|灵动 Aura|Aura الحي|Aura sống
-Tab Sementara: waktu tutup|Temporary tab: close time|Pestaña temporal: duración|临时标签页：关闭时间|العلامة المؤقتة: وقت الإغلاق|Tab Tạm: thời gian tự đóng
-Buka Tab Sementara|Open a temporary tab|Abrir una pestaña temporal|打开临时标签页|فتح علامة مؤقتة|Mở Tab Tạm
-Blokir cookie pihak ketiga|Block third-party cookies|Bloquear cookies de terceros|阻止第三方 Cookie|حظر ملفات تعريف ارتباط الطرف الثالث|Chặn cookie bên thứ ba
-Tingkatkan ke HTTPS|Upgrade to HTTPS|Actualizar a HTTPS|升级到 HTTPS|الترقية إلى HTTPS|Nâng cấp lên HTTPS
-Chống nhận diện trình duyệt|Anti-fingerprinting|Antihuella digital|防指纹识别|مكافحة البصمة|Chống nhận diện trình duyệt
-Saran pencarian Google|Google search suggestions|Sugerencias de búsqueda de Google|Google 搜索建议|اقتراحات بحث Google|Gợi ý tìm kiếm Google
-Kamu akan keluar dari semua akun di Aura|You will be signed out of every site in Aura|Se cerrará la sesión en todos los sitios de Aura|你将退出 Aura 中的所有网站|سيتم تسجيل خروجك من كل المواقع في Aura|Bạn sẽ bị đăng xuất khỏi mọi trang trong Aura
-Bahasa halaman web ikut berubah setelah Aura dibuka ulang|Websites follow after Aura restarts|Los sitios web cambian al reiniciar Aura|网页语言在重启 Aura 后生效|تتغير لغة المواقع بعد إعادة تشغيل Aura|Trang web đổi theo sau khi khởi động lại Aura
-Pulihkan tab saat Aura dibuka|Restore tabs when Aura opens|Restaurar pestañas al abrir Aura|启动时恢复标签页|استعادة علامات التبويب عند فتح Aura|Khôi phục tab khi mở Aura
-Tautan dari aplikasi lain dibuka di Aura|Links from other apps open in Aura|Los enlaces de otras aplicaciones se abren en Aura|其他应用中的链接会在 Aura 中打开|تُفتح روابط التطبيقات الأخرى في Aura|Liên kết từ ứng dụng khác mở trong Aura
-Buka pengaturan Windows, lalu pilih Aura|Opens Windows settings, where you choose Aura|Abre la configuración de Windows para elegir Aura|打开 Windows 设置并选择 Aura|يفتح إعدادات Windows حيث تختار Aura|Mở cài đặt Windows, nơi bạn chọn Aura
-Terenkripsi, dan hanya berlaku di Aura|Encrypted, and only inside Aura|Cifrado, y solo dentro de Aura|已加密，仅在 Aura 内生效|مشفّر، وداخل Aura فقط|Được mã hóa, chỉ trong Aura
-Aura menanyakan rilis terbaru ke GitHub|Aura asks GitHub for the latest release|Aura consulta en GitHub la última versión|Aura 向 GitHub 查询最新版本|يسأل Aura موقع GitHub عن أحدث إصدار|Aura hỏi GitHub bản phát hành mới nhất
-Hapus semua cookie, cache, data situs, dan password tersimpan? Kamu akan keluar dari semua akun di Aura.|Delete all cookies, cache, site data, and saved passwords? You will be signed out of every account in Aura.|¿Borrar todas las cookies, la caché, los datos de sitios y las contraseñas guardadas? Se cerrará la sesión de todas tus cuentas en Aura.|删除所有 Cookie、缓存、网站数据和已保存的密码？你将退出 Aura 中的所有账户。|هل تريد حذف كل ملفات تعريف الارتباط وذاكرة التخزين المؤقت وبيانات المواقع وكلمات المرور المحفوظة؟ سيتم تسجيل خروجك من كل الحسابات في Aura.|Xóa mọi cookie, bộ nhớ đệm, dữ liệu trang và mật khẩu đã lưu? Bạn sẽ bị đăng xuất khỏi mọi tài khoản trong Aura.
-Gia hạn thời gian tab tạm|Extend temporary tab time|Ampliar el tiempo de la pestaña temporal|延长临时标签页时间|تمديد وقت العلامة المؤقتة|Gia hạn thời gian Tab Tạm
+Proxy for this profile|Proxy untuk profil ini|Proxy para este perfil|此配置文件的代理|الوكيل لهذا الملف|Proxy cho hồ sơ này
+No proxy|Tidak memakai proxy|Sin proxy|不使用代理|بدون وكيل|Không dùng proxy
+Direct connection, no proxy|Langsung, tanpa proxy|Conexión directa, sin proxy|直连，不用代理|اتصال مباشر، بدون وكيل|Kết nối trực tiếp, không proxy
+HTTP proxy|Proxy HTTP|Proxy HTTP|HTTP 代理|وكيل HTTP|Proxy HTTP
+SOCKS5 proxy|Proxy SOCKS5|Proxy SOCKS5|SOCKS5 代理|وكيل SOCKS5|Proxy SOCKS5
+Set proxy|Atur proxy|Configurar proxy|设置代理|تعيين الوكيل|Đặt proxy
+Type it in the address bar, for example proxy:host:port:user:pass|Ketik di kotak alamat, contohnya proxy:host:port:user:pass|Escríbelo en la barra de direcciones, por ejemplo proxy:host:port:user:pass|在地址栏输入，例如 proxy:host:port:user:pass|اكتبه في شريط العنوان، مثال proxy:host:port:user:pass|Nhập trên thanh địa chỉ, ví dụ proxy:host:port:user:pass
+This profile uses a proxy|Proxy dipakai profil ini|Este perfil usa un proxy|此配置文件使用代理|هذا الملف يستخدم وكيلًا|Hồ sơ này đang dùng proxy
+Proxy is off for this profile|Proxy mati untuk profil ini|El proxy está apagado para este perfil|此配置文件的代理已关闭|الوكيل متوقف لهذا الملف|Proxy đang tắt cho hồ sơ này
+Applies to this profile only|Hanya berlaku di profil ini|Solo se aplica a este perfil|仅适用于此配置文件|ينطبق على هذا الملف فقط|Chỉ áp dụng cho hồ sơ này
+Not set yet|Belum diatur|Sin configurar|尚未设置|غير مُعد بعد|Chưa đặt
+A proxy address looks like proxy:host:port:user:pass or proxy:socks5://host:port|Alamat proxy harus seperti proxy:host:port:user:pass atau proxy:socks5://host:port|Una dirección de proxy es como proxy:host:port:user:pass o proxy:socks5://host:port|代理地址应如 proxy:host:port:user:pass 或 proxy:socks5://host:port|عنوان الوكيل يكون مثل proxy:host:port:user:pass أو proxy:socks5://host:port|Địa chỉ proxy dạng proxy:host:port:user:pass hoặc proxy:socks5://host:port
+Search {} for: {}|Cari di {}: {}|Buscar en {}: {}|在 {} 中搜索：{}|ابحث في {} عن: {}|Tìm trên {}: {}
+Search: {}|Cari: {}|Buscar: {}|搜索：{}|بحث: {}|Tìm kiếm: {}
+Open {}|Buka {}|Abrir {}|打开 {}|افتح {}|Mở {}
+Open site|Buka situs|Abrir sitio|打开网站|افتح الموقع|Mở trang web
+Open tab|Tab yang terbuka|Pestaña abierta|已打开的标签页|علامة مفتوحة|Tab đang mở
+Search shortcuts|Pintasan pencarian|Atajos de búsqueda|搜索快捷方式|اختصارات البحث|Phím tắt tìm kiếm
+Type @youtube, @github, !yt, !gh, !w, @maps, @shopee… then keywords in the address box|Ketik @youtube, @github, !yt, !gh, !w, @maps, @shopee… lalu kata kunci di kotak alamat|Escribe @youtube, @github, !yt, !gh, !w, @maps, @shopee… y luego palabras clave en la barra de direcciones|在地址栏输入 @youtube、@github、!yt、!gh、!w、@maps、@shopee… 再加关键词|اكتب @youtube أو @github أو !yt أو !gh أو !w أو @maps أو @shopee… ثم كلمات البحث في شريط العنوان|Gõ @youtube, @github, !yt, !gh, !w, @maps, @shopee… rồi từ khóa trên thanh địa chỉ
+Copy clean link|Salin tautan bersih|Copiar enlace limpio|复制干净链接|نسخ رابط نظيف|Sao chép link sạch
+Clean link copied: {}|Tautan bersih disalin: {}|Enlace limpio copiado: {}|已复制干净链接：{}|تم نسخ الرابط النظيف: {}|Đã sao chép link sạch: {}
+Sleeping…|Đang ngủ…|Durmiendo…|休眠中…|نائم…|Đang ngủ…
+Temporary tab  ·  closes in {} min  ·  no history|Tab Sementara  ·  tertutup dalam {} menit  ·  tanpa riwayat|Pestaña temporal  ·  se cierra en {} min  ·  sin historial|临时标签页  ·  {} 分钟后关闭  ·  不留历史|علامة مؤقتة  ·  تُغلق خلال {} دقيقة  ·  بلا سجل|Tab Tạm  ·  tự đóng sau {} phút  ·  không lưu lịch sử
+No tasks yet. Add them in Settings, Appearance.|Belum ada tugas. Tulis di Pengaturan, bagian Tampilan.|Aún no hay tareas. Añádelas en Ajustes, Apariencia.|暂无任务。在设置的外观中添加。|لا مهام بعد. أضفها من الإعدادات، المظهر.|Chưa có việc nào. Ghi ở Cài đặt, mục Giao diện.
+No notes yet.|Chưa có ghi chú nào.|Aún no hay notas.|暂无笔记。|لا ملاحظات بعد.|Chưa có ghi chú nào.
+News will appear here once a source is set.|Tin tức sẽ hiện ở đây khi có nguồn tin.|Las noticias aparecerán aquí cuando haya una fuente.|设置新闻源后，新闻会显示在这里。|ستظهر الأخبار هنا عند توفر مصدر.|Tin tức sẽ hiện ở đây khi có nguồn tin.
+Temporary tab|Tab Sementara|Pestaña temporal|临时标签页|علامة مؤقتة|Tab Tạm
+Customize this page|Sesuaikan halaman ini|Personalizar esta página|自定义此页|تخصيص هذه الصفحة|Tùy chỉnh trang này
+Aura is built on Aura by madriztra, MIT license|Aura phát triển từ Aura của madriztra, giấy phép MIT|Aura se basa en Aura de madriztra, licencia MIT|Aura 基于 madriztra 的 Aura，MIT 许可证|Aura مبني على Aura من madriztra، ترخيص MIT|Aura phát triển từ Aura của madriztra, giấy phép MIT
+Be Vietnam Pro font, SIL OFL 1.1 license|Phông chữ Be Vietnam Pro, giấy phép SIL OFL 1.1|Fuente Be Vietnam Pro, licencia SIL OFL 1.1|Be Vietnam Pro 字体，SIL OFL 1.1 许可证|خط Be Vietnam Pro، ترخيص SIL OFL 1.1|Phông chữ Be Vietnam Pro, giấy phép SIL OFL 1.1
+Accent color|Warna utama|Color principal|主题色|اللون الرئيسي|Màu chủ đạo
+Sleep {} other tabs|Tidurkan {} tab lain|Dormir {} pestañas más|休眠另外 {} 个标签页|إسبات {} علامات أخرى|Cho {} tab khác ngủ
+Sleep other tabs|Tidurkan tab lain|Dormir las demás pestañas|休眠其他标签页|إسبات العلامات الأخرى|Cho tab khác ngủ
+Sleep|Tidurkan|Dormir|休眠|إسبات|Cho ngủ
+Light, fast, and privacy-respecting|Ringan, cepat, dan menghormati privasi|Ligero, rápido y respetuoso con la privacidad|轻巧、快速、尊重隐私|خفيف وسريع ويحترم الخصوصية|Nhẹ, nhanh và tôn trọng quyền riêng tư
+Follow the clock|Mode mengikuti jam|Seguir la hora|随时间变化|اتباع الساعة|Giao diện theo giờ
+Clock and greeting|Jam dan sapaan|Reloj y saludo|时钟与问候|الساعة والتحية|Đồng hồ và lời chào
+Favorite site shortcuts|Pintasan situs favorit|Accesos a sitios favoritos|常用网站快捷方式|اختصارات المواقع المفضلة|Lối tắt trang yêu thích
+Today's tasks|Tugas hari ini|Tareas de hoy|今日任务|مهام اليوم|Việc hôm nay
+Quick notes|Catatan cepat|Notas rápidas|快速笔记|ملاحظات سريعة|Ghi chú nhanh
+News|Berita|Noticias|新闻|الأخبار|Tin tức
+Living Aura|Aura hidup|Aura vivo|灵动 Aura|Aura الحي|Aura sống
+Temporary tab: close time|Tab Sementara: waktu tutup|Pestaña temporal: duración|临时标签页：关闭时间|العلامة المؤقتة: وقت الإغلاق|Tab Tạm: thời gian tự đóng
+Open a temporary tab|Buka Tab Sementara|Abrir una pestaña temporal|打开临时标签页|فتح علامة مؤقتة|Mở Tab Tạm
+Block third-party cookies|Blokir cookie pihak ketiga|Bloquear cookies de terceros|阻止第三方 Cookie|حظر ملفات تعريف ارتباط الطرف الثالث|Chặn cookie bên thứ ba
+Upgrade to HTTPS|Tingkatkan ke HTTPS|Actualizar a HTTPS|升级到 HTTPS|الترقية إلى HTTPS|Nâng cấp lên HTTPS
+Anti-fingerprinting|Chống nhận diện trình duyệt|Antihuella digital|防指纹识别|مكافحة البصمة|Chống nhận diện trình duyệt
+Google search suggestions|Saran pencarian Google|Sugerencias de búsqueda de Google|Google 搜索建议|اقتراحات بحث Google|Gợi ý tìm kiếm Google
+You will be signed out of every site in Aura|Kamu akan keluar dari semua akun di Aura|Se cerrará la sesión en todos los sitios de Aura|你将退出 Aura 中的所有网站|سيتم تسجيل خروجك من كل المواقع في Aura|Bạn sẽ bị đăng xuất khỏi mọi trang trong Aura
+Extend temporary tab time|Gia hạn thời gian tab tạm|Ampliar el tiempo de la pestaña temporal|延长临时标签页时间|تمديد وقت العلامة المؤقتة|Gia hạn thời gian Tab Tạm
 Aura|Aura|Aura|Aura|Aura|Aura
-Cực quang|Aurora|Aurora|极光|الشفق القطبي|Cực quang
-Hoàng hôn|Sunset|Atardecer|黄昏|الغروب|Hoàng hôn
-Đại dương|Ocean|Océano|海洋|المحيط|Đại dương
-Tinh vân|Nebula|Nebulosa|星云|السديم|Tinh vân
-Bình minh|Dawn|Amanecer|黎明|الفجر|Bình minh
-Bật|On|Activado|开|مفعّل|Bật
-Tắt|Off|Desactivado|关|معطّل|Tắt
-Aura Shields · {} · {} đã chặn|Aura Shields · {} · {} blocked|Aura Shields · {} · {} bloqueados|Aura Shields · {} · 已拦截 {} 个|Aura Shields · {} · تم حظر {}|Aura Shields · {} · {} đã chặn
-Shields cho trang này: {}|Shields for this site: {}|Shields para este sitio: {}|此网站的 Shields：{}|Shields لهذا الموقع: {}|Shields cho trang này: {}
-Chặn quảng cáo và theo dõi: {}|Block ads and trackers: {}|Bloquear anuncios y rastreadores: {}|拦截广告和跟踪器：{}|حظر الإعلانات والمتعقّبات: {}|Chặn quảng cáo và theo dõi: {}
-Chặn cookie bên thứ ba: {}|Block third-party cookies: {}|Bloquear cookies de terceros: {}|阻止第三方 Cookie：{}|حظر ملفات تعريف ارتباط الطرف الثالث: {}|Chặn cookie bên thứ ba: {}
-Nâng cấp HTTPS: {}|Upgrade to HTTPS: {}|Actualizar a HTTPS: {}|升级到 HTTPS：{}|الترقية إلى HTTPS: {}|Nâng cấp HTTPS: {}
-Chống nhận diện: {}|Anti-fingerprinting: {}|Antihuella digital: {}|防指纹识别：{}|مكافحة البصمة: {}|Chống nhận diện: {}
-Đặt lại mặc định cho trang này|Reset this site to defaults|Restablecer este sitio|将此网站恢复默认|إعادة تعيين هذا الموقع|Đặt lại mặc định cho trang này
-Cài đặt Shields chung|Global Shields settings|Ajustes generales de Shields|全局 Shields 设置|إعدادات Shields العامة|Cài đặt Shields chung
-Bộ lọc quảng cáo|Ad filters|Filtros de anuncios|广告过滤器|مرشحات الإعلانات|Bộ lọc quảng cáo
-{} aturan jaringan · {} ẩn phần tử · {}|{} network rules · {} cosmetic rules · {}|{} reglas de red · {} reglas cosméticas · {}|{} 条网络规则 · {} 条元素隐藏规则 · {}|{} قاعدة شبكة · {} قاعدة إخفاء · {}|{} quy tắc mạng · {} quy tắc ẩn phần tử · {}
-Cập nhật bộ lọc|Update filters|Actualizar filtros|更新过滤器|تحديث المرشحات|Cập nhật bộ lọc
-Đang cập nhật…|Updating…|Actualizando…|更新中…|جارٍ التحديث…|Đang cập nhật…
-Xóa dữ liệu khi đóng|Clear data on close|Borrar datos al cerrar|关闭时清除数据|مسح البيانات عند الإغلاق|Xóa dữ liệu khi đóng
-Đóng Aura là xóa cookie, cache và lịch sử của hồ sơ này|Closing Aura deletes this profile's cookies, cache and history|Al cerrar Aura se borran cookies, caché e historial de este perfil|关闭 Aura 将删除此配置文件的 Cookie、缓存和历史记录|إغلاق Aura يحذف ملفات تعريف الارتباط وذاكرة التخزين المؤقت والسجل لهذا الملف|Đóng Aura là xóa cookie, cache và lịch sử của hồ sơ này
-Proxy menolak koneksi|The proxy refused the connection|El proxy rechazó la conexión|代理拒绝了连接|رفض الوكيل الاتصال|Proxy từ chối kết nối
-Periksa alamat, nama pengguna, dan kata sandi proxy profil ini|Check this profile's proxy address, username, and password|Revisa la dirección, el usuario y la contraseña del proxy de este perfil|请检查此配置文件的代理地址、用户名和密码|تحقق من عنوان وكيل هذا الملف واسمه وكلمة مروره|Kiểm tra địa chỉ, tên đăng nhập và mật khẩu proxy của hồ sơ này
-Situs ini meminta masuk|This site asks you to sign in|Este sitio pide iniciar sesión|此网站要求登录|يطلب هذا الموقع تسجيل الدخول|Trang này yêu cầu đăng nhập
-Nama pengguna atau kata sandi yang diminta situs belum benar|The username or password the site asked for is not right yet|El usuario o la contraseña que pide el sitio aún no son correctos|网站要求的用户名或密码不正确|اسم المستخدم أو كلمة المرور التي طلبها الموقع غير صحيحة|Tên đăng nhập hoặc mật khẩu trang yêu cầu chưa đúng
-Profil ini memakai proxy; bila proxy mati, halaman tidak akan terbuka|This profile uses a proxy; if the proxy is down, pages will not open|Este perfil usa un proxy; si el proxy falla, las páginas no abrirán|此配置文件使用代理；代理故障时页面将无法打开|يستخدم هذا الملف وكيلًا؛ إذا تعطّل فلن تفتح الصفحات|Hồ sơ này đang dùng proxy; nếu proxy ngừng hoạt động, trang sẽ không mở được
-Phát triển từ mã nguồn mở của madriztra, giấy phép MIT|Built on open source by madriztra, MIT license|Basado en código abierto de madriztra, licencia MIT|基于 madriztra 的开源代码，MIT 许可证|مبني على مصدر مفتوح من madriztra، رخصة MIT|Phát triển từ mã nguồn mở của madriztra, giấy phép MIT
-Aura Sync: mã hóa đầu cuối, không cần tài khoản|Aura Sync: end-to-end encrypted, no account needed|Aura Sync: cifrado de extremo a extremo, sin cuenta|Aura Sync：端到端加密，无需账户|Aura Sync: مشفر من الطرف إلى الطرف، بدون حساب|Aura Sync: mã hóa đầu cuối, không cần tài khoản
-Aura Sync: đang đồng bộ…|Aura Sync: syncing…|Aura Sync: sincronizando…|Aura Sync：正在同步…|Aura Sync: تتم المزامنة…|Aura Sync: đang đồng bộ…
-Aura Sync: đã đồng bộ, mã hóa đầu cuối|Aura Sync: synced, end-to-end encrypted|Aura Sync: sincronizado, cifrado de extremo a extremo|Aura Sync：已同步，端到端加密|Aura Sync: تمت المزامنة، مشفر من الطرف إلى الطرف|Aura Sync: đã đồng bộ, mã hóa đầu cuối
-Aura Sync: chưa đồng bộ được, sẽ thử lại|Aura Sync: could not sync yet, will retry|Aura Sync: aún no se pudo sincronizar, se reintentará|Aura Sync：尚未同步成功，将重试|Aura Sync: تعذرت المزامنة بعد، ستتم إعادة المحاولة|Aura Sync: chưa đồng bộ được, sẽ thử lại
-Aura Sync: đang bật, mã hóa đầu cuối|Aura Sync: on, end-to-end encrypted|Aura Sync: activado, cifrado de extremo a extremo|Aura Sync：已开启，端到端加密|Aura Sync: مفعّل، مشفر من الطرف إلى الطرف|Aura Sync: đang bật, mã hóa đầu cuối
-Tạo mã đồng bộ mới|Create a new sync code|Crear un código de sincronización nuevo|创建新的同步码|إنشاء رمز مزامنة جديد|Tạo mã đồng bộ mới
-Thiết bị đầu tiên: tạo mã rồi nhập mã đó ở thiết bị khác|First device: create a code, then enter it on your other device|Primer dispositivo: crea un código e introdúcelo en el otro dispositivo|第一台设备：创建同步码，然后在其他设备上输入|الجهاز الأول: أنشئ رمزًا ثم أدخله في الجهاز الآخر|Thiết bị đầu tiên: tạo mã rồi nhập mã đó ở thiết bị khác
-Tạo mã|Create code|Crear código|创建同步码|إنشاء رمز|Tạo mã
-Nhập mã đồng bộ có sẵn|Enter an existing sync code|Introducir un código existente|输入已有同步码|إدخال رمز مزامنة موجود|Nhập mã đồng bộ có sẵn
-Gõ ở thanh địa chỉ dạng sync:XXXX-XXXX-...|Type in the address bar: sync:XXXX-XXXX-...|Escribe en la barra de direcciones: sync:XXXX-XXXX-...|在地址栏输入：sync:XXXX-XXXX-...|اكتب في شريط العنوان: sync:XXXX-XXXX-...|Gõ ở thanh địa chỉ dạng sync:XXXX-XXXX-...
-Nhập mã|Enter code|Introducir código|输入同步码|إدخال الرمز|Nhập mã
-Đồng bộ ngay|Sync now|Sincronizar ahora|立即同步|المزامنة الآن|Đồng bộ ngay
-Dấu trang, lịch sử, cài đặt và tab đang mở|Bookmarks, history, settings and open tabs|Marcadores, historial, ajustes y pestañas abiertas|书签、历史记录、设置和打开的标签页|الإشارات المرجعية والسجل والإعدادات وعلامات التبويب المفتوحة|Dấu trang, lịch sử, cài đặt và tab đang mở
-Đồng bộ|Sync|Sincronizar|同步|مزامنة|Đồng bộ
-Xem mã đồng bộ|View sync code|Ver código de sincronización|查看同步码|عرض رمز المزامنة|Xem mã đồng bộ
-Mã được sao chép vào bộ nhớ tạm để dán sang thiết bị khác|The code is copied to the clipboard to paste on another device|El código se copia al portapapeles para pegarlo en otro dispositivo|同步码已复制到剪贴板，可粘贴到其他设备|يُنسخ الرمز إلى الحافظة للصقه في جهاز آخر|Mã được sao chép vào bộ nhớ tạm để dán sang thiết bị khác
-Xem mã|View code|Ver código|查看同步码|عرض الرمز|Xem mã
-Tắt Aura Sync|Turn off Aura Sync|Desactivar Aura Sync|关闭 Aura Sync|إيقاف Aura Sync|Tắt Aura Sync
-Chỉ tắt trên thiết bị này; dữ liệu trên máy chủ vẫn là bản mã|Turns off on this device only; server data stays encrypted|Solo se desactiva en este dispositivo; los datos del servidor siguen cifrados|仅在此设备关闭；服务器数据仍为密文|يُوقف في هذا الجهاز فقط؛ تبقى بيانات الخادم مشفرة|Chỉ tắt trên thiết bị này; dữ liệu trên máy chủ vẫn là bản mã
-Tắt|Turn off|Desactivar|关闭|إيقاف|Tắt
-Mã đồng bộ Aura của bạn (đã sao chép):|Your Aura sync code (copied):|Tu código de sincronización Aura (copiado):|你的 Aura 同步码（已复制）：|رمز مزامنة Aura الخاص بك (تم نسخه):|Mã đồng bộ Aura của bạn (đã sao chép):
-Hãy lưu mã này ở nơi an toàn và nhập vào Aura trên thiết bị khác. Ai có mã đều đọc được dữ liệu đồng bộ; mất mã là mất quyền truy cập bản đồng bộ, Aura không khôi phục được.|Keep this code somewhere safe and enter it in Aura on your other device. Anyone with the code can read the synced data; if you lose it, the synced copy cannot be recovered.|Guarda este código en un lugar seguro e introdúcelo en Aura en tu otro dispositivo. Quien tenga el código puede leer los datos; si lo pierdes, la copia sincronizada no se puede recuperar.|请将此同步码保存在安全处，并在其他设备的 Aura 中输入。任何持有此码的人都能读取同步数据；丢失后同步副本无法恢复。|احفظ هذا الرمز في مكان آمن وأدخله في Aura على جهازك الآخر. من يملك الرمز يستطيع قراءة البيانات؛ إذا فقدته فلن يمكن استرداد النسخة المزامنة.|Hãy lưu mã này ở nơi an toàn và nhập vào Aura trên thiết bị khác. Ai có mã đều đọc được dữ liệu đồng bộ; mất mã là mất quyền truy cập bản đồng bộ, Aura không khôi phục được.
-Aura Sync đã bật. Dấu trang, lịch sử, cài đặt và tab đang mở sẽ đồng bộ mã hóa đầu cuối.|Aura Sync is on. Bookmarks, history, settings and open tabs will sync end-to-end encrypted.|Aura Sync está activado. Marcadores, historial, ajustes y pestañas se sincronizarán con cifrado de extremo a extremo.|Aura Sync 已开启。书签、历史记录、设置和打开的标签页将端到端加密同步。|تم تفعيل Aura Sync. ستتم مزامنة الإشارات والسجل والإعدادات وعلامات التبويب بتشفير من الطرف إلى الطرف.|Aura Sync đã bật. Dấu trang, lịch sử, cài đặt và tab đang mở sẽ đồng bộ mã hóa đầu cuối.
-Mã đồng bộ gồm 32 ký tự, dạng XXXX-XXXX-... Hãy kiểm tra lại.|A sync code has 32 characters, like XXXX-XXXX-... Please check it again.|Un código de sincronización tiene 32 caracteres, como XXXX-XXXX-... Revísalo de nuevo.|同步码为 32 个字符，形如 XXXX-XXXX-... 请重新检查。|رمز المزامنة مكوّن من 32 حرفًا، مثل XXXX-XXXX-... تحقق منه مجددًا.|Mã đồng bộ gồm 32 ký tự, dạng XXXX-XXXX-... Hãy kiểm tra lại.
-Menampilkan pemberitahuan|Show notifications|Mostrar notificaciones|显示通知|إظهار الإشعارات|Hiển thị thông báo
-Masuk dengan akun Google|Sign in with a Google account|Iniciar sesión con una cuenta de Google|使用 Google 账号登录|تسجيل الدخول بحساب Google|Đăng nhập bằng tài khoản Google
-Mengendalikan halaman yang dibuka untukmu|Control pages it opens for you|Controlar las páginas que abre por ti|控制它为你打开的页面|التحكم في الصفحات التي يفتحها لك|Điều khiển các trang nó mở thay bạn
-Panel samping|Side panel|Panel lateral|侧边栏|اللوحة الجانبية|Bảng bên
-Ketik untuk mencari di {}|Type to search in {}|Escribe para buscar en {}|输入以在 {} 中搜索|اكتب للبحث في {}|Gõ để tìm trong {}
-Akses situs|Site access|Acceso a sitios|网站访问权限|الوصول إلى المواقع|Quyền truy cập trang
-Belum ada ekstensi dengan pintasan papan ketik.|No extensions with keyboard shortcuts yet.|Aún no hay extensiones con atajos de teclado.|还没有带键盘快捷键的扩展程序。|لا توجد إضافات بها اختصارات لوحة مفاتيح بعد.|Chưa có tiện ích nào có phím tắt.
-Belum ada situs yang diizinkan.|No sites allowed yet.|Aún no hay sitios permitidos.|尚未允许任何网站。|لا توجد مواقع مسموح بها بعد.|Chưa cho phép trang nào.
-Belum dikemas|Unpacked|Sin empaquetar|未打包|غير مُحزّمة|Chưa đóng gói
-Belum dikemas (folder lokal)|Unpacked (local folder)|Sin empaquetar (carpeta local)|未打包（本地文件夹）|غير مُحزّمة (مجلد محلي)|Chưa đóng gói (thư mục cục bộ)
-Belum ditetapkan|Not set|Sin asignar|未设置|غير مُعيّن|Chưa gán
-Berkas {} tidak ditemukan.|File {} not found.|No se encontró el archivo {}.|找不到文件 {}。|لم يتم العثور على الملف {}.|Không tìm thấy tệp {}.
-Cari ekstensi|Search extensions|Buscar extensiones|搜索扩展程序|البحث في الإضافات|Tìm tiện ích
-Dari Chrome Web Store|From Chrome Web Store|De Chrome Web Store|来自 Chrome 应用商店|من Chrome Web Store|Từ Chrome Web Store
-Detail|Details|Detalles|详情|التفاصيل|Chi tiết
-Ekstensi dikemas ke {}. Hasilnya berkas .zip, bukan .crx bertanda tangan.|Extension packed to {}. The result is a .zip file, not a signed .crx.|Extensión empaquetada en {}. El resultado es un archivo .zip, no un .crx firmado.|扩展程序已打包到 {}。结果是 .zip 文件，不是带签名的 .crx。|تم حزم الإضافة إلى {}. النتيجة ملف .zip وليست .crx موقّعة.|Đã đóng gói tiện ích vào {}. Kết quả là tệp .zip, không phải .crx có chữ ký.
-Ekstensi ini tidak punya pintasan papan ketik.|This extension has no keyboard shortcuts.|Esta extensión no tiene atajos de teclado.|此扩展程序没有键盘快捷键。|لا تحتوي هذه الإضافة على اختصارات لوحة مفاتيح.|Tiện ích này không có phím tắt.
-Folder itu tidak berisi manifest.json.|That folder does not contain manifest.json.|Esa carpeta no contiene manifest.json.|该文件夹不包含 manifest.json。|لا يحتوي ذلك المجلد على manifest.json.|Thư mục đó không chứa manifest.json.
-Folder sumber|Source folder|Carpeta de origen|源文件夹|مجلد المصدر|Thư mục nguồn
-Hanya ekstensi yang diizinkan yang berjalan di jendela privat ini.|Only allowed extensions run in this private window.|Solo las extensiones permitidas se ejecutan en esta ventana privada.|只有允许的扩展程序会在此隐私窗口中运行。|لا تعمل في هذه النافذة الخاصة إلا الإضافات المسموح بها.|Chỉ tiện ích được phép mới chạy trong cửa sổ riêng tư này.
-Izin mentah|Raw permissions|Permisos sin procesar|原始权限|الأذونات الخام|Quyền thô
-Kelola di jendela biasa untuk mengubah setelan ini.|Manage this in a normal window to change these settings.|Gestiona esto en una ventana normal para cambiar estos ajustes.|请在普通窗口中管理以更改这些设置。|أدر هذا في نافذة عادية لتغيير هذه الإعدادات.|Quản lý ở cửa sổ thường để đổi các cài đặt này.
-Manifest V2 lama; sebagian fitur mungkin tidak berjalan.|Old Manifest V2; some features may not work.|Manifest V2 antiguo; algunas funciones pueden no funcionar.|旧的 Manifest V2；某些功能可能无法使用。|Manifest V2 قديم؛ قد لا تعمل بعض الميزات.|Manifest V2 cũ; một số tính năng có thể không chạy.
-Manifest tidak punya nama.|The manifest has no name.|El manifiesto no tiene nombre.|清单没有名称。|لا يحتوي البيان على اسم.|Manifest không có tên.
-Manifest tidak punya versi.|The manifest has no version.|El manifiesto no tiene versión.|清单没有版本。|لا يحتوي البيان على إصدار.|Manifest không có phiên bản.
-Memeriksa pembaruan ekstensi. Pembaruan yang ditemukan berlaku saat Aura dibuka berikutnya.|Checking for extension updates. Updates found will apply the next time Aura opens.|Comprobando actualizaciones de extensiones. Las actualizaciones encontradas se aplicarán la próxima vez que se abra Aura.|正在检查扩展程序更新。找到的更新将在下次打开 Aura 时生效。|جارٍ التحقق من تحديثات الإضافات. ستُطبّق التحديثات الموجودة في المرة التالية التي يُفتح فيها Aura.|Đang kiểm tra cập nhật tiện ích. Bản cập nhật tìm thấy sẽ áp dụng ở lần mở Aura kế tiếp.
-Mengemas ekstensi gagal.|Packing the extension failed.|No se pudo empaquetar la extensión.|打包扩展程序失败。|فشل حزم الإضافة.|Đóng gói tiện ích thất bại.
-Mode pengembang|Developer mode|Modo de desarrollador|开发者模式|وضع المطوّر|Chế độ nhà phát triển
-Pilih folder ekstensi|Choose extension folder|Elige la carpeta de la extensión|选择扩展程序文件夹|اختر مجلد الإضافة|Chọn thư mục tiện ích
-Pilih folder untuk dikemas|Choose a folder to pack|Elige una carpeta para empaquetar|选择要打包的文件夹|اختر مجلدًا لحزمه|Chọn thư mục để đóng gói
-Pintasan dari semua ekstensi yang terpasang|Shortcuts from all installed extensions|Atajos de todas las extensiones instaladas|所有已安装扩展程序的快捷键|اختصارات جميع الإضافات المثبّتة|Phím tắt của mọi tiện ích đã cài
-Pintasan papan ketik|Keyboard shortcuts|Atajos de teclado|键盘快捷键|اختصارات لوحة المفاتيح|Phím tắt
-Pisahkan dengan koma. Contoh: example.com, *.contoh.id|Separate with commas. Example: example.com, *.contoh.id|Separa con comas. Ejemplo: example.com, *.contoh.id|用逗号分隔。例如：example.com, *.contoh.id|افصل بفواصل. مثال: example.com, *.contoh.id|Ngăn cách bằng dấu phẩy. Ví dụ: example.com, *.contoh.id
-Seret berkas .crx ke jendela Aura untuk memasangnya.|Drag a .crx file onto the Aura window to install it.|Arrastra un archivo .crx a la ventana de Aura para instalarlo.|将 .crx 文件拖到 Aura 窗口即可安装。|اسحب ملف .crx إلى نافذة Aura لتثبيته.|Kéo tệp .crx vào cửa sổ Aura để cài.
-Situs yang diizinkan|Allowed sites|Sitios permitidos|允许的网站|المواقع المسموح بها|Trang được phép
-Tekan F12 di tab itu untuk membuka DevTools. Service worker tidak bisa diperiksa langsung di Aura; yang dibuka adalah kode sumbernya.|Press F12 in that tab to open DevTools. The service worker cannot be inspected directly in Aura; its source code opens instead.|Pulsa F12 en esa pestaña para abrir DevTools. El service worker no se puede inspeccionar directamente en Aura; en su lugar se abre su código fuente.|在该标签页中按 F12 打开 DevTools。Service worker 无法在 Aura 中直接检查；打开的是其源代码。|اضغط F12 في علامة التبويب تلك لفتح DevTools. لا يمكن فحص عامل الخدمة مباشرة في Aura؛ يُفتح كود مصدره بدلًا من ذلك.|Nhấn F12 ở tab đó để mở DevTools. Service worker không kiểm tra trực tiếp được trong Aura; mã nguồn của nó sẽ mở thay thế.
-Tidak ada ekstensi dari toko untuk diperbarui.|No store extensions to update.|No hay extensiones de la tienda para actualizar.|没有可更新的商店扩展程序。|لا توجد إضافات من المتجر لتحديثها.|Không có tiện ích từ cửa hàng để cập nhật.
-{} dari {} ekstensi|{} of {} extensions|{} de {} extensiones|{} / {} 个扩展程序|{} من {} إضافة|{} trong {} tiện ích
-{} galat|{} errors|{} errores|{} 个错误|{} أخطاء|{} lỗi
-Semua|All|Todas|全部|الكل|Tất cả
-Aktif|Enabled|Activadas|已启用|مفعّلة|Đang bật
-Nonaktif|Disabled|Desactivadas|已停用|معطّلة|Đang tắt
-Muat yang belum dikemas|Load unpacked|Cargar sin empaquetar|加载已解压的扩展程序|تحميل غير مُحزّمة|Nạp tiện ích chưa đóng gói
-Kemas ekstensi|Pack extension|Empaquetar extensión|打包扩展程序|حزم الإضافة|Đóng gói tiện ích
-Perbarui sekarang|Update now|Actualizar ahora|立即更新|التحديث الآن|Cập nhật ngay
+Dawn|Bình minh|Amanecer|黎明|الفجر|Bình minh
+On|Bật|Activado|开|مفعّل|Bật
+Aura Shields · {} · {} blocked|Aura Shields · {} · {} đã chặn|Aura Shields · {} · {} bloqueados|Aura Shields · {} · 已拦截 {} 个|Aura Shields · {} · تم حظر {}|Aura Shields · {} · {} đã chặn
+Shields for this site: {}|Shields cho trang này: {}|Shields para este sitio: {}|此网站的 Shields：{}|Shields لهذا الموقع: {}|Shields cho trang này: {}
+Block ads and trackers: {}|Chặn quảng cáo và theo dõi: {}|Bloquear anuncios y rastreadores: {}|拦截广告和跟踪器：{}|حظر الإعلانات والمتعقّبات: {}|Chặn quảng cáo và theo dõi: {}
+Block third-party cookies: {}|Chặn cookie bên thứ ba: {}|Bloquear cookies de terceros: {}|阻止第三方 Cookie：{}|حظر ملفات تعريف ارتباط الطرف الثالث: {}|Chặn cookie bên thứ ba: {}
+Upgrade to HTTPS: {}|Nâng cấp HTTPS: {}|Actualizar a HTTPS: {}|升级到 HTTPS：{}|الترقية إلى HTTPS: {}|Nâng cấp HTTPS: {}
+Anti-fingerprinting: {}|Chống nhận diện: {}|Antihuella digital: {}|防指纹识别：{}|مكافحة البصمة: {}|Chống nhận diện: {}
+Reset this site to defaults|Đặt lại mặc định cho trang này|Restablecer este sitio|将此网站恢复默认|إعادة تعيين هذا الموقع|Đặt lại mặc định cho trang này
+Global Shields settings|Cài đặt Shields chung|Ajustes generales de Shields|全局 Shields 设置|إعدادات Shields العامة|Cài đặt Shields chung
+Ad filters|Bộ lọc quảng cáo|Filtros de anuncios|广告过滤器|مرشحات الإعلانات|Bộ lọc quảng cáo
+{} network rules · {} cosmetic rules · {}|{} aturan jaringan · {} ẩn phần tử · {}|{} reglas de red · {} reglas cosméticas · {}|{} 条网络规则 · {} 条元素隐藏规则 · {}|{} قاعدة شبكة · {} قاعدة إخفاء · {}|{} quy tắc mạng · {} quy tắc ẩn phần tử · {}
+Update filters|Cập nhật bộ lọc|Actualizar filtros|更新过滤器|تحديث المرشحات|Cập nhật bộ lọc
+Updating…|Đang cập nhật…|Actualizando…|更新中…|جارٍ التحديث…|Đang cập nhật…
+Clear data on close|Xóa dữ liệu khi đóng|Borrar datos al cerrar|关闭时清除数据|مسح البيانات عند الإغلاق|Xóa dữ liệu khi đóng
+Closing Aura deletes this profile's cookies, cache and history|Đóng Aura là xóa cookie, cache và lịch sử của hồ sơ này|Al cerrar Aura se borran cookies, caché e historial de este perfil|关闭 Aura 将删除此配置文件的 Cookie、缓存和历史记录|إغلاق Aura يحذف ملفات تعريف الارتباط وذاكرة التخزين المؤقت والسجل لهذا الملف|Đóng Aura là xóa cookie, cache và lịch sử của hồ sơ này
+The proxy refused the connection|Proxy menolak koneksi|El proxy rechazó la conexión|代理拒绝了连接|رفض الوكيل الاتصال|Proxy từ chối kết nối
+Check this profile's proxy address, username, and password|Periksa alamat, nama pengguna, dan kata sandi proxy profil ini|Revisa la dirección, el usuario y la contraseña del proxy de este perfil|请检查此配置文件的代理地址、用户名和密码|تحقق من عنوان وكيل هذا الملف واسمه وكلمة مروره|Kiểm tra địa chỉ, tên đăng nhập và mật khẩu proxy của hồ sơ này
+This site asks you to sign in|Situs ini meminta masuk|Este sitio pide iniciar sesión|此网站要求登录|يطلب هذا الموقع تسجيل الدخول|Trang này yêu cầu đăng nhập
+The username or password the site asked for is not right yet|Nama pengguna atau kata sandi yang diminta situs belum benar|El usuario o la contraseña que pide el sitio aún no son correctos|网站要求的用户名或密码不正确|اسم المستخدم أو كلمة المرور التي طلبها الموقع غير صحيحة|Tên đăng nhập hoặc mật khẩu trang yêu cầu chưa đúng
+This profile uses a proxy; if the proxy is down, pages will not open|Profil ini memakai proxy; bila proxy mati, halaman tidak akan terbuka|Este perfil usa un proxy; si el proxy falla, las páginas no abrirán|此配置文件使用代理；代理故障时页面将无法打开|يستخدم هذا الملف وكيلًا؛ إذا تعطّل فلن تفتح الصفحات|Hồ sơ này đang dùng proxy; nếu proxy ngừng hoạt động, trang sẽ không mở được
+Built on open source by madriztra, MIT license|Phát triển từ mã nguồn mở của madriztra, giấy phép MIT|Basado en código abierto de madriztra, licencia MIT|基于 madriztra 的开源代码，MIT 许可证|مبني على مصدر مفتوح من madriztra، رخصة MIT|Phát triển từ mã nguồn mở của madriztra, giấy phép MIT
+Aura Sync: end-to-end encrypted, no account needed|Aura Sync: mã hóa đầu cuối, không cần tài khoản|Aura Sync: cifrado de extremo a extremo, sin cuenta|Aura Sync：端到端加密，无需账户|Aura Sync: مشفر من الطرف إلى الطرف، بدون حساب|Aura Sync: mã hóa đầu cuối, không cần tài khoản
+Aura Sync: syncing…|Aura Sync: đang đồng bộ…|Aura Sync: sincronizando…|Aura Sync：正在同步…|Aura Sync: تتم المزامنة…|Aura Sync: đang đồng bộ…
+Aura Sync: synced, end-to-end encrypted|Aura Sync: đã đồng bộ, mã hóa đầu cuối|Aura Sync: sincronizado, cifrado de extremo a extremo|Aura Sync：已同步，端到端加密|Aura Sync: تمت المزامنة، مشفر من الطرف إلى الطرف|Aura Sync: đã đồng bộ, mã hóa đầu cuối
+Aura Sync: could not sync yet, will retry|Aura Sync: chưa đồng bộ được, sẽ thử lại|Aura Sync: aún no se pudo sincronizar, se reintentará|Aura Sync：尚未同步成功，将重试|Aura Sync: تعذرت المزامنة بعد، ستتم إعادة المحاولة|Aura Sync: chưa đồng bộ được, sẽ thử lại
+Aura Sync: on, end-to-end encrypted|Aura Sync: đang bật, mã hóa đầu cuối|Aura Sync: activado, cifrado de extremo a extremo|Aura Sync：已开启，端到端加密|Aura Sync: مفعّل، مشفر من الطرف إلى الطرف|Aura Sync: đang bật, mã hóa đầu cuối
+Create a new sync code|Tạo mã đồng bộ mới|Crear un código de sincronización nuevo|创建新的同步码|إنشاء رمز مزامنة جديد|Tạo mã đồng bộ mới
+First device: create a code, then enter it on your other device|Thiết bị đầu tiên: tạo mã rồi nhập mã đó ở thiết bị khác|Primer dispositivo: crea un código e introdúcelo en el otro dispositivo|第一台设备：创建同步码，然后在其他设备上输入|الجهاز الأول: أنشئ رمزًا ثم أدخله في الجهاز الآخر|Thiết bị đầu tiên: tạo mã rồi nhập mã đó ở thiết bị khác
+Create code|Tạo mã|Crear código|创建同步码|إنشاء رمز|Tạo mã
+Enter an existing sync code|Nhập mã đồng bộ có sẵn|Introducir un código existente|输入已有同步码|إدخال رمز مزامنة موجود|Nhập mã đồng bộ có sẵn
+Type in the address bar: sync:XXXX-XXXX-...|Gõ ở thanh địa chỉ dạng sync:XXXX-XXXX-...|Escribe en la barra de direcciones: sync:XXXX-XXXX-...|在地址栏输入：sync:XXXX-XXXX-...|اكتب في شريط العنوان: sync:XXXX-XXXX-...|Gõ ở thanh địa chỉ dạng sync:XXXX-XXXX-...
+Enter code|Nhập mã|Introducir código|输入同步码|إدخال الرمز|Nhập mã
+Sync now|Đồng bộ ngay|Sincronizar ahora|立即同步|المزامنة الآن|Đồng bộ ngay
+Bookmarks, history, settings and open tabs|Dấu trang, lịch sử, cài đặt và tab đang mở|Marcadores, historial, ajustes y pestañas abiertas|书签、历史记录、设置和打开的标签页|الإشارات المرجعية والسجل والإعدادات وعلامات التبويب المفتوحة|Dấu trang, lịch sử, cài đặt và tab đang mở
+Sync|Đồng bộ|Sincronizar|同步|مزامنة|Đồng bộ
+View sync code|Xem mã đồng bộ|Ver código de sincronización|查看同步码|عرض رمز المزامنة|Xem mã đồng bộ
+The code is copied to the clipboard to paste on another device|Mã được sao chép vào bộ nhớ tạm để dán sang thiết bị khác|El código se copia al portapapeles para pegarlo en otro dispositivo|同步码已复制到剪贴板，可粘贴到其他设备|يُنسخ الرمز إلى الحافظة للصقه في جهاز آخر|Mã được sao chép vào bộ nhớ tạm để dán sang thiết bị khác
+View code|Xem mã|Ver código|查看同步码|عرض الرمز|Xem mã
+Turn off Aura Sync|Tắt Aura Sync|Desactivar Aura Sync|关闭 Aura Sync|إيقاف Aura Sync|Tắt Aura Sync
+Turns off on this device only; server data stays encrypted|Chỉ tắt trên thiết bị này; dữ liệu trên máy chủ vẫn là bản mã|Solo se desactiva en este dispositivo; los datos del servidor siguen cifrados|仅在此设备关闭；服务器数据仍为密文|يُوقف في هذا الجهاز فقط؛ تبقى بيانات الخادم مشفرة|Chỉ tắt trên thiết bị này; dữ liệu trên máy chủ vẫn là bản mã
+Your Aura sync code (copied):|Mã đồng bộ Aura của bạn (đã sao chép):|Tu código de sincronización Aura (copiado):|你的 Aura 同步码（已复制）：|رمز مزامنة Aura الخاص بك (تم نسخه):|Mã đồng bộ Aura của bạn (đã sao chép):
+Keep this code somewhere safe and enter it in Aura on your other device. Anyone with the code can read the synced data; if you lose it, the synced copy cannot be recovered.|Hãy lưu mã này ở nơi an toàn và nhập vào Aura trên thiết bị khác. Ai có mã đều đọc được dữ liệu đồng bộ; mất mã là mất quyền truy cập bản đồng bộ, Aura không khôi phục được.|Guarda este código en un lugar seguro e introdúcelo en Aura en tu otro dispositivo. Quien tenga el código puede leer los datos; si lo pierdes, la copia sincronizada no se puede recuperar.|请将此同步码保存在安全处，并在其他设备的 Aura 中输入。任何持有此码的人都能读取同步数据；丢失后同步副本无法恢复。|احفظ هذا الرمز في مكان آمن وأدخله في Aura على جهازك الآخر. من يملك الرمز يستطيع قراءة البيانات؛ إذا فقدته فلن يمكن استرداد النسخة المزامنة.|Hãy lưu mã này ở nơi an toàn và nhập vào Aura trên thiết bị khác. Ai có mã đều đọc được dữ liệu đồng bộ; mất mã là mất quyền truy cập bản đồng bộ, Aura không khôi phục được.
+Aura Sync is on. Bookmarks, history, settings and open tabs will sync end-to-end encrypted.|Aura Sync đã bật. Dấu trang, lịch sử, cài đặt và tab đang mở sẽ đồng bộ mã hóa đầu cuối.|Aura Sync está activado. Marcadores, historial, ajustes y pestañas se sincronizarán con cifrado de extremo a extremo.|Aura Sync 已开启。书签、历史记录、设置和打开的标签页将端到端加密同步。|تم تفعيل Aura Sync. ستتم مزامنة الإشارات والسجل والإعدادات وعلامات التبويب بتشفير من الطرف إلى الطرف.|Aura Sync đã bật. Dấu trang, lịch sử, cài đặt và tab đang mở sẽ đồng bộ mã hóa đầu cuối.
+A sync code has 32 characters, like XXXX-XXXX-... Please check it again.|Mã đồng bộ gồm 32 ký tự, dạng XXXX-XXXX-... Hãy kiểm tra lại.|Un código de sincronización tiene 32 caracteres, como XXXX-XXXX-... Revísalo de nuevo.|同步码为 32 个字符，形如 XXXX-XXXX-... 请重新检查。|رمز المزامنة مكوّن من 32 حرفًا، مثل XXXX-XXXX-... تحقق منه مجددًا.|Mã đồng bộ gồm 32 ký tự, dạng XXXX-XXXX-... Hãy kiểm tra lại.
+Show notifications|Menampilkan pemberitahuan|Mostrar notificaciones|显示通知|إظهار الإشعارات|Hiển thị thông báo
+Sign in with a Google account|Masuk dengan akun Google|Iniciar sesión con una cuenta de Google|使用 Google 账号登录|تسجيل الدخول بحساب Google|Đăng nhập bằng tài khoản Google
+Control pages it opens for you|Mengendalikan halaman yang dibuka untukmu|Controlar las páginas que abre por ti|控制它为你打开的页面|التحكم في الصفحات التي يفتحها لك|Điều khiển các trang nó mở thay bạn
+Side panel|Panel samping|Panel lateral|侧边栏|اللوحة الجانبية|Bảng bên
+Type to search in {}|Ketik untuk mencari di {}|Escribe para buscar en {}|输入以在 {} 中搜索|اكتب للبحث في {}|Gõ để tìm trong {}
+Site access|Akses situs|Acceso a sitios|网站访问权限|الوصول إلى المواقع|Quyền truy cập trang
+No extensions with keyboard shortcuts yet.|Belum ada ekstensi dengan pintasan papan ketik.|Aún no hay extensiones con atajos de teclado.|还没有带键盘快捷键的扩展程序。|لا توجد إضافات بها اختصارات لوحة مفاتيح بعد.|Chưa có tiện ích nào có phím tắt.
+No sites allowed yet.|Belum ada situs yang diizinkan.|Aún no hay sitios permitidos.|尚未允许任何网站。|لا توجد مواقع مسموح بها بعد.|Chưa cho phép trang nào.
+Unpacked|Belum dikemas|Sin empaquetar|未打包|غير مُحزّمة|Chưa đóng gói
+Unpacked (local folder)|Belum dikemas (folder lokal)|Sin empaquetar (carpeta local)|未打包（本地文件夹）|غير مُحزّمة (مجلد محلي)|Chưa đóng gói (thư mục cục bộ)
+Not set|Belum ditetapkan|Sin asignar|未设置|غير مُعيّن|Chưa gán
+File {} not found.|Berkas {} tidak ditemukan.|No se encontró el archivo {}.|找不到文件 {}。|لم يتم العثور على الملف {}.|Không tìm thấy tệp {}.
+Search extensions|Cari ekstensi|Buscar extensiones|搜索扩展程序|البحث في الإضافات|Tìm tiện ích
+From Chrome Web Store|Dari Chrome Web Store|De Chrome Web Store|来自 Chrome 应用商店|من Chrome Web Store|Từ Chrome Web Store
+Extension packed to {}. The result is a .zip file, not a signed .crx.|Ekstensi dikemas ke {}. Hasilnya berkas .zip, bukan .crx bertanda tangan.|Extensión empaquetada en {}. El resultado es un archivo .zip, no un .crx firmado.|扩展程序已打包到 {}。结果是 .zip 文件，不是带签名的 .crx。|تم حزم الإضافة إلى {}. النتيجة ملف .zip وليست .crx موقّعة.|Đã đóng gói tiện ích vào {}. Kết quả là tệp .zip, không phải .crx có chữ ký.
+This extension has no keyboard shortcuts.|Ekstensi ini tidak punya pintasan papan ketik.|Esta extensión no tiene atajos de teclado.|此扩展程序没有键盘快捷键。|لا تحتوي هذه الإضافة على اختصارات لوحة مفاتيح.|Tiện ích này không có phím tắt.
+That folder does not contain manifest.json.|Folder itu tidak berisi manifest.json.|Esa carpeta no contiene manifest.json.|该文件夹不包含 manifest.json。|لا يحتوي ذلك المجلد على manifest.json.|Thư mục đó không chứa manifest.json.
+Source folder|Folder sumber|Carpeta de origen|源文件夹|مجلد المصدر|Thư mục nguồn
+Only allowed extensions run in this private window.|Hanya ekstensi yang diizinkan yang berjalan di jendela privat ini.|Solo las extensiones permitidas se ejecutan en esta ventana privada.|只有允许的扩展程序会在此隐私窗口中运行。|لا تعمل في هذه النافذة الخاصة إلا الإضافات المسموح بها.|Chỉ tiện ích được phép mới chạy trong cửa sổ riêng tư này.
+Raw permissions|Izin mentah|Permisos sin procesar|原始权限|الأذونات الخام|Quyền thô
+Manage this in a normal window to change these settings.|Kelola di jendela biasa untuk mengubah setelan ini.|Gestiona esto en una ventana normal para cambiar estos ajustes.|请在普通窗口中管理以更改这些设置。|أدر هذا في نافذة عادية لتغيير هذه الإعدادات.|Quản lý ở cửa sổ thường để đổi các cài đặt này.
+Old Manifest V2; some features may not work.|Manifest V2 lama; sebagian fitur mungkin tidak berjalan.|Manifest V2 antiguo; algunas funciones pueden no funcionar.|旧的 Manifest V2；某些功能可能无法使用。|Manifest V2 قديم؛ قد لا تعمل بعض الميزات.|Manifest V2 cũ; một số tính năng có thể không chạy.
+The manifest has no name.|Manifest tidak punya nama.|El manifiesto no tiene nombre.|清单没有名称。|لا يحتوي البيان على اسم.|Manifest không có tên.
+The manifest has no version.|Manifest tidak punya versi.|El manifiesto no tiene versión.|清单没有版本。|لا يحتوي البيان على إصدار.|Manifest không có phiên bản.
+Checking for extension updates. Updates found will apply the next time Aura opens.|Memeriksa pembaruan ekstensi. Pembaruan yang ditemukan berlaku saat Aura dibuka berikutnya.|Comprobando actualizaciones de extensiones. Las actualizaciones encontradas se aplicarán la próxima vez que se abra Aura.|正在检查扩展程序更新。找到的更新将在下次打开 Aura 时生效。|جارٍ التحقق من تحديثات الإضافات. ستُطبّق التحديثات الموجودة في المرة التالية التي يُفتح فيها Aura.|Đang kiểm tra cập nhật tiện ích. Bản cập nhật tìm thấy sẽ áp dụng ở lần mở Aura kế tiếp.
+Packing the extension failed.|Mengemas ekstensi gagal.|No se pudo empaquetar la extensión.|打包扩展程序失败。|فشل حزم الإضافة.|Đóng gói tiện ích thất bại.
+Developer mode|Mode pengembang|Modo de desarrollador|开发者模式|وضع المطوّر|Chế độ nhà phát triển
+Choose extension folder|Pilih folder ekstensi|Elige la carpeta de la extensión|选择扩展程序文件夹|اختر مجلد الإضافة|Chọn thư mục tiện ích
+Choose a folder to pack|Pilih folder untuk dikemas|Elige una carpeta para empaquetar|选择要打包的文件夹|اختر مجلدًا لحزمه|Chọn thư mục để đóng gói
+Shortcuts from all installed extensions|Pintasan dari semua ekstensi yang terpasang|Atajos de todas las extensiones instaladas|所有已安装扩展程序的快捷键|اختصارات جميع الإضافات المثبّتة|Phím tắt của mọi tiện ích đã cài
+Keyboard shortcuts|Pintasan papan ketik|Atajos de teclado|键盘快捷键|اختصارات لوحة المفاتيح|Phím tắt
+Separate with commas. Example: example.com, *.contoh.id|Pisahkan dengan koma. Contoh: example.com, *.contoh.id|Separa con comas. Ejemplo: example.com, *.contoh.id|用逗号分隔。例如：example.com, *.contoh.id|افصل بفواصل. مثال: example.com, *.contoh.id|Ngăn cách bằng dấu phẩy. Ví dụ: example.com, *.contoh.id
+Drag a .crx file onto the Aura window to install it.|Seret berkas .crx ke jendela Aura untuk memasangnya.|Arrastra un archivo .crx a la ventana de Aura para instalarlo.|将 .crx 文件拖到 Aura 窗口即可安装。|اسحب ملف .crx إلى نافذة Aura لتثبيته.|Kéo tệp .crx vào cửa sổ Aura để cài.
+Allowed sites|Situs yang diizinkan|Sitios permitidos|允许的网站|المواقع المسموح بها|Trang được phép
+Press F12 in that tab to open DevTools. The service worker cannot be inspected directly in Aura; its source code opens instead.|Tekan F12 di tab itu untuk membuka DevTools. Service worker tidak bisa diperiksa langsung di Aura; yang dibuka adalah kode sumbernya.|Pulsa F12 en esa pestaña para abrir DevTools. El service worker no se puede inspeccionar directamente en Aura; en su lugar se abre su código fuente.|在该标签页中按 F12 打开 DevTools。Service worker 无法在 Aura 中直接检查；打开的是其源代码。|اضغط F12 في علامة التبويب تلك لفتح DevTools. لا يمكن فحص عامل الخدمة مباشرة في Aura؛ يُفتح كود مصدره بدلًا من ذلك.|Nhấn F12 ở tab đó để mở DevTools. Service worker không kiểm tra trực tiếp được trong Aura; mã nguồn của nó sẽ mở thay thế.
+No store extensions to update.|Tidak ada ekstensi dari toko untuk diperbarui.|No hay extensiones de la tienda para actualizar.|没有可更新的商店扩展程序。|لا توجد إضافات من المتجر لتحديثها.|Không có tiện ích từ cửa hàng để cập nhật.
+{} of {} extensions|{} dari {} ekstensi|{} de {} extensiones|{} / {} 个扩展程序|{} من {} إضافة|{} trong {} tiện ích
+{} errors|{} galat|{} errores|{} 个错误|{} أخطاء|{} lỗi
+All|Semua|Todas|全部|الكل|Tất cả
+Enabled|Aktif|Activadas|已启用|مفعّلة|Đang bật
+Disabled|Nonaktif|Desactivadas|已停用|معطّلة|Đang tắt
+Load unpacked|Muat yang belum dikemas|Cargar sin empaquetar|加载已解压的扩展程序|تحميل غير مُحزّمة|Nạp tiện ích chưa đóng gói
+Pack extension|Kemas ekstensi|Empaquetar extensión|打包扩展程序|حزم الإضافة|Đóng gói tiện ích
+Update now|Perbarui sekarang|Actualizar ahora|立即更新|التحديث الآن|Cập nhật ngay
 Chrome Web Store|Chrome Web Store|Chrome Web Store|Chrome 应用商店|Chrome Web Store|Chrome Web Store
-Tentang ekstensi ini|About this extension|Acerca de esta extensión|关于此扩展程序|حول هذه الإضافة|Giới thiệu tiện ích này
-Halaman pilihan|Options page|Página de opciones|选项页面|صفحة الخيارات|Trang tùy chọn
-Lihat di Chrome Web Store|View in Chrome Web Store|Ver en Chrome Web Store|在 Chrome 应用商店中查看|عرض في Chrome Web Store|Xem trên Chrome Web Store
-Halaman beranda|Homepage|Página principal|主页|الصفحة الرئيسية|Trang chủ
-Izin|Permissions|Permisos|权限|الأذونات|Quyền
-Saat diklik|On click|Al hacer clic|点击时|عند النقر|Khi bấm
-Pada situs tertentu|On specific sites|En sitios específicos|在特定网站上|على مواقع محددة|Trên trang cụ thể
-Pada semua situs|On all sites|En todos los sitios|在所有网站上|على جميع المواقع|Trên mọi trang
-Ubah daftar situs|Edit site list|Editar lista de sitios|编辑网站列表|تعديل قائمة المواقع|Sửa danh sách trang
-Izinkan di jendela privat|Allow in private windows|Permitir en ventanas privadas|允许在隐私窗口中运行|السماح في النوافذ الخاصة|Cho chạy trong cửa sổ riêng tư
-Hanya ekstensi yang diizinkan yang berjalan di jendela privat.|Only allowed extensions run in private windows.|Solo las extensiones permitidas se ejecutan en ventanas privadas.|只有允许的扩展程序会在隐私窗口中运行。|لا تعمل في النوافذ الخاصة إلا الإضافات المسموح بها.|Chỉ tiện ích được phép mới chạy trong cửa sổ riêng tư.
-Izinkan akses ke URL berkas|Allow access to file URLs|Permitir acceso a URL de archivo|允许访问文件网址|السماح بالوصول إلى عناوين URL للملفات|Cho truy cập URL tệp
-Ekstensi bisa membaca berkas file:// di komputer ini.|The extension can read file:// files on this computer.|La extensión puede leer archivos file:// en este equipo.|扩展程序可以读取此电脑上的 file:// 文件。|يمكن للإضافة قراءة ملفات file:// على هذا الكمبيوتر.|Tiện ích có thể đọc tệp file:// trên máy này.
-Semua pintasan papan ketik|All keyboard shortcuts|Todos los atajos de teclado|所有键盘快捷键|جميع اختصارات لوحة المفاتيح|Mọi phím tắt
-Periksa tampilan|Inspect views|Inspeccionar vistas|检查视图|فحص طرق العرض|Kiểm tra giao diện
-Buka halaman ekstensi|Open extension page|Abrir página de la extensión|打开扩展程序页面|فتح صفحة الإضافة|Mở trang tiện ích
+About this extension|Tentang ekstensi ini|Acerca de esta extensión|关于此扩展程序|حول هذه الإضافة|Giới thiệu tiện ích này
+Options page|Halaman pilihan|Página de opciones|选项页面|صفحة الخيارات|Trang tùy chọn
+View in Chrome Web Store|Lihat di Chrome Web Store|Ver en Chrome Web Store|在 Chrome 应用商店中查看|عرض في Chrome Web Store|Xem trên Chrome Web Store
+Homepage|Halaman beranda|Página principal|主页|الصفحة الرئيسية|Trang chủ
+Permissions|Izin|Permisos|权限|الأذونات|Quyền
+On click|Saat diklik|Al hacer clic|点击时|عند النقر|Khi bấm
+On specific sites|Pada situs tertentu|En sitios específicos|在特定网站上|على مواقع محددة|Trên trang cụ thể
+On all sites|Pada semua situs|En todos los sitios|在所有网站上|على جميع المواقع|Trên mọi trang
+Edit site list|Ubah daftar situs|Editar lista de sitios|编辑网站列表|تعديل قائمة المواقع|Sửa danh sách trang
+Allow in private windows|Izinkan di jendela privat|Permitir en ventanas privadas|允许在隐私窗口中运行|السماح في النوافذ الخاصة|Cho chạy trong cửa sổ riêng tư
+Only allowed extensions run in private windows.|Hanya ekstensi yang diizinkan yang berjalan di jendela privat.|Solo las extensiones permitidas se ejecutan en ventanas privadas.|只有允许的扩展程序会在隐私窗口中运行。|لا تعمل في النوافذ الخاصة إلا الإضافات المسموح بها.|Chỉ tiện ích được phép mới chạy trong cửa sổ riêng tư.
+Allow access to file URLs|Izinkan akses ke URL berkas|Permitir acceso a URL de archivo|允许访问文件网址|السماح بالوصول إلى عناوين URL للملفات|Cho truy cập URL tệp
+The extension can read file:// files on this computer.|Ekstensi bisa membaca berkas file:// di komputer ini.|La extensión puede leer archivos file:// en este equipo.|扩展程序可以读取此电脑上的 file:// 文件。|يمكن للإضافة قراءة ملفات file:// على هذا الكمبيوتر.|Tiện ích có thể đọc tệp file:// trên máy này.
+All keyboard shortcuts|Semua pintasan papan ketik|Todos los atajos de teclado|所有键盘快捷键|جميع اختصارات لوحة المفاتيح|Mọi phím tắt
+Inspect views|Periksa tampilan|Inspeccionar vistas|检查视图|فحص طرق العرض|Kiểm tra giao diện
+Open extension page|Buka halaman ekstensi|Abrir página de la extensión|打开扩展程序页面|فتح صفحة الإضافة|Mở trang tiện ích
 Service worker|Service worker|Service worker|Service worker|عامل الخدمة|Service worker
-Setelan akses situs {} berlaku setelah mesin web dinyalakan ulang. Semua tab akan dimuat ulang. Lanjutkan sekarang?|Site access settings for {} apply after the web engine restarts. All tabs will reload. Continue now?|Los ajustes de acceso a sitios de {} se aplican tras reiniciar el motor web. Todas las pestañas se recargarán. ¿Continuar ahora?|{} 的网站访问设置将在网络引擎重启后生效。所有标签页都会重新加载。现在继续吗？|تُطبّق إعدادات الوصول إلى المواقع لـ {} بعد إعادة تشغيل محرك الويب. ستُعاد تحميل جميع علامات التبويب. المتابعة الآن؟|Cài đặt truy cập trang của {} áp dụng sau khi khởi động lại máy web. Mọi tab sẽ tải lại. Tiếp tục ngay?
-{} sudah dimuat ulang. Mesin web perlu dinyalakan ulang supaya versi barunya berjalan. Semua tab akan dimuat ulang. Lanjutkan sekarang?|{} has been reloaded. The web engine needs to restart for the new version to run. All tabs will reload. Continue now?|{} se ha recargado. El motor web debe reiniciarse para que se ejecute la nueva versión. Todas las pestañas se recargarán. ¿Continuar ahora?|{} 已重新加载。网络引擎需要重启才能运行新版本。所有标签页都会重新加载。现在继续吗？|أُعيد تحميل {}. يحتاج محرك الويب إلى إعادة التشغيل ليعمل الإصدار الجديد. ستُعاد تحميل جميع علامات التبويب. المتابعة الآن؟|{} đã nạp lại. Máy web cần khởi động lại để bản mới chạy. Mọi tab sẽ tải lại. Tiếp tục ngay?
-Tidak ada ekstensi yang cocok.|No matching extensions.|No hay extensiones coincidentes.|没有匹配的扩展程序。|لا توجد إضافات مطابقة.|Không có tiện ích nào khớp.
-Perubahan berlaku setelah mesin web dinyalakan ulang.|Changes apply after the web engine restarts.|Los cambios se aplican tras reiniciar el motor web.|更改将在网络引擎重启后生效。|تُطبّق التغييرات بعد إعادة تشغيل محرك الويب.|Thay đổi áp dụng sau khi khởi động lại máy web.
-Bản Microsoft Store được cập nhật qua Store.|The Microsoft Store version updates through the Store.|The Microsoft Store version updates through the Store.|The Microsoft Store version updates through the Store.|The Microsoft Store version updates through the Store.|Bản Microsoft Store được cập nhật qua Store.
-Đang kiểm tra bản mới trên GitHub…|Checking GitHub for a new version…|Checking GitHub for a new version…|Checking GitHub for a new version…|Checking GitHub for a new version…|Đang kiểm tra bản mới trên GitHub…
-Bản này chưa nối nguồn cập nhật.|This build has no update source connected.|This build has no update source connected.|This build has no update source connected.|This build has no update source connected.|Bản này chưa nối nguồn cập nhật.
-Có bản Aura {} mới.|Aura {} is available.|Aura {} is available.|Aura {} is available.|Aura {} is available.|Có bản Aura {} mới.
-Aura {} là bản mới nhất.|Aura {} is the latest version.|Aura {} is the latest version.|Aura {} is the latest version.|Aura {} is the latest version.|Aura {} là bản mới nhất.
-Mở một trang web trước, rồi cài trang đó thành ứng dụng.|Open a website first, then install it as an app.|Open a website first, then install it as an app.|Open a website first, then install it as an app.|Open a website first, then install it as an app.|Mở một trang web trước, rồi cài trang đó thành ứng dụng.
-Cửa sổ riêng tư không cài ứng dụng được.|Private windows cannot install apps.|Private windows cannot install apps.|Private windows cannot install apps.|Private windows cannot install apps.|Cửa sổ riêng tư không cài ứng dụng được.
-Ứng dụng {} đã được cài rồi. Mở trong trang Ứng dụng.|The {} app is already installed. Open it from the Apps page.|The {} app is already installed. Open it from the Apps page.|The {} app is already installed. Open it from the Apps page.|The {} app is already installed. Open it from the Apps page.|Ứng dụng {} đã được cài rồi. Mở trong trang Ứng dụng.
-Đang cài ứng dụng…|Installing app…|Installing app…|Installing app…|Installing app…|Đang cài ứng dụng…
-Đã xóa dữ liệu đã chọn.|Selected data cleared.|Selected data cleared.|Selected data cleared.|Selected data cleared.|Đã xóa dữ liệu đã chọn.
-Đã xuất giao diện ra {}|Theme exported to {}|Theme exported to {}|Theme exported to {}|Theme exported to {}|Đã xuất giao diện ra {}
-Không xuất được giao diện.|Could not export the theme.|Could not export the theme.|Could not export the theme.|Could not export the theme.|Không xuất được giao diện.
-Không đọc được file giao diện.|Could not read the theme file.|Could not read the theme file.|Could not read the theme file.|Could not read the theme file.|Không đọc được file giao diện.
-File giao diện không đúng định dạng Aura.|That file is not an Aura theme.|That file is not an Aura theme.|That file is not an Aura theme.|That file is not an Aura theme.|File giao diện không đúng định dạng Aura.
-Đã nhập giao diện.|Theme imported.|Theme imported.|Theme imported.|Theme imported.|Đã nhập giao diện.
-Đã đặt lại cài đặt về mặc định.|Settings reset to defaults.|Settings reset to defaults.|Settings reset to defaults.|Settings reset to defaults.|Đã đặt lại cài đặt về mặc định.
-Đã dán {} dấu trang.|Pasted {} bookmarks.|Pasted {} bookmarks.|Pasted {} bookmarks.|Pasted {} bookmarks.|Đã dán {} dấu trang.
-Đã sắp xếp theo tên.|Sorted by name.|Sorted by name.|Sorted by name.|Sorted by name.|Đã sắp xếp theo tên.
-Đã thêm dấu trang.|Bookmark added.|Bookmark added.|Bookmark added.|Bookmark added.|Đã thêm dấu trang.
-Trang này đã có trong dấu trang.|This page is already bookmarked.|This page is already bookmarked.|This page is already bookmarked.|This page is already bookmarked.|Trang này đã có trong dấu trang.
-Đã cài ứng dụng {}. Lối tắt ở Desktop và menu Start.|Installed {}. Shortcuts are on the Desktop and Start menu.|Installed {}. Shortcuts are on the Desktop and Start menu.|Installed {}. Shortcuts are on the Desktop and Start menu.|Installed {}. Shortcuts are on the Desktop and Start menu.|Đã cài ứng dụng {}. Lối tắt ở Desktop và menu Start.
-Không cài được ứng dụng.|Could not install the app.|Could not install the app.|Could not install the app.|Could not install the app.|Không cài được ứng dụng.
-Đã gỡ ứng dụng {}.|Removed {}.|Removed {}.|Removed {}.|Removed {}.|Đã gỡ ứng dụng {}.
-Chọn thư mục tải xuống|Choose download folder|Choose download folder|Choose download folder|Choose download folder|Chọn thư mục tải xuống
-Dán|Paste|Paste|Paste|Paste|Dán
-Chuyển sắc Pearl|Pearl gradient|Pearl gradient|Pearl gradient|Pearl gradient|Chuyển sắc Pearl
-Thư mục mới|New folder|New folder|New folder|New folder|Thư mục mới
-Tên thư mục|Folder name|Folder name|Folder name|Folder name|Tên thư mục
-Tạo|Create|Create|Create|Create|Tạo
-Sửa dấu trang|Edit bookmark|Edit bookmark|Edit bookmark|Edit bookmark|Sửa dấu trang
-Thư mục|Folder|Folder|Folder|Folder|Thư mục
-Xóa dữ liệu duyệt web|Clear browsing data|Clear browsing data|Clear browsing data|Clear browsing data|Xóa dữ liệu duyệt web
-Khoảng thời gian|Time range|Time range|Time range|Time range|Khoảng thời gian
-Dữ liệu sẽ xóa|Data to clear|Data to clear|Data to clear|Data to clear|Dữ liệu sẽ xóa
-Cài đặt ứng dụng…|Install app…|Install app…|Install app…|Install app…|Cài đặt ứng dụng…
-Lưu trang để đọc sau|Save page to read later|Save page to read later|Save page to read later|Save page to read later|Lưu trang để đọc sau
-Đánh dấu liên kết|Bookmark link|Bookmark link|Bookmark link|Bookmark link|Đánh dấu liên kết
-Thêm dấu trang|Add bookmark|Add bookmark|Add bookmark|Add bookmark|Thêm dấu trang
-Ngọc trai hồng|Rose pearl|Rose pearl|Rose pearl|Rose pearl|Ngọc trai hồng
-Bạc hà sữa|Milky mint|Milky mint|Milky mint|Milky mint|Bạc hà sữa
-Tím khói|Smoky violet|Smoky violet|Smoky violet|Smoky violet|Tím khói
-Vàng cát|Sand gold|Sand gold|Sand gold|Sand gold|Vàng cát
-Đỏ gạch|Brick red|Brick red|Brick red|Brick red|Đỏ gạch
-Xám ngọc|Jade grey|Jade grey|Jade grey|Jade grey|Xám ngọc
-Giờ qua|Last hour|Last hour|Last hour|Last hour|Giờ qua
-24 giờ qua|Last 24 hours|Last 24 hours|Last 24 hours|Last 24 hours|24 giờ qua
-7 ngày qua|Last 7 days|Last 7 days|Last 7 days|Last 7 days|7 ngày qua
-4 tuần qua|Last 4 weeks|Last 4 weeks|Last 4 weeks|Last 4 weeks|4 tuần qua
-Tất cả|All time|All time|All time|All time|Tất cả
-Lịch sử duyệt web|Browsing history|Browsing history|Browsing history|Browsing history|Lịch sử duyệt web
-Cookie và dữ liệu trang|Cookies and site data|Cookies and site data|Cookies and site data|Cookies and site data|Cookie và dữ liệu trang
-Tệp và hình ảnh trong bộ nhớ đệm|Cached files and images|Cached files and images|Cached files and images|Cached files and images|Tệp và hình ảnh trong bộ nhớ đệm
-Lịch sử tải xuống|Download history|Download history|Download history|Download history|Lịch sử tải xuống
-Mật khẩu đã lưu|Saved passwords|Saved passwords|Saved passwords|Saved passwords|Mật khẩu đã lưu
-Dữ liệu tự điền biểu mẫu|Autofill form data|Autofill form data|Autofill form data|Autofill form data|Dữ liệu tự điền biểu mẫu
-Xóa dữ liệu|Clear data|Clear data|Clear data|Clear data|Xóa dữ liệu
-Vị trí cài đặt|Install location|Install location|Install location|Install location|Vị trí cài đặt
-Tùy chỉnh|Customize|Customize|Customize|Customize|Tùy chỉnh
-Chọn thư mục cài đặt Aura|Choose Aura install folder|Choose Aura install folder|Choose Aura install folder|Choose Aura install folder|Chọn thư mục cài đặt Aura
+Site access settings for {} apply after the web engine restarts. All tabs will reload. Continue now?|Setelan akses situs {} berlaku setelah mesin web dinyalakan ulang. Semua tab akan dimuat ulang. Lanjutkan sekarang?|Los ajustes de acceso a sitios de {} se aplican tras reiniciar el motor web. Todas las pestañas se recargarán. ¿Continuar ahora?|{} 的网站访问设置将在网络引擎重启后生效。所有标签页都会重新加载。现在继续吗？|تُطبّق إعدادات الوصول إلى المواقع لـ {} بعد إعادة تشغيل محرك الويب. ستُعاد تحميل جميع علامات التبويب. المتابعة الآن؟|Cài đặt truy cập trang của {} áp dụng sau khi khởi động lại máy web. Mọi tab sẽ tải lại. Tiếp tục ngay?
+{} has been reloaded. The web engine needs to restart for the new version to run. All tabs will reload. Continue now?|{} sudah dimuat ulang. Mesin web perlu dinyalakan ulang supaya versi barunya berjalan. Semua tab akan dimuat ulang. Lanjutkan sekarang?|{} se ha recargado. El motor web debe reiniciarse para que se ejecute la nueva versión. Todas las pestañas se recargarán. ¿Continuar ahora?|{} 已重新加载。网络引擎需要重启才能运行新版本。所有标签页都会重新加载。现在继续吗？|أُعيد تحميل {}. يحتاج محرك الويب إلى إعادة التشغيل ليعمل الإصدار الجديد. ستُعاد تحميل جميع علامات التبويب. المتابعة الآن؟|{} đã nạp lại. Máy web cần khởi động lại để bản mới chạy. Mọi tab sẽ tải lại. Tiếp tục ngay?
+No matching extensions.|Tidak ada ekstensi yang cocok.|No hay extensiones coincidentes.|没有匹配的扩展程序。|لا توجد إضافات مطابقة.|Không có tiện ích nào khớp.
+Changes apply after the web engine restarts.|Perubahan berlaku setelah mesin web dinyalakan ulang.|Los cambios se aplican tras reiniciar el motor web.|更改将在网络引擎重启后生效。|تُطبّق التغييرات بعد إعادة تشغيل محرك الويب.|Thay đổi áp dụng sau khi khởi động lại máy web.
+The Microsoft Store version updates through the Store.|Bản Microsoft Store được cập nhật qua Store.|The Microsoft Store version updates through the Store.|The Microsoft Store version updates through the Store.|The Microsoft Store version updates through the Store.|Bản Microsoft Store được cập nhật qua Store.
+Checking GitHub for a new version…|Đang kiểm tra bản mới trên GitHub…|Checking GitHub for a new version…|Checking GitHub for a new version…|Checking GitHub for a new version…|Đang kiểm tra bản mới trên GitHub…
+This build has no update source connected.|Bản này chưa nối nguồn cập nhật.|This build has no update source connected.|This build has no update source connected.|This build has no update source connected.|Bản này chưa nối nguồn cập nhật.
+Aura {} is available.|Có bản Aura {} mới.|Aura {} is available.|Aura {} is available.|Aura {} is available.|Có bản Aura {} mới.
+Aura {} is the latest version.|Aura {} là bản mới nhất.|Aura {} is the latest version.|Aura {} is the latest version.|Aura {} is the latest version.|Aura {} là bản mới nhất.
+Open a website first, then install it as an app.|Mở một trang web trước, rồi cài trang đó thành ứng dụng.|Open a website first, then install it as an app.|Open a website first, then install it as an app.|Open a website first, then install it as an app.|Mở một trang web trước, rồi cài trang đó thành ứng dụng.
+Private windows cannot install apps.|Cửa sổ riêng tư không cài ứng dụng được.|Private windows cannot install apps.|Private windows cannot install apps.|Private windows cannot install apps.|Cửa sổ riêng tư không cài ứng dụng được.
+The {} app is already installed. Open it from the Apps page.|Ứng dụng {} đã được cài rồi. Mở trong trang Ứng dụng.|The {} app is already installed. Open it from the Apps page.|The {} app is already installed. Open it from the Apps page.|The {} app is already installed. Open it from the Apps page.|Ứng dụng {} đã được cài rồi. Mở trong trang Ứng dụng.
+Installing app…|Đang cài ứng dụng…|Installing app…|Installing app…|Installing app…|Đang cài ứng dụng…
+Selected data cleared.|Đã xóa dữ liệu đã chọn.|Selected data cleared.|Selected data cleared.|Selected data cleared.|Đã xóa dữ liệu đã chọn.
+Theme exported to {}|Đã xuất giao diện ra {}|Theme exported to {}|Theme exported to {}|Theme exported to {}|Đã xuất giao diện ra {}
+Could not export the theme.|Không xuất được giao diện.|Could not export the theme.|Could not export the theme.|Could not export the theme.|Không xuất được giao diện.
+Could not read the theme file.|Không đọc được file giao diện.|Could not read the theme file.|Could not read the theme file.|Could not read the theme file.|Không đọc được file giao diện.
+That file is not an Aura theme.|File giao diện không đúng định dạng Aura.|That file is not an Aura theme.|That file is not an Aura theme.|That file is not an Aura theme.|File giao diện không đúng định dạng Aura.
+Theme imported.|Đã nhập giao diện.|Theme imported.|Theme imported.|Theme imported.|Đã nhập giao diện.
+Settings reset to defaults.|Đã đặt lại cài đặt về mặc định.|Settings reset to defaults.|Settings reset to defaults.|Settings reset to defaults.|Đã đặt lại cài đặt về mặc định.
+Pasted {} bookmarks.|Đã dán {} dấu trang.|Pasted {} bookmarks.|Pasted {} bookmarks.|Pasted {} bookmarks.|Đã dán {} dấu trang.
+Sorted by name.|Đã sắp xếp theo tên.|Sorted by name.|Sorted by name.|Sorted by name.|Đã sắp xếp theo tên.
+Bookmark added.|Đã thêm dấu trang.|Bookmark added.|Bookmark added.|Bookmark added.|Đã thêm dấu trang.
+This page is already bookmarked.|Trang này đã có trong dấu trang.|This page is already bookmarked.|This page is already bookmarked.|This page is already bookmarked.|Trang này đã có trong dấu trang.
+Installed {}. Shortcuts are on the Desktop and Start menu.|Đã cài ứng dụng {}. Lối tắt ở Desktop và menu Start.|Installed {}. Shortcuts are on the Desktop and Start menu.|Installed {}. Shortcuts are on the Desktop and Start menu.|Installed {}. Shortcuts are on the Desktop and Start menu.|Đã cài ứng dụng {}. Lối tắt ở Desktop và menu Start.
+Could not install the app.|Không cài được ứng dụng.|Could not install the app.|Could not install the app.|Could not install the app.|Không cài được ứng dụng.
+Removed {}.|Đã gỡ ứng dụng {}.|Removed {}.|Removed {}.|Removed {}.|Đã gỡ ứng dụng {}.
+Choose download folder|Chọn thư mục tải xuống|Choose download folder|Choose download folder|Choose download folder|Chọn thư mục tải xuống
+Paste|Dán|Paste|Paste|Paste|Dán
+Pearl gradient|Chuyển sắc Pearl|Pearl gradient|Pearl gradient|Pearl gradient|Chuyển sắc Pearl
+Edit bookmark|Sửa dấu trang|Edit bookmark|Edit bookmark|Edit bookmark|Sửa dấu trang
+Clear browsing data|Xóa dữ liệu duyệt web|Clear browsing data|Clear browsing data|Clear browsing data|Xóa dữ liệu duyệt web
+Time range|Khoảng thời gian|Time range|Time range|Time range|Khoảng thời gian
+Data to clear|Dữ liệu sẽ xóa|Data to clear|Data to clear|Data to clear|Dữ liệu sẽ xóa
+Install app…|Cài đặt ứng dụng…|Install app…|Install app…|Install app…|Cài đặt ứng dụng…
+Save page to read later|Lưu trang để đọc sau|Save page to read later|Save page to read later|Save page to read later|Lưu trang để đọc sau
+Bookmark link|Đánh dấu liên kết|Bookmark link|Bookmark link|Bookmark link|Đánh dấu liên kết
+Rose pearl|Ngọc trai hồng|Rose pearl|Rose pearl|Rose pearl|Ngọc trai hồng
+Milky mint|Bạc hà sữa|Milky mint|Milky mint|Milky mint|Bạc hà sữa
+Smoky violet|Tím khói|Smoky violet|Smoky violet|Smoky violet|Tím khói
+Sand gold|Vàng cát|Sand gold|Sand gold|Sand gold|Vàng cát
+Brick red|Đỏ gạch|Brick red|Brick red|Brick red|Đỏ gạch
+Jade grey|Xám ngọc|Jade grey|Jade grey|Jade grey|Xám ngọc
+Last hour|Giờ qua|Last hour|Last hour|Last hour|Giờ qua
+Last 24 hours|24 giờ qua|Last 24 hours|Last 24 hours|Last 24 hours|24 giờ qua
+Last 7 days|7 ngày qua|Last 7 days|Last 7 days|Last 7 days|7 ngày qua
+Last 4 weeks|4 tuần qua|Last 4 weeks|Last 4 weeks|Last 4 weeks|4 tuần qua
+All time|Tất cả|All time|All time|All time|Tất cả
+Browsing history|Lịch sử duyệt web|Browsing history|Browsing history|Browsing history|Lịch sử duyệt web
+Cookies and site data|Cookie và dữ liệu trang|Cookies and site data|Cookies and site data|Cookies and site data|Cookie và dữ liệu trang
+Cached files and images|Tệp và hình ảnh trong bộ nhớ đệm|Cached files and images|Cached files and images|Cached files and images|Tệp và hình ảnh trong bộ nhớ đệm
+Download history|Lịch sử tải xuống|Download history|Download history|Download history|Lịch sử tải xuống
+Saved passwords|Mật khẩu đã lưu|Saved passwords|Saved passwords|Saved passwords|Mật khẩu đã lưu
+Autofill form data|Dữ liệu tự điền biểu mẫu|Autofill form data|Autofill form data|Autofill form data|Dữ liệu tự điền biểu mẫu
+Install location|Vị trí cài đặt|Install location|Install location|Install location|Vị trí cài đặt
+Customize|Tùy chỉnh|Customize|Customize|Customize|Tùy chỉnh
+Choose Aura install folder|Chọn thư mục cài đặt Aura|Choose Aura install folder|Choose Aura install folder|Choose Aura install folder|Chọn thư mục cài đặt Aura

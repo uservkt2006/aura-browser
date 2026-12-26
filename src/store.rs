@@ -1,4 +1,4 @@
-//! Data tersimpan (pengaturan, bookmark, riwayat, sesi), pengurai alamat, dan daftar blokir.
+//! Dữ liệu đã lưu (cài đặt, dấu trang, lịch sử, phiên), bộ phân tích địa chỉ và danh sách chặn.
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -13,9 +13,9 @@ pub const ENGINES: [(&str, &str); 5] = [
     ("Ecosia", "https://www.ecosia.org/search?q="),
 ];
 
-/// Pintasan tìm kiếm kiểu Brave: gõ `@youtube từ khóa` hoặc `!yt từ khóa` ở thanh địa chỉ.
+/// Phím tắt tìm kiếm kiểu Brave: gõ `@youtube từ khóa` hoặc `!yt từ khóa` ở thanh địa chỉ.
 /// Mỗi dòng: (từ khóa, tên hiển thị, mẫu URL chứa `{}`, trang chủ khi không có từ khóa).
-/// Thêm dòng mới vào bảng này là có thêm pintasan, cả dạng `@` lẫn `!`.
+/// Thêm dòng mới vào bảng này là có thêm phím tắt, cả dạng `@` lẫn `!`.
 pub const SHORTCUTS: &[(&str, &str, &str, &str)] = &[
     ("youtube", "YouTube", "https://www.youtube.com/results?search_query={}", "https://www.youtube.com"),
     ("yt", "YouTube", "https://www.youtube.com/results?search_query={}", "https://www.youtube.com"),
@@ -39,7 +39,7 @@ pub const SHORTCUTS: &[(&str, &str, &str, &str)] = &[
     ("tin", "Google Tin tức", "https://news.google.com/search?q={}&hl=vi", "https://news.google.com"),
 ];
 
-/// Nhận diện pintasan ở đầu ketikan: `@youtube nhạc` / `!yt nhạc`.
+/// Nhận diện phím tắt ở đầu nội dung gõ: `@youtube nhạc` / `!yt nhạc`.
 /// Trả về (tên máy tìm, từ khóa còn lại, URL đích). Từ khóa lạ thì None.
 pub fn parse_shortcut(input: &str) -> Option<(&'static str, String, String)> {
     let text = input.trim();
@@ -62,47 +62,47 @@ pub fn parse_shortcut(input: &str) -> Option<(&'static str, String, String)> {
 pub struct Settings {
     pub engine: usize,
     pub adblock: bool,
-    /// Detik sebelum tab yang tidak aktif ditidurkan.
+    /// Số giây trước khi tab không hoạt động bị đưa vào trạng thái ngủ.
     pub sleep_secs: u64,
-    /// Menit sebelum tab tidur dilepas total dari memori. 0 = tidak pernah.
+    /// Số phút trước khi tab đang ngủ bị giải phóng hoàn toàn khỏi bộ nhớ. 0 = không bao giờ.
     pub discard_min: u64,
     pub restore: bool,
     pub bookmark_bar: bool,
-    /// Bar bookmark hanya tampil di halaman awal.
+    /// Thanh dấu trang chỉ hiện ở trang đầu.
     pub bar_home: bool,
-    /// "tema:N" atau "file:nama-berkas" di folder data.
+    /// "theme:N" hoặc "file:tên-tệp" trong thư mục dữ liệu.
     pub wallpaper: String,
     pub accent: usize,
-    /// 0 = ikut Windows, 1 = gelap, 2 = terang.
+    /// 0 = theo Windows, 1 = tối, 2 = sáng.
     pub mode: u8,
-    /// Wallpaper Kawah mengikuti memori dan jam.
+    /// Hình nền Kawah theo bộ nhớ và giờ.
     pub live_wall: bool,
-    /// MB; di atas ini tab lain langsung ditidurkan. 0 = tanpa batas.
+    /// MB; trên mức này các tab khác lập tức bị đưa vào trạng thái ngủ. 0 = không giới hạn.
     pub mem_limit: u64,
-    /// Menit sampai Tab Bara hangus.
+    /// Số phút đến khi Tab Bara hết hạn.
     pub burn_min: u64,
-    /// Urutan di `lang::LANGS`; 0 = Inggris.
+    /// Thứ tự trong `lang::LANGS`; 0 = tiếng Anh.
     pub lang: usize,
-    /// Urutan di `ui::DNS`, dan alamat DoH ketikan sendiri.
+    /// Thứ tự trong `ui::DNS` và địa chỉ DoH tự gõ.
     pub dns: usize,
     pub dns_own: String,
-    /// Tanya GitHub apakah ada versi baru.
+    /// Hỏi GitHub xem có phiên bản mới không.
     pub updates: bool,
-    /// Sambutan pertama kali sudah dilewati.
+    /// Đã bỏ qua màn chào lần đầu.
     pub welcomed: bool,
-    /// Tab berjajar ke bawah di sisi kiri.
+    /// Tab xếp dọc xuống ở phía trái.
     pub side_tabs: bool,
-    /// Tab vertikal hanya ikon, dan melebar saat disentuh kursor.
+    /// Tab dọc chỉ hiện biểu tượng và mở rộng khi con trỏ chạm vào.
     pub side_slim: bool,
-    /// Bahasa tujuan terjemahan; kosong = ikut bahasa antarmuka.
+    /// Ngôn ngữ đích khi dịch; trống = theo ngôn ngữ giao diện.
     pub tr_lang: String,
-    /// Tombol terjemahan muncul saat memilih teks di halaman.
+    /// Nút dịch hiện khi chọn văn bản trên trang.
     pub tr_quick: bool,
-    /// Cache web tidak ditulis ke disk, supaya penulisan ke SSD berkurang.
+    /// Bộ nhớ đệm web không ghi xuống đĩa, để giảm ghi lên SSD.
     pub ram_cache: bool,
-    /// Salin bookmark, riwayat, dan pengaturan ke Google Drive pengguna. Mati kecuali dinyalakan.
+    /// Sao chép dấu trang, lịch sử và cài đặt lên Google Drive của người dùng. Tắt trừ khi được bật.
     pub drive_sync: bool,
-    /// Proxy khusus profil ini: 0 = mati, 1 = HTTP, 2 = SOCKS5.
+    /// Proxy riêng cho hồ sơ này: 0 = tắt, 1 = HTTP, 2 = SOCKS5.
     pub proxy_mode: u8,
     pub proxy_host: String,
     pub proxy_port: u16,
@@ -233,6 +233,19 @@ pub struct Settings {
     /// Chạy nền ở khay hệ thống khi đóng cửa sổ.
     #[serde(default)]
     pub bg_mode: bool,
+    /// Tự cập nhật bộ lọc quảng cáo mỗi tuần (1.4.0: tắt được, xem trang
+    /// Quyền riêng tư aura://privacy để biết Aura liên lạc máy chủ nào).
+    #[serde(default = "default_true")]
+    pub filter_update: bool,
+    /// Tự lấy logo (favicon) cho dấu trang từ chính trang web đó.
+    #[serde(default = "default_true")]
+    pub favicon_fetch: bool,
+    /// Cử chỉ chuột: giữ chuột phải kéo để quay lại/tiến/tải lại/đóng tab.
+    #[serde(default = "default_true")]
+    pub mouse_gestures: bool,
+    /// Kéo thả siêu tốc: kéo liên kết/ảnh/chữ thả ra vùng trống mở tab mới.
+    #[serde(default = "default_true")]
+    pub super_drag: bool,
 }
 
 /// Ghi đè Shields cho một trang; None = theo cài đặt chung.
@@ -261,7 +274,7 @@ fn default_day_end() -> u8 { 18 }
 fn default_zoom() -> f64 { 1.0 }
 
 impl Settings {
-    /// Alamat proxy untuk `--proxy-server`, tanpa kredensial. Kosong bila mati/belum lengkap.
+    /// Địa chỉ proxy cho `--proxy-server`, không kèm thông tin xác thực. Trống khi tắt/chưa đầy đủ.
     pub fn proxy_url(&self) -> String {
         let scheme = match self.proxy_mode {
             1 => "http",
@@ -282,11 +295,11 @@ impl Default for Settings {
             engine: 0,
             adblock: true,
             sleep_secs: 30,
-            discard_min: 0,
+            discard_min: 15,
             restore: true,
             bookmark_bar: true,
             bar_home: false,
-            wallpaper: "tema:0".into(),
+            wallpaper: "theme:0".into(),
             accent: 0,
             mode: 0,
             live_wall: true,
@@ -354,6 +367,10 @@ impl Default for Settings {
             page_zoom: 1.0,
             hw_accel: true,
             bg_mode: false,
+            filter_update: true,
+            favicon_fetch: true,
+            mouse_gestures: true,
+            super_drag: true,
         }
     }
 }
@@ -363,7 +380,7 @@ impl Default for Settings {
 pub struct Bookmark {
     pub url: String,
     pub title: String,
-    /// Nama folder, kosong bila di luar folder. Folder ada selama masih berisi.
+    /// Tên thư mục, trống khi ở ngoài thư mục. Thư mục tồn tại chừng nào còn chứa mục.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub folder: String,
 }
@@ -375,7 +392,7 @@ pub struct Visit {
     pub time: u64,
 }
 
-/// Satu tab yang disimpan untuk sesi: alamat, judul, dan apakah disematkan atau ikut grup warna.
+/// Một tab được lưu cho phiên: địa chỉ, tiêu đề và việc nó được ghim hay thuộc nhóm màu.
 #[derive(Clone, Serialize, Deserialize)]
 pub struct SavedTab {
     pub url: String,
@@ -386,7 +403,7 @@ pub struct SavedTab {
     pub group: u8,
 }
 
-/// Grup tab: warna (1..=6), nama, dan apakah sedang dilipat.
+/// Nhóm tab: màu (1..=6), tên và việc nó đang được thu gọn hay không.
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Group {
     pub color: u8,
@@ -490,11 +507,11 @@ pub fn reading_merge(remote: Vec<ReadingItem>, local: &[ReadingItem]) -> Vec<Rea
     out
 }
 
-/// Letak jendela terakhir: kiri, atas, kanan, bawah, dan apakah diperbesar.
+/// Vị trí cửa sổ lần cuối: trái, trên, phải, dưới và việc nó có được phóng to hay không.
 #[derive(Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct Place(pub i32, pub i32, pub i32, pub i32, pub bool);
 
-/// Nama keluarga paket bila Aura dipasang dari Microsoft Store (MSIX), selain itu None.
+/// Tên họ gói khi Aura được cài từ Microsoft Store (MSIX), ngoài ra là None.
 pub fn package() -> Option<String> {
     let (mut b, mut n) = ([0u16; 128], 128u32);
     let r = unsafe {
@@ -503,17 +520,17 @@ pub fn package() -> Option<String> {
     (r.0 == 0 && n > 1).then(|| String::from_utf16_lossy(&b[..n as usize - 1]))
 }
 
-/// Folder data pangkal (profil "Utama"). Profil bernama bersarang di bawah `profiles/`.
+/// Thư mục dữ liệu gốc (hồ sơ "Main"). Các hồ sơ có tên lồng dưới `profiles/`.
 fn base_dir() -> PathBuf {
     if let Some(d) = std::env::var_os("AURA_DATA").or_else(|| std::env::var_os("MADIFY_DATA")) {
         return d.into();
     }
     let local = PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_else(|| ".".into()));
-    // Paket Store: LocalState tidak dialihkan Windows, jadi Aura dan WebView2 melihat berkas yang sama.
+    // Gói Store: LocalState không bị Windows chuyển hướng, nên Aura và WebView2 thấy cùng một tệp.
     if let Some(p) = package() {
         return local.join("Packages").join(p).join("LocalState");
     }
-    // Mode portabel: folder "data" di samping aura.exe.
+    // Chế độ portable: thư mục "data" bên cạnh aura.exe.
     if let Some(d) = std::env::current_exe().ok().and_then(|e| Some(e.parent()?.join("data"))) {
         if d.is_dir() {
             return d;
@@ -528,7 +545,7 @@ fn base_dir() -> PathBuf {
     dir
 }
 
-/// Buang karakter yang tak aman dari nama profil (cegah lompat folder, batasi panjang).
+/// Loại bỏ ký tự không an toàn khỏi tên hồ sơ (ngăn nhảy thư mục, giới hạn độ dài).
 pub fn clean_profile(name: &str) -> String {
     name.chars()
         .filter(|c| c.is_alphanumeric() || matches!(c, ' ' | '-' | '_'))
@@ -538,14 +555,14 @@ pub fn clean_profile(name: &str) -> String {
         .to_string()
 }
 
-/// Folder data untuk sebuah profil. `None`, kosong, atau "default" berarti profil Utama (pangkal).
+/// Thư mục dữ liệu cho một hồ sơ. `None`, trống hoặc "default" nghĩa là hồ sơ Utama (gốc).
 pub fn data_dir_for(profile: Option<&str>) -> PathBuf {
     let base = base_dir();
     if let Some(name) = profile {
         let clean = clean_profile(name);
         if !clean.is_empty() && clean != "default" {
-            // Windows tidak membedakan huruf besar-kecil: "kerja" dan "Kerja" adalah folder yang sama,
-            // jadi pakai ejaan yang sudah ada supaya datanya tidak dibuka dua proses sekaligus.
+            // Windows không phân biệt chữ hoa-thường: "kerja" và "Kerja" là cùng một thư mục,
+            // nên dùng cách viết đã có sẵn để dữ liệu của nó không bị hai tiến trình mở cùng lúc.
             let known = profiles().into_iter().find(|p| p.to_lowercase() == clean.to_lowercase());
             return base.join("profiles").join(known.unwrap_or(clean));
         }
@@ -553,7 +570,7 @@ pub fn data_dir_for(profile: Option<&str>) -> PathBuf {
     base
 }
 
-/// Daftar nama profil bernama yang sudah ada (selain Utama), urut abjad.
+/// Danh sách tên các hồ sơ có tên đã tồn tại (ngoài Utama), xếp theo bảng chữ cái.
 pub fn profiles() -> Vec<String> {
     let mut v: Vec<String> = std::fs::read_dir(base_dir().join("profiles"))
         .into_iter()
@@ -566,30 +583,72 @@ pub fn profiles() -> Vec<String> {
     v
 }
 
-pub fn load<T: DeserializeOwned>(dir: &Path, name: &str) -> Option<T> {
+/// Tên tệp dữ liệu cũ (trước 1.4.0) cho từng tên mới: đọc được cả hai,
+/// ghi luôn theo tên mới rồi xóa tên cũ. Thư mục máy web và thư mục tiện
+/// ích giữ nguyên tên cũ vì chứa dữ liệu đăng nhập/tiện ích đã cài.
+pub fn legacy_name(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "settings.json" => "pengaturan.json",
+        "history.json" => "riwayat.json",
+        "session.json" => "sesi.json",
+        "downloads.json" => "unduhan.json",
+        "window.json" => "jendela.json",
+        "engine-settings.json" => "setelan-mesin.json",
+        "extensions.json" => "ekstensi.json",
+        "extension-menus.json" => "ekstensi-menu.json",
+        "account.json" => "akun.json",
+        "account-photo" => "akun-foto",
+        "account-token" => "akun-token",
+        "reading-list.json" => "doc-sau.json",
+        "vault.json" => "mat-khau.json",
+        "other-device-tabs.json" => "tabs-thiet-bi-khac.json",
+        "bookmarks.json" => "bookmark.json",
+        _ => return None,
+    })
+}
+
+/// Đường dẫn tệp dữ liệu: ưu tiên tên mới, chưa có thì dùng tên cũ.
+pub fn data_path(dir: &Path, name: &str) -> PathBuf {
     let path = dir.join(name);
+    if path.exists() {
+        return path;
+    }
+    match legacy_name(name) {
+        Some(old) if dir.join(old).exists() => dir.join(old),
+        _ => path,
+    }
+}
+
+pub fn load<T: DeserializeOwned>(dir: &Path, name: &str) -> Option<T> {
+    let path = data_path(dir, name);
     let raw = std::fs::read(&path).ok()?;
     match serde_json::from_slice(&raw) {
         Ok(v) => Some(v),
         Err(_) => {
-            // Jangan sampai berkas rusak tertimpa diam-diam: simpan salinannya.
-            let _ = std::fs::rename(&path, dir.join(format!("{name}.rusak")));
+            // Đừng để tệp hỏng bị ghi đè lặng lẽ: lưu một bản sao của nó.
+            let _ = std::fs::rename(&path, dir.join(format!("{name}.corrupt")));
             None
         }
     }
 }
 
-/// Tulis ke berkas sementara lalu ganti, supaya data lama aman bila gagal di tengah jalan.
+/// Ghi vào tệp tạm rồi thay thế, để dữ liệu cũ an toàn nếu thất bại giữa chừng.
 pub fn save<T: Serialize + ?Sized>(dir: &Path, name: &str, value: &T) -> bool {
     let tmp = dir.join(format!("{name}.tmp"));
-    serde_json::to_vec(value)
+    let done = serde_json::to_vec(value)
         .ok()
         .and_then(|raw| std::fs::write(&tmp, raw).ok())
         .and_then(|_| std::fs::rename(&tmp, dir.join(name)).ok())
-        .is_some()
+        .is_some();
+    if done {
+        if let Some(old) = legacy_name(name) {
+            let _ = std::fs::remove_file(dir.join(old));
+        }
+    }
+    done
 }
 
-/// Enkripsi data dengan DPAPI (hanya akun Windows yang sama bisa membukanya). Untuk refresh token Google.
+/// Mã hóa dữ liệu bằng DPAPI (chỉ cùng tài khoản Windows mới mở được). Dùng cho refresh token Google.
 pub fn protect(data: &[u8]) -> Option<Vec<u8>> {
     use windows::Win32::Foundation::{LocalFree, HLOCAL};
     use windows::Win32::Security::Cryptography::{CryptProtectData, CRYPTPROTECT_UI_FORBIDDEN, CRYPT_INTEGER_BLOB};
@@ -604,7 +663,7 @@ pub fn protect(data: &[u8]) -> Option<Vec<u8>> {
     }
 }
 
-/// Buka data yang dienkripsi `protect`.
+/// Mở dữ liệu đã được mã hóa bằng `protect`.
 pub fn unprotect(data: &[u8]) -> Option<Vec<u8>> {
     use windows::Win32::Foundation::{LocalFree, HLOCAL};
     use windows::Win32::Security::Cryptography::{CryptUnprotectData, CRYPTPROTECT_UI_FORBIDDEN, CRYPT_INTEGER_BLOB};
@@ -635,7 +694,7 @@ fn encode_query(s: &str) -> String {
     out
 }
 
-/// Ubah ketikan pengguna menjadi URL, atau pencarian bila bukan alamat.
+/// Biến nội dung người dùng gõ thành URL, hoặc tìm kiếm nếu không phải địa chỉ.
 pub fn resolve(input: &str, engine: usize) -> String {
     let text = input.trim();
     let lower = text.to_ascii_lowercase();
@@ -708,7 +767,7 @@ pub fn host_of(url: &str) -> &str {
     host.split(':').next().unwrap_or("")
 }
 
-/// Domain iklan dan pelacak pihak ketiga. Memblokirnya menghemat memori dan kuota.
+/// Tên miền quảng cáo và trình theo dõi bên thứ ba. Chặn chúng giúp tiết kiệm bộ nhớ và dung lượng.
 pub const BLOCKED: &[&str] = &[
     "doubleclick.net", "googlesyndication.com", "googleadservices.com", "google-analytics.com",
     "adservice.google.com", "amazon-adsystem.com", "adnxs.com", "adsrvr.org", "criteo.com",
@@ -723,7 +782,7 @@ pub const BLOCKED: &[&str] = &[
     "mixpanel.com", "segment.io", "segment.com", "heapanalytics.com", "kissmetrics.com", "ads-twitter.com",
     "static.ads-twitter.com", "analytics.tiktok.com", "ads.tiktok.com", "pixel.spotify.com",
     "adeventtracker.spotify.com", "analytics.spotify.com", "ads.yahoo.com", "advertising.com",
-    // Bursa dan jaringan iklan tambahan (cakupan lebih luas, gaya Brave).
+    // Sàn giao dịch và mạng quảng cáo bổ sung (phạm vi rộng hơn, kiểu Brave).
     "2mdn.net", "indexww.com", "contextweb.com", "lijit.com", "sonobi.com", "spotxchange.com",
     "spotx.tv", "adsafeprotected.com", "adsymptotic.com", "agkn.com", "rlcdn.com", "crwdcntrl.net",
     "everesttech.net", "gumgum.com", "districtm.io", "sharethrough.com", "yieldlab.net",
@@ -731,15 +790,15 @@ pub const BLOCKED: &[&str] = &[
     "vidazoo.com", "aniview.com", "primis.tech", "smaato.net", "inmobi.com", "applovin.com",
     "vungle.com", "chartboost.com", "mopub.com", "tapad.com", "liadm.com", "id5-sync.com",
     "pubnative.net", "adkernel.com", "smartclip.net", "adtelligent.com", "yieldmo.com",
-    // Pelacak / analitik tambahan.
+    // Trình theo dõi / phân tích bổ sung.
     "clarity.ms", "mc.yandex.ru", "matomo.cloud", "stats.wp.com", "quantcast.com",
     "cxense.com", "permutive.com", "tynt.com", "parsely.com", "nr-data.net", "bugsnag.com",
-    // Popunder / iklan agresif.
+    // Popunder / quảng cáo hung hăng.
     "juicyads.com", "trafficjunky.com", "hilltopads.net", "clickadu.com", "a-mo.net",
     "admaven.com", "mgid.net", "revcontent.net",
 ];
 
-/// Berkas logo situs yang disimpan (favicon), supaya bookmark tetap berlogo setelah dibuka ulang.
+/// Tệp logo trang web đã lưu (favicon), để dấu trang vẫn có logo sau khi mở lại.
 pub fn icon_file(dir: &Path, host: &str) -> PathBuf {
     let folder = dir.join("ikon");
     let _ = std::fs::create_dir_all(&folder);
@@ -752,7 +811,7 @@ pub fn is_blocked(url: &str) -> bool {
     BLOCKED.iter().any(|d| host == *d || host.strip_suffix(d).is_some_and(|p| p.ends_with('.')))
 }
 
-/// Satu baris di daftar bookmark. Angkanya nomor bookmark; untuk folder, bookmark pertama di dalamnya.
+/// Một dòng trong danh sách dấu trang. Con số là số thứ tự dấu trang; với thư mục, là dấu trang đầu tiên bên trong.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Entry {
     Up,
@@ -771,7 +830,7 @@ pub fn folder_placeholder(folder: &str) -> Bookmark {
     Bookmark { url: format!("aura://folder/{folder}"), title: String::new(), folder: folder.to_string() }
 }
 
-/// Isi folder `dir`, atau tingkat teratas bila kosong: folder muncul di tempat bookmark pertamanya.
+/// Nội dung thư mục `dir`, hoặc cấp cao nhất nếu trống: thư mục xuất hiện tại vị trí dấu trang đầu tiên của nó.
 pub fn entries(marks: &[Bookmark], dir: &str) -> Vec<Entry> {
     let mut out = Vec::new();
     if !dir.is_empty() {
@@ -828,7 +887,7 @@ pub fn sort_marks(marks: &mut Vec<Bookmark>, dir: &str) {
     *marks = groups.into_iter().flat_map(|(_, v)| v).collect();
 }
 
-/// Pindahkan bookmark ke akhir folder `to`, tanpa menggeser letak foldernya. Kosong: keluar dari folder.
+/// Di chuyển dấu trang tới cuối thư mục `to`, không dịch chuyển vị trí thư mục. Trống: ra khỏi thư mục.
 pub fn move_mark(marks: &mut Vec<Bookmark>, i: usize, to: String) {
     let mut m = marks.remove(i);
     let near = if to.is_empty() { &m.folder } else { &to };
@@ -868,7 +927,7 @@ pub fn fold(s: &str) -> String {
     out
 }
 
-/// Một dòng gợi ý ở thanh địa chỉ. `kind`: 0 = hành động (tìm kiếm/mở thẳng/pintasan),
+/// Một dòng gợi ý ở thanh địa chỉ. `kind`: 0 = hành động (tìm kiếm/mở thẳng/phím tắt),
 /// 1 = bookmark, 2 = lịch sử, 3 = tab đang mở, 4 = gợi ý Google trực tuyến.
 /// `fill` là chữ đặt vào ô địa chỉ khi chọn dòng.
 #[derive(Clone, Debug, PartialEq)]
@@ -989,7 +1048,7 @@ pub fn https_upgrade_url(url: &str) -> Option<String> {
 }
 
 /// Tự hoàn thành domain khi đang gõ dở: "face" -> "facebook.com" nếu lịch sử/bookmark có.
-/// Chỉ khi ketikan là một cụm không khoảng trắng, trông như đầu domain.
+/// Chỉ khi nội dung gõ là một cụm không khoảng trắng, trông như đầu tên miền.
 pub fn complete_host(q: &str, marks: &[Bookmark], history: &[Visit]) -> Option<String> {
     let q = q.trim().to_ascii_lowercase();
     if q.len() < 2
@@ -1047,9 +1106,9 @@ pub fn clean_link(url: &str) -> String {
     out
 }
 
-/// Urai alamat proxy ketikan pengguna: `host:port`, `host:port:user:pass`,
-/// `http://user:pass@host:port`, `socks5://host:port`, atau `off`.
-/// Mengembalikan (mode, host, port, user, pass); mode 0 = mati.
+/// Phân tích địa chỉ proxy người dùng gõ: `host:port`, `host:port:user:pass`,
+/// `http://user:pass@host:port`, `socks5://host:port`, hoặc `off`.
+/// Trả về (mode, host, port, user, pass); mode 0 = tắt.
 pub fn parse_proxy(t: &str) -> Option<(u8, String, u16, String, String)> {
     let t = t.trim();
     if t.is_empty() || t.eq_ignore_ascii_case("off") || t.eq_ignore_ascii_case("mati") {
@@ -1067,7 +1126,7 @@ pub fn parse_proxy(t: &str) -> Option<(u8, String, u16, String, String)> {
         (1, t)
     };
     let rest = rest.trim_end_matches('/');
-    // Bentuk URL: [user:pass@]host:port. Bentuk polos: host:port[:user:pass].
+    // Dạng URL: [user:pass@]host:port. Dạng thuần: host:port[:user:pass].
     let (user, pass, hostport) = match rest.rsplit_once('@') {
         Some((cred, hp)) => {
             let (u, p) = cred.split_once(':').unwrap_or((cred, ""));
@@ -1090,7 +1149,7 @@ pub fn parse_proxy(t: &str) -> Option<(u8, String, u16, String, String)> {
     (host_ok && port > 0).then(|| (mode, host.to_string(), port, user, pass))
 }
 
-/// Rapikan alamat server DoH. "1.1.1.1" atau nama server saja dilengkapi menjadi alamat penuh.
+/// Chuẩn hóa địa chỉ máy chủ DoH. "1.1.1.1" hoặc chỉ tên máy chủ sẽ được bổ sung thành địa chỉ đầy đủ.
 pub fn doh_url(t: &str) -> Option<String> {
     let t = t.trim().trim_end_matches('/');
     let rest = t.strip_prefix("https://").unwrap_or(t);
@@ -1117,7 +1176,7 @@ mod tests {
         assert_eq!(entries(&l, ""), [Entry::Folder(0, 2), Entry::Folder(1, 2), Entry::Mark(4)]);
         move_mark(&mut l, 0, String::new());
         assert_eq!(l.iter().map(|b| b.url.as_str()).collect::<String>(), "31425");
-        // Berkas dari versi lama tanpa folder tetap terbaca, dan yang tanpa folder ditulis seperti dulu.
+        // Tệp từ phiên bản cũ không có thư mục vẫn đọc được, và tệp không có thư mục được ghi như trước.
         let old: Bookmark = serde_json::from_str(r#"{"url":"u","title":"t"}"#).unwrap();
         assert!(old.folder.is_empty() && !serde_json::to_string(&old).unwrap().contains("folder"));
     }
@@ -1134,7 +1193,7 @@ mod tests {
     }
 
     #[test]
-    fn alamat_proxy() {
+    fn proxy_address() {
         assert_eq!(parse_proxy("off").unwrap().0, 0);
         assert_eq!(parse_proxy("1.2.3.4:8080").unwrap(), (1, "1.2.3.4".into(), 8080, "".into(), "".into()));
         assert_eq!(
@@ -1155,7 +1214,7 @@ mod tests {
     }
 
     #[test]
-    fn alamat_dns() {
+    fn dns_address() {
         assert_eq!(doh_url(" 1.1.1.1 ").as_deref(), Some("https://1.1.1.1/dns-query"));
         assert_eq!(doh_url("https://dns.nextdns.io/abc12").as_deref(), Some("https://dns.nextdns.io/abc12"));
         assert_eq!(doh_url("http://dns.google/dns-query"), None);
@@ -1164,7 +1223,7 @@ mod tests {
     }
 
     #[test]
-    fn alamat_dan_pencarian() {
+    fn address_and_search() {
         assert_eq!(resolve("youtube.com", 0), "https://youtube.com");
         assert_eq!(resolve(" https://a.b/c ", 0), "https://a.b/c");
         assert_eq!(resolve("localhost:3000/x", 0), "http://localhost:3000/x");
@@ -1228,7 +1287,7 @@ mod tests {
     }
 
     #[test]
-    fn pintasan_tim_kiem() {
+    fn search_shortcut() {
         assert_eq!(resolve("@youtube nhạc trẻ", 0), "https://www.youtube.com/results?search_query=nh%E1%BA%A1c+tr%E1%BA%BB");
         assert_eq!(resolve("!yt lofi", 0), "https://www.youtube.com/results?search_query=lofi");
         assert_eq!(resolve("@github aura", 0), "https://github.com/search?q=aura");
@@ -1254,7 +1313,7 @@ mod tests {
     }
 
     #[test]
-    fn simpan_muat_dan_berkas_rusak() {
+    fn save_load_and_corrupt_file() {
         let d = std::env::temp_dir().join(format!("aura-uji-{}", std::process::id()));
         std::fs::create_dir_all(&d).unwrap();
         let s = Settings { engine: 2, ..Default::default() };
@@ -1262,7 +1321,7 @@ mod tests {
         assert_eq!(load::<Settings>(&d, "a.json").unwrap().engine, 2);
         std::fs::write(d.join("a.json"), b"{rusak").unwrap();
         assert!(load::<Settings>(&d, "a.json").is_none());
-        assert!(d.join("a.json.rusak").exists());
+        assert!(d.join("a.json.corrupt").exists());
         std::fs::remove_dir_all(&d).unwrap();
     }
 

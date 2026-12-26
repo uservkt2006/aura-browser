@@ -1,26 +1,26 @@
-//! Sinkronisasi data (bookmark, pengaturan, riwayat) lewat Google Drive appDataFolder.
-//! Satu berkas `aura-sync.json` di Drive. Versi Drive yang lebih baru dipakai, tetapi bookmark dan
-//! riwayat yang belum sempat terkirim dari perangkat ini digabungkan dulu, tidak ditimpa.
+//! Đồng bộ dữ liệu (dấu trang, cài đặt, lịch sử) qua Google Drive appDataFolder.
+//! Một tệp `aura-sync.json` trên Drive. Phiên bản Drive mới hơn được dùng, nhưng dấu trang và
+//! lịch sử chưa kịp gửi từ thiết bị này được gộp trước, không bị ghi đè.
 use super::*;
 use super::aurasync::{self, Remote};
 use crate::store::{self, Bookmark, Settings, Visit, ENGINES};
 use crate::{engine, google, lang};
 
-/// Berkas yang ikut disinkron. Sesi, jendela, dan unduhan tidak ikut: itu khas per-perangkat.
-/// Ekstensi juga tidak: daftarnya tanpa folder ekstensinya akan dibaca sebagai "sudah dihapus".
-const SYNC_FILES: &[&str] = &["bookmark.json", "pengaturan.json", "riwayat.json"];
+/// Các tệp tham gia đồng bộ. Phiên, cửa sổ và tải xuống không tham gia: đó là đặc thù từng thiết bị.
+/// Tiện ích mở rộng cũng không: danh sách của chúng mà không có thư mục tiện ích sẽ bị đọc thành "đã bị xóa".
+const SYNC_FILES: &[&str] = &["bookmarks.json", "settings.json", "history.json"];
 /// Aura Sync thêm phiên tab (tab đang mở) để thiết bị khác xem được và
 /// danh sách đọc sau. Mật khẩu không nằm trong danh sách tệp này: nó đi
 /// qua mục ảo `mat-khau-sync.json` chỉ khi người dùng bật pw_sync, và chỉ
 /// trong gói Aura Sync mã hóa đầu cuối (không bao giờ qua Google Drive).
-const AURA_FILES: &[&str] = &["bookmark.json", "pengaturan.json", "riwayat.json", "sesi.json", "doc-sau.json"];
-const PW_SYNC_KEY: &str = "mat-khau-sync.json";
+const AURA_FILES: &[&str] = &["bookmarks.json", "settings.json", "history.json", "session.json", "reading-list.json"];
+const PW_SYNC_KEY: &str = "vault-sync.json";
 const SYNC_NAME: &str = "aura-sync.json";
 
 pub enum SyncMsg {
-    /// Data lebih baru ada di Drive: (stempel waktu, isi berkas). Diterapkan di thread utama.
+    /// Dữ liệu mới hơn có trên Drive: (dấu thời gian, nội dung tệp). Được áp dụng trên luồng chính.
     Pulled(u64, serde_json::Value),
-    /// Data lokal didorong ke Drive: (stempel waktu, sidik jari).
+    /// Dữ liệu cục bộ đã đẩy lên Drive: (dấu thời gian, dấu vân tay).
     Pushed(u64, u64),
     UpToDate,
     Failed(String),
@@ -37,7 +37,7 @@ struct Marker {
     hash: u64,
 }
 
-/// Sidik jari isi semua berkas sync (untuk mendeteksi perubahan tanpa melacak tiap simpan).
+/// Dấu vân tay nội dung mọi tệp đồng bộ (để phát hiện thay đổi mà không theo dõi từng lần lưu).
 fn hash_files(dir: &std::path::Path) -> u64 {
     hash_of(dir, SYNC_FILES)
 }
@@ -59,12 +59,12 @@ fn hash_of(dir: &std::path::Path, files: &[&str]) -> u64 {
     let mut h = std::collections::hash_map::DefaultHasher::new();
     for name in files {
         name.hash(&mut h);
-        std::fs::read(dir.join(name)).unwrap_or_default().hash(&mut h);
+        std::fs::read(store::data_path(dir, name)).unwrap_or_default().hash(&mut h);
     }
     h.finish()
 }
 
-/// Bookmark Drive ditambah milik perangkat ini yang belum ada di sana.
+/// Dấu trang Drive cộng thêm dấu trang của thiết bị này chưa có ở đó.
 fn merge_marks(mut remote: Vec<Bookmark>, local: &[Bookmark]) -> Vec<Bookmark> {
     for b in local {
         if !remote.iter().any(|r| r.url == b.url) {
@@ -74,7 +74,7 @@ fn merge_marks(mut remote: Vec<Bookmark>, local: &[Bookmark]) -> Vec<Bookmark> {
     remote
 }
 
-/// Gabungan riwayat urut waktu tanpa kunjungan kembar, dibatasi `HISTORY_MAX` yang terbaru.
+/// Lịch sử gộp xếp theo thời gian, không có lượt truy cập trùng, giới hạn ở `HISTORY_MAX` mục mới nhất.
 pub(super) fn merge_history(mut remote: Vec<Visit>, local: &[Visit]) -> Vec<Visit> {
     remote.extend_from_slice(local);
     remote.sort_by(|a, b| (a.time, &a.url).cmp(&(b.time, &b.url)));
@@ -85,12 +85,12 @@ pub(super) fn merge_history(mut remote: Vec<Visit>, local: &[Visit]) -> Vec<Visi
 }
 
 impl App {
-    /// Muat refresh token terenkripsi + penanda sync dari disk (saat mulai).
+    /// Nạp refresh token đã mã hóa + dấu mốc đồng bộ từ đĩa (khi khởi động).
     pub(super) fn load_sync(&mut self) {
         if self.private {
             return;
         }
-        self.refresh = std::fs::read(self.dir.join("akun-token"))
+        self.refresh = std::fs::read(store::data_path(&self.dir, "account-token"))
             .ok()
             .and_then(|b| store::unprotect(&b))
             .and_then(|b| String::from_utf8(b).ok());
@@ -181,35 +181,35 @@ impl App {
                 self.enable_aura_sync(code);
                 self.section = 6;
                 self.open_page(Page::Settings);
-                self.modals.push(Modal::Msg(tr("Aura Sync đã bật. Dấu trang, lịch sử, cài đặt và tab đang mở sẽ đồng bộ mã hóa đầu cuối.").into()));
+                self.modals.push(Modal::Msg(tr("Aura Sync is on. Bookmarks, history, settings and open tabs will sync end-to-end encrypted.").into()));
             }
-            None => self.modals.push(Modal::Msg(tr("Mã đồng bộ gồm 32 ký tự, dạng XXXX-XXXX-... Hãy kiểm tra lại.").into())),
+            None => self.modals.push(Modal::Msg(tr("A sync code has 32 characters, like XXXX-XXXX-... Please check it again.").into())),
         }
         self.typed = false;
         self.shown_url.1 = "\0".into();
         true
     }
 
-    /// Simpan refresh token terenkripsi (DPAPI). Dipanggil setelah login berhasil.
+    /// Lưu refresh token đã mã hóa (DPAPI). Được gọi sau khi đăng nhập thành công.
     pub(super) fn save_refresh(&mut self, refresh: &str) {
         if refresh.is_empty() || self.private {
             return;
         }
         if let Some(enc) = store::protect(refresh.as_bytes()) {
-            let _ = std::fs::write(self.dir.join("akun-token"), enc);
+            let _ = std::fs::write(self.dir.join("account-token"), enc);
             self.refresh = Some(refresh.into());
         }
     }
 
-    /// Lupakan sync (saat logout): token + penanda dihapus. Berkas sync di Drive dibiarkan.
+    /// Quên đồng bộ (khi đăng xuất): token + dấu mốc bị xóa. Tệp đồng bộ trên Drive được giữ nguyên.
     pub(super) fn forget_sync(&mut self) {
         self.refresh = None;
         self.synced_at = 0;
         self.sync_hash = 0;
         self.sync_state = 0;
-        self.syncing = None; // hasil sync yang masih berjalan milik akun lama, jangan dipakai
+        self.syncing = None; // kết quả đồng bộ vẫn đang chạy thuộc tài khoản cũ, đừng dùng
         self.last_sync = None;
-        let _ = std::fs::remove_file(self.dir.join("akun-token"));
+        let _ = std::fs::remove_file(store::data_path(&self.dir, "account-token"));
         let _ = std::fs::remove_file(self.dir.join("sync.json"));
     }
 
@@ -218,7 +218,7 @@ impl App {
         store::save(&self.dir, "sync.json", &m);
     }
 
-    /// Mulai sinkronisasi di latar belakang, bila sudah login dan tidak ada yang sedang jalan.
+    /// Bắt đầu đồng bộ ở nền, nếu đã đăng nhập và không có lượt nào đang chạy.
     pub(super) fn start_sync(&mut self) {
         let Some(refresh) = self.refresh.clone().filter(|_| self.set.drive_sync) else { return };
         if self.private || self.syncing.is_some() {
@@ -237,7 +237,7 @@ impl App {
         });
     }
 
-    /// Dipanggil berkala (dari tick): dorong perubahan / tarik yang baru, tiap beberapa menit.
+    /// Được gọi định kỳ (từ tick): đẩy thay đổi / kéo bản mới, vài phút một lần.
     pub(super) fn maybe_sync(&mut self) {
         if self.syncing.is_some() {
             return;
@@ -301,59 +301,61 @@ impl App {
         }
     }
 
-    /// Terapkan data dari Drive. Bagian yang hilang atau tidak terbaca dilewati, bukan mengosongkan data.
+    /// Áp dụng dữ liệu từ Drive. Phần bị thiếu hoặc không đọc được bị bỏ qua, không làm trống dữ liệu.
     fn apply_remote(&mut self, at: u64, files: &serde_json::Value, aura: bool) -> bool {
         fn part<T: serde::de::DeserializeOwned>(files: &serde_json::Value, name: &str) -> Option<T> {
-            serde_json::from_value(files.get(name)?.clone()).ok()
+            // Gói đồng bộ từ bản cũ dùng tên khóa cũ: nhận cả hai.
+            let v = files.get(name).or_else(|| store::legacy_name(name).and_then(|old| files.get(old)))?;
+            serde_json::from_value(v.clone()).ok()
         }
-        self.save_all(); // riwayat terbaru mungkin masih di memori saja
+        self.save_all(); // lịch sử mới nhất có thể vẫn chỉ ở trong bộ nhớ
         let dirty = if aura { self.aura_hash_now() != self.aura_hash } else { hash_files(&self.dir) != self.sync_hash };
         let mut ok = true;
-        if let Some(v) = part::<Vec<Bookmark>>(files, "bookmark.json") {
+        if let Some(v) = part::<Vec<Bookmark>>(files, "bookmarks.json") {
             self.marks = if dirty { merge_marks(v, &self.marks) } else { v };
-            ok &= store::save(&self.dir, "bookmark.json", &self.marks);
+            ok &= store::save(&self.dir, "bookmarks.json", &self.marks);
         }
-        if let Some(v) = part::<Vec<Visit>>(files, "riwayat.json") {
+        if let Some(v) = part::<Vec<Visit>>(files, "history.json") {
             self.history = if dirty { merge_history(v, &self.history) } else { v };
-            ok &= store::save(&self.dir, "riwayat.json", &self.history);
+            ok &= store::save(&self.dir, "history.json", &self.history);
         }
-        if let Some(mut set) = part::<Settings>(files, "pengaturan.json") {
-            // Gambar wallpaper sendiri hanya ada di perangkat pembuatnya.
+        if let Some(mut set) = part::<Settings>(files, "settings.json") {
+            // Hình nền tự chọn chỉ có trên thiết bị tạo ra nó.
             if set.wallpaper.starts_with("file:") || self.set.wallpaper.starts_with("file:") {
                 set.wallpaper = self.set.wallpaper.clone();
             }
             set.welcomed |= self.set.welcomed;
-            // Pilihan per perangkat, tidak ikut perangkat lain.
+            // Lựa chọn theo từng thiết bị, không theo sang thiết bị khác.
             (set.drive_sync, set.ram_cache) = (self.set.drive_sync, self.set.ram_cache);
             (set.aura_sync, set.sync_server) = (self.set.aura_sync, self.set.sync_server.clone());
             // Lựa chọn đồng bộ mật khẩu là của từng máy, không theo máy khác.
             set.pw_sync = self.set.pw_sync;
             self.use_settings(set);
-            ok &= store::save(&self.dir, "pengaturan.json", &self.set);
+            ok &= store::save(&self.dir, "settings.json", &self.set);
         }
         // Danh sách đọc sau + mật khẩu chỉ qua Aura Sync (E2E), không qua Drive.
         if aura {
-            if let Some(v) = part::<Vec<store::ReadingItem>>(files, "doc-sau.json") {
+            if let Some(v) = part::<Vec<store::ReadingItem>>(files, "reading-list.json") {
                 self.reading = store::reading_merge(v, &self.reading);
-                ok &= store::save(&self.dir, "doc-sau.json", &self.reading);
+                ok &= store::save(&self.dir, "reading-list.json", &self.reading);
             }
             if self.set.pw_sync {
-                if let Some(pw) = files.get(PW_SYNC_KEY) {
+                if let Some(pw) = files.get(PW_SYNC_KEY).or_else(|| files.get("mat-khau-sync.json")) {
                     self.vault.sync_merge(pw, store::now());
                 }
             }
         }
         // Tab đang mở của thiết bị khác: lưu riêng để xem, không thay phiên của máy này.
-        if let Some(tabs) = files.get("sesi.json") {
-            let _ = store::save(&self.dir, "tabs-thiet-bi-khac.json", tabs);
+        if let Some(tabs) = files.get("session.json").or_else(|| files.get("sesi.json")) {
+            let _ = store::save(&self.dir, "other-device-tabs.json", tabs);
         }
         self.load_icons();
         if !ok {
-            return false; // penanda tidak dimajukan, jadi tarikan ini diulang nanti
+            return false; // dấu mốc không được đẩy lên, nên lượt kéo này sẽ lặp lại sau
         }
         if !aura {
             self.synced_at = at;
-            // Hasil gabungan belum ada di Drive: sidik 0 membuatnya didorong pada tick berikutnya.
+            // Kết quả gộp chưa có trên Drive: dấu vân tay 0 khiến nó được đẩy ở tick tiếp theo.
             self.sync_hash = if dirty { 0 } else { hash_files(&self.dir) };
             if dirty {
                 self.last_sync = None;
@@ -363,7 +365,7 @@ impl App {
         true
     }
 
-    /// Pakai pengaturan baru, meniru langkah App::new.
+    /// Dùng cài đặt mới, mô phỏng các bước của App::new.
     fn use_settings(&mut self, mut set: Settings) {
         set.sleep_secs = set.sleep_secs.clamp(5, 3600);
         set.burn_min = set.burn_min.clamp(1, 240);
@@ -380,7 +382,7 @@ impl App {
     }
 }
 
-/// Logika sinkronisasi; berjalan di thread terpisah dan tidak menyentuh state App.
+/// Logic đồng bộ; chạy trên luồng riêng và không chạm vào trạng thái App.
 fn run_sync(cfg: &google::Config, refresh: &str, dir: &std::path::Path, synced_at: u64, sync_hash: u64) -> SyncMsg {
     let token = match google::access_from_refresh(cfg, refresh) {
         Ok(t) => t,
@@ -393,21 +395,25 @@ fn run_sync(cfg: &google::Config, refresh: &str, dir: &std::path::Path, synced_a
     let remote_val: Option<serde_json::Value> = remote.as_deref().and_then(|b| serde_json::from_slice(b).ok());
     let remote_at = remote_val.as_ref().and_then(|v| v.get("updated_at")?.as_u64()).unwrap_or(0);
 
-    // Tarik: versi di Drive lebih baru dari yang kita tahu.
+    // Kéo: phiên bản trên Drive mới hơn bản ta biết.
     if remote_at > synced_at {
         let files = remote_val.and_then(|mut v| Some(v.get_mut("files")?.take())).unwrap_or_default();
         return SyncMsg::Pulled(remote_at, files);
     }
 
-    // Dorong: isi lokal berubah sejak dorong terakhir, atau Drive masih kosong.
+    // Đẩy: nội dung cục bộ đã thay đổi kể từ lần đẩy cuối, hoặc Drive vẫn trống.
     let local_hash = hash_files(dir);
     if local_hash != sync_hash || remote.is_none() {
         let now = store::now().max(remote_at + 1);
         let mut files = serde_json::Map::new();
         for name in SYNC_FILES {
-            if let Ok(raw) = std::fs::read(dir.join(name)) {
+            if let Ok(raw) = std::fs::read(store::data_path(dir, name)) {
                 if let Ok(v) = serde_json::from_slice::<serde_json::Value>(&raw) {
-                    files.insert((*name).into(), v);
+                    files.insert((*name).into(), v.clone());
+                    // Khóa cũ song song một chu kỳ để máy chưa cập nhật vẫn đọc được.
+                    if let Some(old) = store::legacy_name(name) {
+                        files.insert(old.into(), v);
+                    }
                 }
             }
         }
@@ -451,9 +457,12 @@ fn run_aura_sync(
     }
     let mut files = serde_json::Map::new();
     for name in AURA_FILES {
-        if let Ok(raw) = std::fs::read(dir.join(name)) {
+        if let Ok(raw) = std::fs::read(store::data_path(dir, name)) {
             if let Ok(v) = serde_json::from_slice::<serde_json::Value>(&raw) {
-                files.insert((*name).into(), v);
+                files.insert((*name).into(), v.clone());
+                if let Some(old) = store::legacy_name(name) {
+                    files.insert(old.into(), v);
+                }
             }
         }
     }

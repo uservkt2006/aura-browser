@@ -23,7 +23,7 @@ use crate::store;
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
-pub const FILE: &str = "mat-khau.json";
+pub const FILE: &str = "vault.json";
 const PIN_ITER: u32 = 210_000;
 
 #[derive(Clone, Serialize, Deserialize)]

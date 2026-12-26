@@ -1,4 +1,4 @@
-//! Ekstensi di aplikasi: daftar, tombol di toolbar, jendela kecil, dan halaman Ekstensi.
+//! Tiện ích trong ứng dụng: danh sách, nút trên thanh công cụ, cửa sổ nhỏ, và trang Tiện ích.
 use super::ui::*;
 use super::*;
 use crate::crx::{self, Info};
@@ -34,7 +34,7 @@ fn parse_key(s: &str) -> Option<(u16, bool, bool, bool)> {
             _ => return None,
         }
     }
-    // Chrome mewajibkan Ctrl/Alt untuk pintasan ekstensi (kecuali tombol fungsi).
+    // Chrome bắt buộc Ctrl/Alt cho phím tắt tiện ích (trừ phím chức năng).
     vk.filter(|v| ctrl || alt || (0x70..=0x7B).contains(v)).map(|v| (v, ctrl, shift, alt))
 }
 
@@ -42,10 +42,10 @@ fn parse_key(s: &str) -> Option<(u16, bool, bool, bool)> {
 struct Saved {
     id: String,
     on: bool,
-    /// Sudah dihapus pengguna, tetapi mesin web belum sempat melepasnya.
+    /// Đã bị người dùng xóa, nhưng máy web chưa kịp giải phóng nó.
     #[serde(default)]
     gone: bool,
-    /// Ikonnya tampil di toolbar atas. Ekstensi lama (tanpa field ini) ikut tampil.
+    /// Biểu tượng của nó hiển thị trên thanh công cụ phía trên. Tiện ích cũ (không có trường này) cũng hiển thị.
     #[serde(default = "yes")]
     pin: bool,
     /// Quyền truy cập trang: 0 mọi trang, 1 khi bấm, 2 trang cụ thể (crx::SITE_*).
@@ -142,7 +142,7 @@ fn fmt_size(bytes: u64) -> String {
     }
 }
 
-/// Jendela kecil milik tombol ekstensi.
+/// Cửa sổ nhỏ thuộc về nút tiện ích.
 pub struct ExtPop {
     hwnd: HWND,
     url: String,
@@ -158,8 +158,8 @@ impl Drop for ExtPop {
     }
 }
 
-/// Panel samping ekstensi (chrome.sidePanel): jendela anak di tepi kanan area
-/// isi, hanya mengambil ruang saat terbuka dan bisa ditutup kapan pun.
+/// Panel bên của tiện ích (chrome.sidePanel): cửa sổ con ở mép phải vùng
+/// nội dung, chỉ chiếm chỗ khi mở và có thể đóng bất cứ lúc nào.
 pub struct ExtPanel {
     hwnd: HWND,
     pub(super) id: String,
@@ -174,7 +174,7 @@ impl Drop for ExtPanel {
     }
 }
 
-/// Tinggi kepala panel (nama ekstensi + tombol tutup), dalam piksel logis.
+/// Chiều cao đầu panel (tên tiện ích + nút đóng), tính bằng pixel logic.
 pub(super) const PANEL_HEAD: i32 = 40;
 
 pub(super) const SWITCH: u8 = 1;
@@ -183,11 +183,11 @@ pub(super) const INSTALL: u8 = 3;
 pub(super) const SHOP: u8 = 4;
 pub(super) const PUZZLE: u8 = 5;
 pub(super) const OPTIONS: u8 = 6;
-/// Klik ikon ekstensi di toolbar: buka jendela kecilnya.
+/// Nhấp biểu tượng tiện ích trên thanh công cụ: mở cửa sổ nhỏ của nó.
 pub(super) const OPEN: u8 = 7;
-/// Sematkan / lepas ikon ekstensi dari toolbar.
+/// Ghim / bỏ ghim biểu tượng tiện ích khỏi thanh công cụ.
 pub(super) const PIN: u8 = 8;
-/// Pasang dari berkas `.crx` di komputer.
+/// Cài từ tệp `.crx` trên máy tính.
 pub(super) const LOAD: u8 = 9;
 /// Mở chi tiết tiện ích (i = chỉ số), và quay lại lưới thẻ.
 pub(super) const DETAILS: u8 = 10;
@@ -220,18 +220,18 @@ pub(super) const INSPECT: u8 = 28;
 pub(super) const SHORTCUTS: u8 = 29;
 /// Xóa từ khóa tìm kiếm.
 pub(super) const CLEAR_SEARCH: u8 = 30;
-/// Mở mã nguồn service worker / halaman latar trong tab.
+/// Mở mã nguồn service worker / trang nền trong tab.
 pub(super) const INSPECT_SW: u8 = 31;
 
 impl App {
     pub(super) fn load_exts(&mut self) {
-        let list: Vec<Saved> = load(&self.dir, "ekstensi.json").unwrap_or_default();
+        let list: Vec<Saved> = load(&self.dir, "extensions.json").unwrap_or_default();
         for s in list {
             // Cửa sổ riêng tư chỉ nạp tiện ích người dùng cho phép chạy ở đó.
             if self.private && (!s.allow_private || s.gone) {
                 continue;
             }
-            // Pembaruan yang sudah diunduh dipasang di sini, selagi mesin web belum menyala.
+            // Bản cập nhật đã tải xuống được cài ở đây, trong lúc máy web chưa chạy.
             if !s.gone {
                 if !self.private {
                     let _ = crx::swap(&self.dir, &s.id);
@@ -280,13 +280,13 @@ impl App {
         // Cửa sổ riêng tư chỉ giữ tập con được phép: ghi đè sẽ làm mất phần còn lại.
         if !self.private {
             let v: Vec<Saved> = self.exts.iter().map(|e| e.saved()).collect();
-            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "ekstensi.json", &v);
+            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "extensions.json", &v);
         }
         self.register_keys();
     }
 
-    /// Daftarkan pintasan `commands` semua ekstensi aktif (WebView2 tidak
-    /// mendaftarkannya: commands.getAll() mengembalikan shortcut kosong).
+    /// Đăng ký phím tắt `commands` của mọi tiện ích đang hoạt động (WebView2 không
+    /// đăng ký chúng: commands.getAll() trả về shortcut trống).
     pub(super) fn register_keys(&self) {
         let mut keys = Vec::new();
         for (_, e) in self.live_exts().filter(|(_, e)| e.on) {
@@ -301,23 +301,23 @@ impl App {
         }
     }
 
-    /// Pintasan perintah ekstensi ditekan.
+    /// Phím tắt lệnh tiện ích được nhấn.
     pub(super) fn ext_command(&mut self, i: usize) {
         let Some((id, name)) = EXT_KEYS.lock().ok().and_then(|k| k.get(i).map(|k| (k.4.clone(), k.5.clone()))) else { return };
         if name == "_execute_action" || name == "_execute_browser_action" || name == "_execute_page_action" {
             return self.open_ext(&id);
         }
-        // Teruskan ke pendengar chrome.commands.onCommand lewat halaman klik;
-        // shim di sana yang men-dispatch dengan tab aktif sebagai argumen.
+        // Chuyển tới trình nghe chrome.commands.onCommand qua trang nhấp chuột;
+        // shim ở đó dispatch với tab đang hoạt động làm đối số.
         self.dispatch_ext(&id, &format!("aura-klik.html#cmd={}", name.replace('%', "%25").replace('#', "%23")));
     }
 
-    /// Yang terpasang, dengan nomor urutnya di daftar.
+    /// Những tiện ích đã cài, kèm số thứ tự trong danh sách.
     fn live_exts(&self) -> impl Iterator<Item = (usize, &Ext)> {
         self.exts.iter().enumerate().filter(|(_, e)| !e.gone)
     }
 
-    /// Samakan ekstensi di mesin web dengan daftar kita. Butuh satu tab situs yang menyala.
+    /// Đồng bộ tiện ích trong máy web với danh sách của chúng ta. Cần một tab trang web đang chạy.
     pub(super) fn sync_exts(&mut self) {
         // Cửa sổ riêng tư cũng đồng bộ, nhưng danh sách của nó chỉ gồm
         // tiện ích được phép chạy riêng tư (xem load_exts).
@@ -335,7 +335,7 @@ impl App {
         }
     }
 
-    /// Siapkan tab-tab yang menyala supaya pengelola skrip pengguna bisa menjalankan skripnya.
+    /// Chuẩn bị các tab đang chạy để trình quản lý script người dùng chạy được script của nó.
     pub(super) fn arm_scripts(&self) {
         let names: Vec<String> = self.live_exts().filter(|(_, e)| e.on).flat_map(|(_, e)| e.info.worlds.clone()).collect();
         if names.is_empty() {
@@ -356,7 +356,7 @@ impl App {
         });
     }
 
-    /// Cari versi baru ekstensi sekali sehari.
+    /// Tìm phiên bản mới của tiện ích mỗi ngày một lần.
     pub(super) fn refresh_exts(&mut self) {
         let due = self.ext_asked.is_none_or(|t| t.elapsed() > Duration::from_secs(24 * 3600));
         if self.private || !self.set.updates || !due {
@@ -379,13 +379,13 @@ impl App {
         );
         if list.is_empty() {
             if tell {
-                self.modals.push(Modal::Msg(tr("Tidak ada ekstensi dari toko untuk diperbarui.").into()));
+                self.modals.push(Modal::Msg(tr("No store extensions to update.").into()));
             }
             return;
         }
         if tell {
             self.modals.push(Modal::Msg(
-                tr("Memeriksa pembaruan ekstensi. Pembaruan yang ditemukan berlaku saat Aura dibuka berikutnya.").into(),
+                tr("Checking for extension updates. Updates found will apply the next time Aura opens.").into(),
             ));
         }
         self.ext_job(move || {
@@ -410,7 +410,7 @@ impl App {
                 self.imported(marks, visits);
                 continue;
             }
-            // Selama jendela diperkecil, dialognya akan muncul di luar layar: tunggu sampai dibuka lagi.
+            // Trong lúc cửa sổ thu nhỏ, hộp thoại của nó sẽ xuất hiện ngoài màn hình: chờ tới khi mở lại.
             if self.minimized {
                 let _ = self.ext_tx.send(m);
                 return;
@@ -419,13 +419,13 @@ impl App {
             match m {
                 crx::Msg::EngineOff | crx::Msg::Icon(_) | crx::Msg::Imported(..) => {}
                 crx::Msg::Note(t) => self.modals.push(Modal::Msg(t)),
-                // Sudah terpasang: jangan timpa folder yang sedang dipakai mesin web.
+                // Đã cài: đừng ghi đè thư mục máy web đang dùng.
                 crx::Msg::Ready(id, _) if self.live_exts().any(|(_, e)| e.id == id) => {
                     crx::discard(&self.dir, &id);
                     self.open_page(Page::Extensions);
                 }
                 crx::Msg::Ready(id, info) => self.modals.push(Modal::AskExt(id, info)),
-                crx::Msg::Failed(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Ekstensi tidak bisa dipasang.")))),
+                crx::Msg::Failed(e) => self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The extension could not be installed.")))),
             }
         }
     }
@@ -435,7 +435,7 @@ impl App {
             ExtEv::Install(id) => {
                 let (dir, key) = (self.dir.clone(), id.clone());
                 if let Err(e) = crx::swap(&dir, &key) {
-                    self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Ekstensi tidak bisa dipasang."))));
+                    self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The extension could not be installed."))));
                     return;
                 }
                 // Cài lại tiện ích cũ thì giữ lựa chọn truy cập trang/riêng tư của nó.
@@ -457,13 +457,13 @@ impl App {
                 let name = self.exts.iter().find(|e| e.id == id).map(|e| e.info.name.clone()).unwrap_or_default();
                 match r {
                     Ok(true) if self.needs_restart(&id) => self.modals.push(Modal::AskExtRestart(name)),
-                    Ok(true) => self.modals.push(Modal::Msg(trf("{} sudah terpasang. Muat ulang halaman yang sudah terbuka supaya ikut berjalan di sana.", &[&name]))),
+                    Ok(true) => self.modals.push(Modal::Msg(trf("{} is installed. Reload pages that are already open to use it there.", &[&name]))),
                     Ok(false) => {}
                     Err(e) => {
                         self.exts.retain(|e| e.id != id);
                         self.save_exts();
                         let _ = std::fs::remove_dir_all(crx::folder(&self.dir, &id));
-                        self.modals.push(Modal::Msg(format!("{} {name}\n\n{e}", tr("Ekstensi tidak bisa dipasang."))));
+                        self.modals.push(Modal::Msg(format!("{} {name}\n\n{e}", tr("The extension could not be installed."))));
                     }
                 }
             }
@@ -506,7 +506,7 @@ impl App {
             }
             ExtEv::Size(w, h) => self.size_ext(w, h),
             ExtEv::Signal(id, kind, path) => {
-                // Tab sinyal yang sempat tercipta ditutup lagi.
+                // Tab tín hiệu kịp tạo ra bị đóng lại.
                 let signal_url = format!("chrome-extension://{id}/aura-{kind}.html");
                 if let Some(i) = self.tabs.iter().position(|t| t.url.starts_with(&signal_url)) {
                     self.close(i, false);
@@ -672,7 +672,7 @@ impl App {
         }
         if tell {
             self.modals.push(Modal::AskExtReload(trf(
-                "Setelan akses situs {} berlaku setelah mesin web dinyalakan ulang. Semua tab akan dimuat ulang. Lanjutkan sekarang?",
+                "Site access settings for {} apply after the web engine restarts. All tabs will reload. Continue now?",
                 &[&name],
             )));
         }
@@ -763,7 +763,7 @@ impl App {
             return;
         }
         if !path.join("manifest.json").is_file() {
-            self.modals.push(Modal::Msg(tr("Folder itu tidak berisi manifest.json.").into()));
+            self.modals.push(Modal::Msg(tr("That folder does not contain manifest.json.").into()));
             return;
         }
         if let Err(e) = crx::read(&path) {
@@ -802,7 +802,7 @@ impl App {
             crx::adapt(&dest, true)
         })();
         if let Err(e) = copied {
-            self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Ekstensi tidak bisa dipasang."))));
+            self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The extension could not be installed."))));
             return;
         }
         match crx::read(&dest) {
@@ -828,7 +828,7 @@ impl App {
         if unpacked && !source.is_empty() {
             let src = PathBuf::from(&source);
             if !src.join("manifest.json").is_file() {
-                self.modals.push(Modal::Msg(tr("Folder itu tidak berisi manifest.json.").into()));
+                self.modals.push(Modal::Msg(tr("That folder does not contain manifest.json.").into()));
                 return;
             }
             let key = crx::manifest_key(&dest).map(|(_, k)| k).unwrap_or_default();
@@ -838,7 +838,7 @@ impl App {
                 Ok(())
             })();
             if let Err(e) = copied {
-                self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Ekstensi tidak bisa dipasang."))));
+                self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The extension could not be installed."))));
                 return;
             }
         }
@@ -850,7 +850,7 @@ impl App {
         }
         self.save_exts();
         self.modals.push(Modal::AskExtReload(trf(
-            "{} sudah dimuat ulang. Mesin web perlu dinyalakan ulang supaya versi barunya berjalan. Semua tab akan dimuat ulang. Lanjutkan sekarang?",
+            "{} has been reloaded. The web engine needs to restart for the new version to run. All tabs will reload. Continue now?",
             &[&name],
         )));
     }
@@ -863,7 +863,7 @@ impl App {
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "extension".into());
         self.ext_job(move || {
             Some(crx::Msg::Note(match crx::pack_zip(&path, &name) {
-                Ok(out) => trf("Ekstensi dikemas ke {}. Hasilnya berkas .zip, bukan .crx bertanda tangan.", &[&out.display()]),
+                Ok(out) => trf("Extension packed to {}. The result is a .zip file, not a signed .crx.", &[&out.display()]),
                 Err(e) => e,
             }))
         });
@@ -880,14 +880,14 @@ impl App {
         let name = e.info.name.clone();
         self.ext_job(move || {
             Some(crx::Msg::Note(match crx::pack_zip(&folder, &name) {
-                Ok(out) => trf("Ekstensi dikemas ke {}. Hasilnya berkas .zip, bukan .crx bertanda tangan.", &[&out.display()]),
+                Ok(out) => trf("Extension packed to {}. The result is a .zip file, not a signed .crx.", &[&out.display()]),
                 Err(e) => e,
             }))
         });
     }
 
-    /// Unduh dan siapkan sebuah ekstensi lewat jalur internal (bukan unduhan berkas).
-    /// Dipakai tombol "Pasang di Aura" dan saat paket `.crx` dicegat dari unduhan.
+    /// Tải xuống và chuẩn bị một tiện ích qua đường nội bộ (không phải tải tệp).
+    /// Được dùng bởi nút "Add to Aura" và khi gói `.crx` bị chặn từ lượt tải xuống.
     pub(super) fn fetch_ext(&mut self, id: String) {
         if self.private || self.live_exts().any(|(_, e)| e.id == id) {
             return self.open_page(Page::Extensions);
@@ -905,12 +905,12 @@ impl App {
         });
     }
 
-    /// Pasang dari berkas `.crx` pilihan pengguna, satu pemasangan setiap kali.
+    /// Cài từ tệp `.crx` người dùng chọn, mỗi lần một lượt cài.
     pub(super) fn open_crx(&mut self, path: PathBuf) {
         if self.private || self.ext_busy.is_some() {
             return;
         }
-        self.ext_busy = Some(String::new()); // id-nya baru diketahui setelah berkas dibaca
+        self.ext_busy = Some(String::new()); // id của nó chỉ biết được sau khi tệp được đọc
         let dir = self.dir.clone();
         self.ext_job(move || {
             Some(match crx::open_file(&dir, &path) {
@@ -930,7 +930,7 @@ impl App {
         }
     }
 
-    /// Ekstensi yang diberi izin mengambil suara tab: yang terakhir dipasang di antara yang memintanya.
+    /// Tiện ích được cấp quyền lấy âm thanh tab: tiện ích cài gần nhất trong số những tiện ích yêu cầu.
     pub(super) fn want_grab(&self) -> String {
         self.live_exts().filter(|(_, e)| e.on && e.info.captures()).last().map(|(_, e)| e.id.clone()).unwrap_or_default()
     }
@@ -944,8 +944,8 @@ impl App {
         if !e.on {
             return self.open_page(Page::Extensions);
         }
-        // Ekstensi panel samping tanpa popup (mis. Muse): klik tombol membuka/
-        // menutup panel, seperti openPanelOnActionClick di Chrome.
+        // Tiện ích panel bên không có popup (vd. Muse): nhấp nút mở/
+        // đóng panel, như openPanelOnActionClick trong Chrome.
         if e.info.popup.is_empty() && !e.info.side_panel.is_empty() {
             if self.ext_panel.as_ref().is_some_and(|p| p.id == id) {
                 return self.close_panel();
@@ -955,8 +955,8 @@ impl App {
         self.open_popup_page(id, "");
     }
 
-    /// Mesin web belum menyala (mis. klik ikon dari tab baru): nyalakan lewat
-    /// tab aktif dan jalankan permintaan ini begitu tampilannya siap.
+    /// Máy web chưa chạy (vd. nhấp biểu tượng từ tab mới): khởi động qua
+    /// tab đang hoạt động và chạy yêu cầu này ngay khi khung hiển thị sẵn sàng.
     fn wait_env(&mut self, id: &str, page: &str, panel: bool) {
         self.pending_ext = Some((id.to_string(), page.to_string(), panel));
         let active = self.active;
@@ -973,10 +973,10 @@ impl App {
         }
     }
 
-    /// Buka popup ekstensi; `page` kosong berarti popup/klik bawaan manifest.
+    /// Mở popup tiện ích; `page` trống nghĩa là popup/nhấp chuột mặc định của manifest.
     fn open_popup_page(&mut self, id: &str, page: &str) {
         let Some(e) = self.exts.iter().find(|e| e.id == id && !e.gone) else { return };
-        // Tanpa popup: halaman tersembunyi ini hanya meneruskan kliknya ke ekstensi.
+        // Không có popup: trang ẩn này chỉ chuyển tiếp cú nhấp của nó tới tiện ích.
         let click = page.starts_with("aura-klik.html") || page.is_empty() && e.info.click;
         let page = if !page.is_empty() {
             page
@@ -1011,7 +1011,7 @@ impl App {
             }
             if let Err(e) = engine::create_view(&env, hwnd, POP_ID, false) {
                 self.ext_pop = None;
-                self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Halaman tidak bisa dibuka."))));
+                self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The page could not be opened."))));
             }
         }
     }
@@ -1025,7 +1025,7 @@ impl App {
             let mut r = RECT::default();
             let _ = unsafe { GetClientRect(p.hwnd, &mut r) };
             v.bounds(r);
-            v.paper(0xffffff); // seperti di Chrome; banyak popup tidak menyetel latarnya sendiri
+            v.paper(0xffffff); // như trong Chrome; nhiều popup không tự đặt nền
             v.show(true);
             v.go(&p.url);
             if unsafe { IsWindowVisible(p.hwnd) }.as_bool() {
@@ -1042,13 +1042,13 @@ impl App {
         }
     }
 
-    /// Kirim kejadian ke ekstensi lewat halaman klik tersembunyi (perintah papan ketik, dsb).
+    /// Gửi sự kiện tới tiện ích qua trang nhấp chuột ẩn (lệnh bàn phím, v.v.).
     fn dispatch_ext(&mut self, id: &str, page: &str) {
         self.open_popup_page(id, page);
     }
 
-    /// Lebar panel samping saat terbuka; 0 bila tertutup. Dibatasi supaya
-    /// halaman web tetap dapat ruang di jendela sempit.
+    /// Chiều rộng panel bên khi mở; 0 nếu đóng. Giới hạn để
+    /// trang web vẫn có chỗ trong cửa sổ hẹp.
     pub(super) fn panel_w(&self, win_w: i32) -> i32 {
         if self.ext_panel.is_none() || self.minimized {
             return 0;
@@ -1057,13 +1057,13 @@ impl App {
         (full as f32 * super::ui::ease_out(self.panel_anim)) as i32
     }
 
-    /// Samakan jendela panel dengan tata letak: tepi kanan area isi, di bawah bilah alat.
+    /// Đồng bộ cửa sổ panel với bố cục: mép phải vùng nội dung, dưới thanh công cụ.
     pub(super) fn place_panel(&mut self, r: RECT, top: i32) {
         let w = self.panel_w(r.right);
         let head = self.s(PANEL_HEAD);
         let Some(p) = &mut self.ext_panel else { return };
         let h = (r.bottom - top).max(0);
-        // Jendela anak mulai di bawah kepala panel, yang digambar jendela utama.
+        // Cửa sổ con bắt đầu dưới đầu panel, do cửa sổ chính vẽ.
         unsafe {
             let _ = SetWindowPos(p.hwnd, None, r.right - w, top + head, w, (h - head).max(0), SWP_NOZORDER | SWP_NOACTIVATE);
             let _ = ShowWindow(p.hwnd, if w > 0 { SW_SHOWNA } else { SW_HIDE });
@@ -1074,7 +1074,7 @@ impl App {
         }
     }
 
-    /// Buka panel samping ekstensi. `page` kosong memakai side_panel manifest.
+    /// Mở panel bên của tiện ích. `page` trống dùng side_panel của manifest.
     pub(super) fn open_panel(&mut self, id: &str, page: &str) {
         let Some(e) = self.exts.iter().find(|e| e.id == id && !e.gone && e.on) else { return };
         let page = if page.is_empty() { e.info.side_panel.clone() } else { page.to_string() };
@@ -1108,7 +1108,7 @@ impl App {
         self.ext_panel = Some(ExtPanel { hwnd, id: id.to_string(), url, view: None });
         if let Err(e) = engine::create_view(&env, hwnd, PANEL_ID, false) {
             self.ext_panel = None;
-            self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Halaman tidak bisa dibuka."))));
+            self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("The page could not be opened."))));
             return;
         }
         self.sync();
@@ -1138,13 +1138,13 @@ impl App {
         }
     }
 
-    /// Nama ekstensi panel yang terbuka, untuk kepala panel.
+    /// Tên tiện ích của panel đang mở, cho đầu panel.
     pub(super) fn panel_name(&self) -> Option<String> {
         let p = self.ext_panel.as_ref()?;
         self.exts.iter().find(|e| e.id == p.id).map(|e| e.info.name.clone())
     }
 
-    /// Sesuaikan jendela dengan isi halamannya, dengan batas yang sama seperti Chrome.
+    /// Điều chỉnh cửa sổ theo nội dung trang của nó, với giới hạn giống Chrome.
     fn size_ext(&mut self, w: i32, h: i32) {
         let (w, h) = (self.s(w.clamp(240, 800)), self.s(h.clamp(80, 600)));
         let Some(p) = &self.ext_pop else { return };
@@ -1160,9 +1160,9 @@ impl App {
     }
 
 
-    // ---- Jembatan shim: contextMenus / omnibox / notifications ----
+    // ---- Cầu nối shim: contextMenus / omnibox / notifications ----
 
-    /// Kirim kejadian jembatan ke tiện ích qua trang klik tersembunyi.
+    /// Gửi sự kiện cầu nối tới tiện ích qua trang nhấp chuột ẩn.
     pub(super) fn dispatch_bridge(&mut self, id: &str, data: serde_json::Value) {
         let enc = data.to_string().replace('%', "%25").replace('#', "%23").replace('&', "%26");
         self.dispatch_ext(id, &format!("aura-klik.html#d={enc}"));
@@ -1171,7 +1171,7 @@ impl App {
     /// Nạp registry menu đã lưu và công bố ke máy web.
     pub(super) fn load_menus(&mut self) {
         let saved: std::collections::HashMap<String, serde_json::Value> =
-            load(&self.dir, "ekstensi-menu.json").unwrap_or_default();
+            load(&self.dir, "extension-menus.json").unwrap_or_default();
         self.publish_menus(&saved);
     }
 
@@ -1186,15 +1186,15 @@ impl App {
         }
     }
 
-    /// Muatan dari shim: registry menu, pemberitahuan, gợi ý omnibox.
+    /// Dữ liệu từ shim: registry menu, thông báo, gợi ý omnibox.
     pub(super) fn bridge(&mut self, id: &str, json: &str) {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(json) else { return };
         match v["t"].as_str().unwrap_or("") {
             "menus" => {
                 let mut saved: std::collections::HashMap<String, serde_json::Value> =
-                    load(&self.dir, "ekstensi-menu.json").unwrap_or_default();
+                    load(&self.dir, "extension-menus.json").unwrap_or_default();
                 saved.insert(id.to_string(), v["items"].clone());
-                Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "ekstensi-menu.json", &saved);
+                Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "extension-menus.json", &saved);
                 self.publish_menus(&saved);
             }
             "omni-sugg" => self.omni_sugg(id, &v),
@@ -1202,7 +1202,7 @@ impl App {
         }
     }
 
-    /// Mục menu context "action" của tiện ích, untuk menu icon toolbar Aura:
+    /// Mục menu context "action" của tiện ích, cho menu icon toolbar Aura:
     /// (menuItemId, tiêu đề, đã chọn, bật).
     pub(super) fn action_menu_items(&self, id: &str) -> Vec<(String, String, bool, bool)> {
         let registry = EXT_MENUS.lock().map(|g| g.clone()).unwrap_or_default();
@@ -1227,7 +1227,7 @@ impl App {
             .collect()
     }
 
-    /// Tiện ích omnibox khớp ketikan: (id, kata kunci, teks sesudahnya).
+    /// Tiện ích omnibox khớp nội dung gõ: (id, từ khóa, văn bản sau đó).
     pub(super) fn omni_match(&self, q: &str) -> Option<(String, String, String)> {
         if self.private {
             return None;
@@ -1288,9 +1288,9 @@ impl App {
         }
     }
 
-    // ---- tampilan ----
+    // ---- hiển thị ----
 
-    /// Lebar gugus ekstensi di toolbar: tombol puzzle + satu ikon per ekstensi tersemat.
+    /// Chiều rộng cụm tiện ích trên thanh công cụ: nút puzzle + một biểu tượng cho mỗi tiện ích đã ghim.
     pub(super) fn ext_w(&self) -> i32 {
         if self.live_exts().next().is_some() {
             self.s(38) + self.ext_bar().len() as i32 * self.s(34)
@@ -1299,22 +1299,22 @@ impl App {
         }
     }
 
-    /// Ekstensi yang ikonnya tampil di toolbar (tersemat), dengan nomor urut dan status aktif.
+    /// Tiện ích có biểu tượng hiển thị trên thanh công cụ (đã ghim), kèm số thứ tự và trạng thái hoạt động.
     pub(super) fn ext_bar(&self) -> Vec<(usize, bool)> {
         self.live_exts().filter(|(_, e)| e.pin).map(|(i, e)| (i, e.on)).collect()
     }
 
-    /// Ikon asli ekstensi ke-i, bila berhasil dimuat dari manifest.
+    /// Biểu tượng gốc của tiện ích thứ i, nếu nạp được từ manifest.
     pub(super) fn ext_icon(&self, i: usize) -> Option<&Image> {
         self.exts.get(i).and_then(|e| e.icon.as_ref())
     }
 
-    /// Data satu ekstensi untuk menu klik-kanan: (id, nama, aktif, tersemat).
+    /// Dữ liệu một tiện ích cho menu nhấp chuột phải: (id, tên, đang hoạt động, đã ghim).
     pub(super) fn ext_at(&self, i: usize) -> Option<(String, String, bool, bool)> {
         self.exts.get(i).filter(|e| !e.gone).map(|e| (e.id.clone(), e.info.name.clone(), e.on, e.pin))
     }
 
-    /// Tombol pasang di kotak alamat, saat halaman ekstensi di Chrome Web Store terbuka.
+    /// Nút cài trong hộp địa chỉ, khi trang tiện ích ở Chrome Web Store đang mở.
     pub(super) fn ext_offer(&self) -> Option<&'static str> {
         let t = &self.tabs[self.active];
         if self.private || t.page != Page::Web {
@@ -1322,11 +1322,11 @@ impl App {
         }
         let id = crx::store_id(&t.url)?;
         Some(if self.live_exts().any(|(_, e)| e.id == id) {
-            "Terpasang"
+            "Installed"
         } else if self.ext_busy.is_some() {
-            "Mengunduh…"
+            "Downloading…"
         } else {
-            "Pasang di Aura"
+            "Add to Aura"
         })
     }
 
@@ -1418,11 +1418,11 @@ impl App {
         let y0 = area.top + s(20) - self.scroll;
         let hero = rect(x, y0, w, s(104));
         let sub = if shown.len() == live.len() {
-            trf("{} terpasang", &[&live.len()])
+            trf("{} installed", &[&live.len()])
         } else {
-            trf("{} dari {} ekstensi", &[&shown.len(), &live.len()])
+            trf("{} of {} extensions", &[&shown.len(), &live.len()])
         };
-        self.hero(&c, hero, tr("Ekstensi"), &sub, "\u{EA86}");
+        self.hero(&c, hero, tr("Extensions"), &sub, "\u{EA86}");
         let mut y = y0 + s(118);
 
         // Hàng công cụ: tìm kiếm, lọc, chế độ nhà phát triển.
@@ -1433,7 +1433,7 @@ impl App {
         c.round(&inset(&sr, 1), s(18), op(lerp(k.field, k.hover, sg * 0.5)));
         c.text("\u{E721}", &rect(sr.left + s(12), sr.top, s(22), s(38)), &self.fonts.icon, k.dim, CENTER);
         let (qtext, qcol) = if self.ext_query.is_empty() {
-            (tr("Cari ekstensi").to_string(), k.dim)
+            (tr("Search extensions").to_string(), k.dim)
         } else {
             (format!("ext: {}", self.ext_query), k.text)
         };
@@ -1445,12 +1445,12 @@ impl App {
         let narrow = w < s(860);
         let mut cx = if narrow { x } else { sr.right + s(12) };
         let chip_y = if narrow { y + s(50) } else { y + s(2) };
-        for (f, label) in [(0u8, "Semua"), (1, "Aktif"), (2, "Nonaktif")] {
+        for (f, label) in [(0u8, "All"), (1, "Enabled"), (2, "Disabled")] {
             cx += self.ext_chip(&c, cx, chip_y, tr(label), self.ext_filter == f, Hit::Ext(f as usize, FILTER)) + s(8);
         }
         // Chế độ nhà phát triển ở góc phải, như Chrome/Brave.
         if !self.private {
-            let label = tr("Mode pengembang");
+            let label = tr("Developer mode");
             let lw = c.text_width(label, &self.fonts.semi);
             let tr_rect = rect(x + w - s(46), y + s(6), s(46), s(26));
             if !narrow {
@@ -1470,9 +1470,9 @@ impl App {
             let mut by = bar.top + s(6);
             let mut bx = x + s(14);
             for (glyph, label, code) in [
-                ("\u{E8B7}", "Muat yang belum dikemas", LOAD_UNPACKED),
-                ("\u{E7B8}", "Kemas ekstensi", PACK_PICK),
-                ("\u{E72C}", "Perbarui sekarang", UPDATE_NOW),
+                ("\u{E8B7}", "Load unpacked", LOAD_UNPACKED),
+                ("\u{E7B8}", "Pack extension", PACK_PICK),
+                ("\u{E72C}", "Update now", UPDATE_NOW),
             ] {
                 let bw = c.text_width(tr(label), &self.fonts.semi) + s(58);
                 if bx + bw > x + w - s(10) && bx > x + s(14) {
@@ -1492,14 +1492,14 @@ impl App {
             let mut bx = x;
             for (glyph, label, code, main) in [
                 ("\u{E719}", "Chrome Web Store", SHOP, true),
-                ("\u{E8E5}", "Muat dari berkas .crx", LOAD, false),
+                ("\u{E8E5}", "Load from .crx file", LOAD, false),
             ] {
                 let bw = c.text_width(tr(label), &self.fonts.semi) + s(58);
                 self.pill(&c, rect(bx, y, bw, s(38)), glyph, label, Hit::Ext(0, code), main);
                 bx += bw + s(10);
             }
             c.text(
-                tr("Seret berkas .crx ke jendela Aura untuk memasangnya."),
+                tr("Drag a .crx file onto the Aura window to install it."),
                 &RECT { left: bx + s(6), top: y, right: x + w, bottom: y + s(38) },
                 &self.fonts.small,
                 k.dim,
@@ -1508,7 +1508,7 @@ impl App {
             y += s(52);
         } else {
             c.text(
-                tr("Hanya ekstensi yang diizinkan yang berjalan di jendela privat ini."),
+                tr("Only allowed extensions run in this private window."),
                 &rect(x + s(4), y, w - s(8), s(24)),
                 &self.fonts.small,
                 k.dim,
@@ -1519,11 +1519,11 @@ impl App {
 
         if shown.is_empty() {
             let m = if self.private && live.is_empty() {
-                "Hanya ekstensi yang diizinkan yang berjalan di jendela privat ini."
+                "Only allowed extensions run in this private window."
             } else if live.is_empty() {
-                "Belum ada ekstensi. Buka Chrome Web Store, pilih satu, lalu klik Pasang di Aura."
+                "No extensions yet. Open Chrome Web Store, pick one, then click Add to Aura."
             } else {
-                "Tidak ada ekstensi yang cocok."
+                "No matching extensions."
             };
             self.empty(&c, rect(x, y, w, s(160)), "\u{EA86}", tr(m));
             self.scroll_max = (y + s(180) + self.scroll - area.bottom).max(0);
@@ -1584,7 +1584,7 @@ impl App {
                 LEFT,
             );
             let ver = if unpacked {
-                format!("{} · {}", version, tr("Belum dikemas"))
+                format!("{} · {}", version, tr("Unpacked"))
             } else {
                 version.clone()
             };
@@ -1606,7 +1606,7 @@ impl App {
             );
             let mut meta_y = r.top + s(118);
             if errors > 0 {
-                let label = trf("{} galat", &[&errors]);
+                let label = trf("{} errors", &[&errors]);
                 let bw = c.text_width(&label, &self.fonts.semi) + s(40);
                 let badge = rect(r.left + pad, meta_y, bw, s(26));
                 c.round(&badge, s(13), 0x33 << 24 | 0xb3543f);
@@ -1619,8 +1619,8 @@ impl App {
             }
             // Chân thẻ: chi tiết, tùy chọn, xóa, công tắc.
             let fy = r.bottom - s(52);
-            let dw = c.text_width(tr("Detail"), &self.fonts.semi) + s(44);
-            self.pill(&c, rect(r.left + pad, fy, dw, s(36)), "\u{E946}", "Detail", Hit::Ext(i, DETAILS), false);
+            let dw = c.text_width(tr("Details"), &self.fonts.semi) + s(44);
+            self.pill(&c, rect(r.left + pad, fy, dw, s(36)), "\u{E946}", "Details", Hit::Ext(i, DETAILS), false);
             let mut fx = r.left + pad + dw + s(8);
             if has_options && on {
                 self.button(&c, rect(fx, fy + s(1), s(34), s(34)), "\u{E713}", Hit::Ext(i, OPTIONS), true, Some(k.dim));
@@ -1661,8 +1661,8 @@ impl App {
             e.info.clone(),
         );
         let mut y = area.top + s(20) - self.scroll;
-        let bw = c.text_width(tr("Kembali"), &self.fonts.semi) + s(58);
-        self.pill(&c, rect(x, y, bw, s(38)), "\u{E72B}", "Kembali", Hit::Ext(0, BACK), false);
+        let bw = c.text_width(tr("Back"), &self.fonts.semi) + s(58);
+        self.pill(&c, rect(x, y, bw, s(38)), "\u{E72B}", "Back", Hit::Ext(0, BACK), false);
         y += s(52);
 
         // Thẻ đầu: biểu tượng, tên, phiên bản, mô tả, lỗi, hành động chính.
@@ -1682,9 +1682,9 @@ impl App {
         c.text(&info.name, &RECT { left: tx, top: y + s(20), right: x + w - s(190), bottom: y + s(52) }, &self.fonts.title, if on { k.text } else { k.dim }, LEFT);
         let meta = format!(
             "{} · {} · {}",
-            trf("Versi {}", &[&info.version]),
+            trf("Version {}", &[&info.version]),
             fmt_size(info.size),
-            if unpacked { tr("Belum dikemas (folder lokal)") } else { tr("Dari Chrome Web Store") }
+            if unpacked { tr("Unpacked (local folder)") } else { tr("From Chrome Web Store") }
         );
         c.text(&meta, &RECT { left: tx, top: y + s(52), right: x + w - s(190), bottom: y + s(76) }, &self.fonts.small, k.dim, LEFT);
         c.text(&id, &RECT { left: tx, top: y + s(76), right: x + w - s(190), bottom: y + s(96) }, &self.fonts.small, lerp(k.dim, k.field, 0.25), LEFT);
@@ -1724,16 +1724,16 @@ impl App {
         // Giới thiệu + liên kết.
         let mut links: Vec<(&str, &str, u8)> = Vec::new();
         if !info.options.is_empty() {
-            links.push(("\u{E713}", "Halaman pilihan", OPTIONS));
+            links.push(("\u{E713}", "Options page", OPTIONS));
         }
         if !unpacked {
-            links.push(("\u{E719}", "Lihat di Chrome Web Store", STORE_PAGE));
+            links.push(("\u{E719}", "View in Chrome Web Store", STORE_PAGE));
         }
         if !info.homepage.is_empty() {
-            links.push(("\u{E80F}", "Halaman beranda", HOMEPAGE));
+            links.push(("\u{E80F}", "Homepage", HOMEPAGE));
         }
         if self.set.ext_dev && !self.private {
-            links.push(("\u{E7B8}", "Kemas ekstensi", PACK));
+            links.push(("\u{E7B8}", "Pack extension", PACK));
         }
         let about_rows = if unpacked && !source.is_empty() { 1 } else { 0 };
         // Đếm trước số hàng nút để chiều cao thẻ khớp nội dung.
@@ -1748,9 +1748,9 @@ impl App {
             sim_rows = sim_rows.max(1);
         }
         let about_body = about_rows * s(24) + if sim_rows == 0 { s(6) } else { (sim_rows - 1) * s(48) + s(58) };
-        let mut cy = section(self, y, "Tentang ekstensi ini", about_body);
+        let mut cy = section(self, y, "About this extension", about_body);
         if about_rows > 0 {
-            c.text(tr("Folder sumber"), &rect(x + s(22), cy, s(150), s(24)), &self.fonts.small, k.dim, LEFT);
+            c.text(tr("Source folder"), &rect(x + s(22), cy, s(150), s(24)), &self.fonts.small, k.dim, LEFT);
             c.text(&source, &RECT { left: x + s(176), top: cy, right: x + w - s(22), bottom: cy + s(24) }, &self.fonts.small, k.text, LEFT);
             cy += s(24);
         }
@@ -1782,7 +1782,7 @@ impl App {
             0
         };
         let (mut sim_x, mut seg_rows) = (x + s(22), 1);
-        for label in ["Saat diklik", "Pada situs tertentu", "Pada semua situs"] {
+        for label in ["On click", "On specific sites", "On all sites"] {
             let chip_w = c.text_width(tr(label), &self.fonts.semi) + s(30);
             if sim_x + chip_w > x + w - s(16) && sim_x > x + s(22) {
                 sim_x = x + s(22);
@@ -1792,9 +1792,9 @@ impl App {
         }
         let perm_body =
             access_h + raw_h + s(10) + s(30) + (seg_rows - 1) * s(42) + s(46) + s(16) + sites_h + s(128) + s(6);
-        let mut cy = section(self, y, "Izin", perm_body);
+        let mut cy = section(self, y, "Permissions", perm_body);
         if info.access.is_empty() {
-            c.text(tr("Ekstensi ini tidak meminta izin khusus."), &rect(x + s(22), cy, w - s(44), s(24)), &self.fonts.small, k.dim, LEFT);
+            c.text(tr("This extension asks for no special permissions."), &rect(x + s(22), cy, w - s(44), s(24)), &self.fonts.small, k.dim, LEFT);
             cy += s(24);
         } else {
             for line in &info.access {
@@ -1805,19 +1805,19 @@ impl App {
         }
         if raw_h > 0 {
             cy += s(6);
-            c.text(tr("Izin mentah"), &rect(x + s(22), cy, w - s(44), s(20)), &self.fonts.small, k.dim, LEFT);
+            c.text(tr("Raw permissions"), &rect(x + s(22), cy, w - s(44), s(20)), &self.fonts.small, k.dim, LEFT);
             cy += s(20);
             c.para(&info.wants.join(", "), &RECT { left: x + s(22), top: cy, right: x + w - s(22), bottom: cy + raw_h - s(26) }, &self.fonts.small, lerp(k.dim, k.field, 0.2));
             cy += raw_h - s(26);
         }
         cy += s(10);
-        c.text(tr("Akses situs"), &rect(x + s(22), cy, w - s(44), s(24)), &self.fonts.semi, k.text, LEFT);
+        c.text(tr("Site access"), &rect(x + s(22), cy, w - s(44), s(24)), &self.fonts.semi, k.text, LEFT);
         cy += s(30);
         let mut sx = x + s(22);
         for (mode, label, code) in [
-            (crx::SITE_CLICK, "Saat diklik", SITE_CLICK),
-            (crx::SITE_SPECIFIC, "Pada situs tertentu", SITE_SPECIFIC),
-            (crx::SITE_ALL, "Pada semua situs", SITE_ALL),
+            (crx::SITE_CLICK, "On click", SITE_CLICK),
+            (crx::SITE_SPECIFIC, "On specific sites", SITE_SPECIFIC),
+            (crx::SITE_ALL, "On all sites", SITE_ALL),
         ] {
             let chip_w = c.text_width(tr(label), &self.fonts.semi) + s(30);
             if sx + chip_w > x + w - s(16) && sx > x + s(22) {
@@ -1828,7 +1828,7 @@ impl App {
         }
         cy += s(46);
         c.text(
-            tr("Perubahan berlaku setelah mesin web dinyalakan ulang."),
+            tr("Changes apply after the web engine restarts."),
             &rect(x + s(22), cy - s(8), w - s(44), s(20)),
             &self.fonts.small,
             k.dim,
@@ -1837,7 +1837,7 @@ impl App {
         cy += s(16);
         if site_access == crx::SITE_SPECIFIC {
             if sites.is_empty() {
-                c.text(tr("Belum ada situs yang diizinkan."), &rect(x + s(22), cy, w - s(220), s(22)), &self.fonts.small, k.dim, LEFT);
+                c.text(tr("No sites allowed yet."), &rect(x + s(22), cy, w - s(220), s(22)), &self.fonts.small, k.dim, LEFT);
             } else {
                 for site in &sites {
                     c.text(site, &RECT { left: x + s(22), top: cy, right: x + w - s(220), bottom: cy + s(22) }, &self.fonts.small, k.dim, LEFT);
@@ -1846,7 +1846,7 @@ impl App {
                 cy -= s(22);
             }
             if !self.private {
-                let label = "Ubah daftar situs";
+                let label = "Edit site list";
                 let bw = c.text_width(tr(label), &self.fonts.semi) + s(58);
                 self.pill(&c, rect(x + w - s(22) - bw, cy - s(6), bw, s(36)), "\u{E70F}", label, Hit::Ext(i, SITE_EDIT), false);
             }
@@ -1854,8 +1854,8 @@ impl App {
         }
         // Hai công tắc kiểu Chrome: riêng tư và URL tệp.
         for (title, sub, value, code) in [
-            ("Izinkan di jendela privat", "Hanya ekstensi yang diizinkan yang berjalan di jendela privat.", allow_private, ALLOW_PRIVATE),
-            ("Izinkan akses ke URL berkas", "Ekstensi bisa membaca berkas file:// di komputer ini.", allow_file, ALLOW_FILE),
+            ("Allow in private windows", "Only allowed extensions run in private windows.", allow_private, ALLOW_PRIVATE),
+            ("Allow access to file URLs", "The extension can read file:// files on this computer.", allow_file, ALLOW_FILE),
         ] {
             c.text(tr(title), &RECT { left: x + s(22), top: cy + s(4), right: x + w - s(90), bottom: cy + s(28) }, &self.fonts.semi, k.text, LEFT);
             c.text(tr(sub), &RECT { left: x + s(22), top: cy + s(28), right: x + w - s(90), bottom: cy + s(50) }, &self.fonts.small, k.dim, LEFT);
@@ -1864,7 +1864,7 @@ impl App {
         }
         if self.private {
             c.text(
-                tr("Kelola di jendela biasa untuk mengubah setelan ini."),
+                tr("Manage this in a normal window to change these settings."),
                 &rect(x + s(22), cy - s(6), w - s(44), s(22)),
                 &self.fonts.small,
                 k.dim,
@@ -1875,15 +1875,15 @@ impl App {
 
         // Phím tắt của tiện ích này.
         let cmd_h = if info.commands.is_empty() { s(24) } else { info.commands.len() as i32 * s(30) };
-        let mut cy = section(self, y, "Pintasan papan ketik", cmd_h + s(52));
+        let mut cy = section(self, y, "Keyboard shortcuts", cmd_h + s(52));
         if info.commands.is_empty() {
-            c.text(tr("Ekstensi ini tidak punya pintasan papan ketik."), &rect(x + s(22), cy, w - s(44), s(24)), &self.fonts.small, k.dim, LEFT);
+            c.text(tr("This extension has no keyboard shortcuts."), &rect(x + s(22), cy, w - s(44), s(24)), &self.fonts.small, k.dim, LEFT);
             cy += s(24);
         } else {
             for (name, key, desc) in &info.commands {
                 let label = if desc.is_empty() { name.clone() } else { desc.clone() };
                 c.text(&label, &RECT { left: x + s(22), top: cy, right: x + w - s(240), bottom: cy + s(30) }, &self.fonts.small, k.text, LEFT);
-                let key_text = if key.is_empty() { tr("Belum ditetapkan").to_string() } else { key.clone() };
+                let key_text = if key.is_empty() { tr("Not set").to_string() } else { key.clone() };
                 let kw = c.text_width(&key_text, &self.fonts.semi) + s(26);
                 let kr = rect(x + w - s(22) - kw, cy + s(2), kw, s(26));
                 c.round(&kr, s(8), op(k.page));
@@ -1891,17 +1891,17 @@ impl App {
                 cy += s(30);
             }
         }
-        let label = "Semua pintasan papan ketik";
+        let label = "All keyboard shortcuts";
         let bw = c.text_width(tr(label), &self.fonts.semi) + s(58);
         self.pill(&c, rect(x + s(22), cy + s(8), bw, s(38)), "\u{E765}", label, Hit::Ext(0, SHORTCUTS), false);
         y = cy + s(62) + s(16);
 
         // Kiểm tra (inspect).
-        let note = tr("Tekan F12 di tab itu untuk membuka DevTools. Service worker tidak bisa diperiksa langsung di Aura; yang dibuka adalah kode sumbernya.");
+        let note = tr("Press F12 in that tab to open DevTools. The service worker cannot be inspected directly in Aura; its source code opens instead.");
         let note_h = c.para_height(note, w - s(44), &self.fonts.small).min(s(52));
-        let mut cy = section(self, y, "Periksa tampilan", s(52) + note_h + s(10));
+        let mut cy = section(self, y, "Inspect views", s(52) + note_h + s(10));
         let mut bx = x + s(22);
-        for (glyph, label, code) in [("\u{E890}", "Buka halaman ekstensi", INSPECT), ("\u{E943}", "Service worker", INSPECT_SW)] {
+        for (glyph, label, code) in [("\u{E890}", "Open extension page", INSPECT), ("\u{E943}", "Service worker", INSPECT_SW)] {
             if code == INSPECT_SW && info.bg.is_empty() {
                 continue;
             }
@@ -1929,11 +1929,11 @@ impl App {
         let t = super::ui::ease_out(elapsed / 0.30);
         let x = (area.right - w) / 2 + ((1.0 - t) * s(22) as f32) as i32;
         let mut y = area.top + s(20) - self.scroll;
-        let bw = c.text_width(tr("Kembali"), &self.fonts.semi) + s(58);
-        self.pill(&c, rect(x, y, bw, s(38)), "\u{E72B}", "Kembali", Hit::Ext(0, BACK), false);
+        let bw = c.text_width(tr("Back"), &self.fonts.semi) + s(58);
+        self.pill(&c, rect(x, y, bw, s(38)), "\u{E72B}", "Back", Hit::Ext(0, BACK), false);
         y += s(52);
         let hero = rect(x, y, w, s(104));
-        self.hero(&c, hero, tr("Pintasan papan ketik"), tr("Pintasan dari semua ekstensi yang terpasang"), "\u{E765}");
+        self.hero(&c, hero, tr("Keyboard shortcuts"), tr("Shortcuts from all installed extensions"), "\u{E765}");
         y += s(120);
         let groups: Vec<(usize, String, Vec<(String, String, String)>)> = self
             .live_exts()
@@ -1941,7 +1941,7 @@ impl App {
             .map(|(i, e)| (i, e.info.name.clone(), e.info.commands.clone()))
             .collect();
         if groups.is_empty() {
-            self.empty(&c, rect(x, y, w, s(160)), "\u{E765}", tr("Belum ada ekstensi dengan pintasan papan ketik."));
+            self.empty(&c, rect(x, y, w, s(160)), "\u{E765}", tr("No extensions with keyboard shortcuts yet."));
             self.scroll_max = (y + s(180) + self.scroll - area.bottom).max(0);
             return;
         }
@@ -1960,7 +1960,7 @@ impl App {
                 for (cmd, key, desc) in &commands {
                     let label = if desc.is_empty() { cmd.clone() } else { desc.clone() };
                     c.text(&label, &RECT { left: x + s(22), top: cy, right: x + w - s(240), bottom: cy + s(32) }, &self.fonts.small, k.text, LEFT);
-                    let key_text = if key.is_empty() { tr("Belum ditetapkan").to_string() } else { key.clone() };
+                    let key_text = if key.is_empty() { tr("Not set").to_string() } else { key.clone() };
                     let kw = c.text_width(&key_text, &self.fonts.semi) + s(26);
                     let kr = rect(x + w - s(22) - kw, cy + s(3), kw, s(26));
                     c.round(&kr, s(8), op(k.page));

@@ -1,4 +1,4 @@
-//! Hubungan dengan Windows dan browser lain: browser default, dan bookmark yang bisa diimpor.
+//! Liên hệ với Windows và trình duyệt khác: trình duyệt mặc định và dấu trang có thể nhập.
 use crate::store::{entries, Bookmark, Entry, Visit, HISTORY_MAX};
 use std::path::{Path, PathBuf};
 use windows::core::{w, HSTRING, PCWSTR};
@@ -10,7 +10,7 @@ use windows::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
 const PROG: &str = "AuraHTML";
 const CLIENT: &str = "Software\\Clients\\StartMenuInternet\\Aura";
 
-/// Aura sudah menjadi browser default untuk alamat https.
+/// Aura đã là trình duyệt mặc định cho địa chỉ https.
 pub fn is_default() -> bool {
     unsafe {
         let Ok(r) = CoCreateInstance::<_, IApplicationAssociationRegistration>(&ApplicationAssociationRegistration, None, CLSCTX_INPROC_SERVER) else {
@@ -23,7 +23,7 @@ pub fn is_default() -> bool {
     }
 }
 
-/// Daftarkan Aura sebagai browser, khusus pengguna ini. Uninstaller menghapus kunci yang sama.
+/// Đăng ký Aura làm trình duyệt, riêng cho người dùng này. Trình gỡ cài đặt xóa cùng các khóa đó.
 fn register(exe: &Path) -> windows::core::Result<()> {
     let exe = exe.display();
     let (icon, open) = (format!("\"{exe}\",0"), format!("\"{exe}\" \"%1\""));
@@ -54,14 +54,14 @@ fn register(exe: &Path) -> windows::core::Result<()> {
     Ok(())
 }
 
-/// Windows hanya mengizinkan pengguna sendiri yang memilih, jadi halaman pengaturannya dibuka.
+/// Windows chỉ cho phép chính người dùng lựa chọn, nên trang cài đặt của nó được mở ra.
 pub fn ask_default() -> windows::core::Result<()> {
     register(&std::env::current_exe()?)?;
     unsafe { ShellExecuteW(None, w!("open"), w!("ms-settings:defaultapps?registeredAppUser=Aura"), PCWSTR::null(), PCWSTR::null(), SW_SHOWNORMAL) };
     Ok(())
 }
 
-/// Berkas bookmark dari browser Chromium di komputer ini: nama browser dan profilnya.
+/// Tệp dấu trang từ các trình duyệt Chromium trên máy này: tên trình duyệt và hồ sơ của nó.
 pub fn sources() -> Vec<(String, PathBuf)> {
     let env = |n: &str| PathBuf::from(std::env::var_os(n).unwrap_or_default());
     let (local, roam) = (env("LOCALAPPDATA"), env("APPDATA"));
@@ -78,7 +78,7 @@ pub fn sources() -> Vec<(String, PathBuf)> {
         dirs.push(root);
         dirs.sort();
         let found: Vec<PathBuf> = dirs.into_iter().map(|d| d.join("Bookmarks")).filter(|f| f.is_file() || f.with_file_name("History").is_file()).collect();
-        // Nama dan akun Google tiap profil, seperti yang tampil di browsernya sendiri.
+        // Tên và tài khoản Google của từng hồ sơ, như hiển thị trong chính trình duyệt đó.
         let state: serde_json::Value = found.first().and_then(|f| std::fs::read(f.parent()?.parent()?.join("Local State")).ok()).and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
         for f in &found {
             let profile = f.parent().and_then(|p| p.file_name()).unwrap_or_default().to_string_lossy();
@@ -90,9 +90,9 @@ pub fn sources() -> Vec<(String, PathBuf)> {
     out
 }
 
-/// Riwayat browser Chromium: alamat unik dengan kunjungan terakhirnya, paling banyak `HISTORY_MAX`.
-/// Basis datanya dikunci selama browsernya terbuka, jadi yang dibaca salinannya di `tmp`.
-/// SQLite-nya bawaan Windows, supaya Aura tidak perlu membawa pustaka sendiri.
+/// Lịch sử trình duyệt Chromium: địa chỉ duy nhất kèm lượt truy cập cuối, tối đa `HISTORY_MAX`.
+/// Cơ sở dữ liệu của nó bị khóa khi trình duyệt đang mở, nên bản sao trong `tmp` được đọc.
+/// SQLite của nó là của Windows tích hợp sẵn, để Aura không cần mang theo thư viện riêng.
 pub fn history(file: &Path, tmp: &Path) -> Vec<Visit> {
     if std::fs::copy(file, tmp).is_err() {
         return vec![];
@@ -129,14 +129,14 @@ unsafe fn sql_history(file: &Path) -> Option<Vec<Visit>> {
     .ok()?;
     let (mut db, mut q) = (std::ptr::null_mut(), std::ptr::null_mut());
     let mut out = vec![];
-    if open(path.as_ptr(), &mut db, 1 /* hanya baca */, std::ptr::null()) == 0 && prepare(db, sql.as_ptr(), -1, &mut q, std::ptr::null_mut()) == 0 {
+    if open(path.as_ptr(), &mut db, 1 /* chỉ đọc */, std::ptr::null()) == 0 && prepare(db, sql.as_ptr(), -1, &mut q, std::ptr::null_mut()) == 0 {
         let col = |i| {
             let p = text(q, i);
             if p.is_null() { String::new() } else { String::from_utf8_lossy(std::slice::from_raw_parts(p, size(q, i).max(0) as usize)).into_owned() }
         };
         while step(q) == 100 {
             let url = col(0);
-            // Chromium menghitung mikrodetik sejak 1601.
+            // Chromium đếm micro giây kể từ năm 1601.
             let time = (int(q, 2) / 1_000_000 - 11_644_473_600).max(0) as u64;
             if url.starts_with("http://") || url.starts_with("https://") {
                 let title = Some(col(1)).filter(|t| !t.is_empty()).unwrap_or_else(|| crate::store::host_of(&url).to_string());
@@ -178,16 +178,16 @@ fn unescape(s: &str) -> String {
     out + rest
 }
 
-/// Berkas bookmark HTML (format Netscape) yang diekspor semua browser besar.
+/// Tệp dấu trang HTML (định dạng Netscape) do mọi trình duyệt lớn xuất ra.
 fn read_html(raw: &[u8]) -> Option<Vec<Bookmark>> {
     let text = String::from_utf8_lossy(raw);
-    let low = text.to_ascii_lowercase(); // panjangnya sama, jadi posisinya berlaku untuk keduanya
+    let low = text.to_ascii_lowercase(); // độ dài như nhau, nên vị trí của nó áp dụng cho cả hai
     if !low.contains("netscape-bookmark") && !low.contains("<dt>") {
         return None;
     }
     let mut out = vec![];
     let mut at = 0;
-    // Folder yang sedang terbuka; `next` adalah judul yang isinya baru akan dimulai.
+    // Thư mục đang mở; `next` là tiêu đề mà nội dung của nó sắp bắt đầu.
     let (mut path, mut next): (Vec<String>, String) = Default::default();
     while let Some(n) = low[at..].find('<') {
         let tag = at + n;
@@ -196,7 +196,7 @@ fn read_html(raw: &[u8]) -> Option<Vec<Bookmark>> {
             let Some(open) = t.find('>').map(|n| tag + n) else { break };
             let end = low[open..].find("</h3").map_or(low.len(), |n| open + n);
             at = end.max(open + 1);
-            // Bar bookmark browser asal adalah tingkat teratas, bukan folder.
+            // Thanh dấu trang của trình duyệt nguồn là cấp cao nhất, không phải thư mục.
             let bar = low[tag..open].contains("personal_toolbar_folder") || low[tag..open].contains("unfiled_bookmarks_folder");
             next = if bar { String::new() } else { unescape(text[open + 1..end].split('<').next().unwrap_or("").trim()) };
             continue;
@@ -229,12 +229,12 @@ fn read_html(raw: &[u8]) -> Option<Vec<Bookmark>> {
     Some(out)
 }
 
-/// Folder bertingkat menjadi satu nama, karena folder Aura hanya satu tingkat.
+/// Thư mục lồng nhau thành một tên, vì thư mục Aura chỉ có một cấp.
 fn join(path: &[String]) -> String {
     path.iter().map(|p| p.trim()).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" / ")
 }
 
-/// Bookmark dalam format HTML yang bisa diimpor browser lain.
+/// Dấu trang ở định dạng HTML có thể nhập vào trình duyệt khác.
 pub fn to_html(marks: &[Bookmark]) -> String {
     let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;");
     let mut out = String::from(
@@ -256,12 +256,12 @@ pub fn to_html(marks: &[Bookmark]) -> String {
     out + "</DL><p>\r\n"
 }
 
-/// Isi berkas bookmark, baik milik Chromium (JSON) maupun hasil ekspor (HTML).
+/// Nội dung tệp dấu trang, dù là của Chromium (JSON) hay bản xuất (HTML).
 pub fn read(raw: &[u8]) -> Option<Vec<Bookmark>> {
     read_json(raw).or_else(|| read_html(raw))
 }
 
-/// Isi berkas bookmark, bar bookmark lebih dulu.
+/// Nội dung tệp dấu trang, thanh dấu trang trước.
 fn read_json(raw: &[u8]) -> Option<Vec<Bookmark>> {
     fn walk(v: &serde_json::Value, out: &mut Vec<Bookmark>, path: &mut Vec<String>) {
         let text = |k: &str| v.get(k).and_then(|x| x.as_str()).unwrap_or_default();
@@ -291,7 +291,7 @@ fn read_json(raw: &[u8]) -> Option<Vec<Bookmark>> {
     Some(out)
 }
 
-/// Sudah berapa lama pengguna tidak menyentuh tetikus atau papan ketik.
+/// Người dùng đã không chạm vào chuột hoặc bàn phím bao lâu.
 pub fn idle_ms() -> u32 {
     use windows::Win32::{System::SystemInformation::GetTickCount, UI::Input::KeyboardAndMouse::*};
     let mut l = LASTINPUTINFO { cbSize: size_of::<LASTINPUTINFO>() as u32, dwTime: 0 };
@@ -389,7 +389,7 @@ pub fn copy_image(png: &[u8]) -> bool {
 #[cfg(test)]
 mod tests {
     #[test]
-    fn berkas_html() {
+    fn html_file() {
         let raw = "<!DOCTYPE NETSCAPE-Bookmark-file-1><DL><p><DT><H3>Folder</H3><DL><p>\n<DT><A HREF=\"https://a.com/?x=1&amp;y=2\" ADD_DATE=\"1\" ICON=\"data:image/png;base64,AA\">A &lt;b&gt; &#39;é&#39; &x</A>\n<DT><a href='http://b.com/'></a><DT><A HREF=\"javascript:alert(1)\">js</A><DT><A HREF=\"place:x\">p</A>";
         let l = super::read(raw.as_bytes()).unwrap();
         let v: Vec<_> = l.iter().map(|b| (b.url.as_str(), b.title.as_str())).collect();
@@ -401,7 +401,7 @@ mod tests {
         assert_eq!(f, [("a", ""), ("b", "K & L / M"), ("c", "K & L"), ("d", "")]);
         let r = super::read(super::to_html(&d).as_bytes()).unwrap();
         assert_eq!(r.iter().map(|b| (b.title.as_str(), b.folder.as_str())).collect::<Vec<_>>(), f);
-        // Hasil ekspor terbaca kembali persis sama.
+        // Kết quả xuất đọc lại khớp chính xác.
         let again = super::read(super::to_html(&l).as_bytes()).unwrap();
         assert_eq!(again.iter().map(|b| (b.url.as_str(), b.title.as_str())).collect::<Vec<_>>(), v);
         assert!(super::read(b"bukan bookmark").is_none());

@@ -1,4 +1,4 @@
-//! Pembungkus tipis GDI/GDI+ untuk menggambar antarmuka tanpa HTML.
+//! Lớp bọc mỏng GDI/GDI+ để vẽ giao diện không dùng HTML.
 use crate::lang::rtl;
 use std::ptr::null_mut;
 use windows::core::{w, HSTRING};
@@ -16,7 +16,7 @@ pub fn hit(r: &RECT, x: i32, y: i32) -> bool {
     x >= r.left && x < r.right && y >= r.top && y < r.bottom
 }
 
-/// 0xRRGGBB menjadi COLORREF (0xBBGGRR).
+/// 0xRRGGBB thành COLORREF (0xBBGGRR).
 pub fn cr(rgb: u32) -> COLORREF {
     COLORREF((rgb & 0xff) << 16 | rgb & 0xff00 | rgb >> 16 & 0xff)
 }
@@ -47,7 +47,7 @@ fn embed_fonts() {
     });
 }
 
-/// `1`: gambarnya nyaris hitam, jadi hilang di latar gelap.
+/// `1`: ảnh của nó gần như đen, nên biến mất trên nền tối.
 pub struct Image(*mut GpBitmap, bool);
 
 impl Image {
@@ -56,7 +56,7 @@ impl Image {
         unsafe { GdipCreateBitmapFromStream(s, &mut b) };
         (!b.is_null()).then(|| Self(b, black(b)))
     }
-    /// Tidak seperti `from_file`, berkas asalnya tidak terkunci selama gambarnya dipakai.
+    /// Khác với `from_file`, tệp gốc không bị khóa trong lúc ảnh được dùng.
     pub fn from_bytes(raw: &[u8]) -> Option<Self> {
         Self::from_stream(&unsafe { SHCreateMemStream(Some(raw)) }?)
     }
@@ -132,7 +132,7 @@ impl Image {
     }
 }
 
-/// Hanya untuk ikon kecil: bagian yang terlihat hampir seluruhnya gelap.
+/// Chỉ cho biểu tượng nhỏ: phần nhìn thấy gần như toàn bộ tối.
 fn black(b: *mut GpBitmap) -> bool {
     let (mut w, mut h) = (0, 0);
     unsafe {
@@ -160,7 +160,7 @@ impl Drop for Image {
     }
 }
 
-/// Bitmap layar di memori, dipakai untuk double-buffer dan cache wallpaper.
+/// Bitmap màn hình trong bộ nhớ, dùng cho double-buffer và bộ nhớ đệm hình nền.
 pub struct Surface {
     pub dc: HDC,
     bmp: HBITMAP,
@@ -198,7 +198,7 @@ impl Surface {
         }
         s
     }
-    /// Tampilkan memenuhi ukuran lain (dipakai sebentar saat jendela diubah ukurannya).
+    /// Hiển thị lấp đầy kích thước khác (dùng thoáng qua khi cửa sổ thay đổi kích thước).
     pub fn stretch_to(&self, dc: HDC, x: i32, y: i32, w: i32, h: i32) {
         unsafe {
             SetStretchBltMode(dc, HALFTONE);
@@ -226,7 +226,7 @@ pub struct Font(pub HFONT);
 
 impl Font {
     pub fn new(px: i32, weight: i32, icon: bool) -> Self {
-        // Ikon Windows 11 bila ada; di Windows 10 pakai pendahulunya.
+        // Biểu tượng Windows 11 nếu có; trên Windows 10 dùng bản tiền nhiệm.
         let has = |f: &str| {
             let root = std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into());
             std::path::Path::new(&root).join("Fonts").join(f).exists()
@@ -302,7 +302,7 @@ pub const LEFT: DRAW_TEXT_FORMAT = DT_LEFT;
 pub const CENTER: DRAW_TEXT_FORMAT = DT_CENTER;
 pub const RIGHT: DRAW_TEXT_FORMAT = DT_RIGHT;
 
-/// Urutan baca teks: huruf Arab dan Ibrani disusun dari kanan ke kiri, termasuk angka dan tanda bacanya.
+/// Thứ tự đọc văn bản: chữ Ả Rập và Do Thái được sắp từ phải sang trái, kể cả số và dấu câu.
 fn reading(s: &str) -> DRAW_TEXT_FORMAT {
     let arabic = |c| matches!(c, '\u{590}'..='\u{8ff}' | '\u{fb1d}'..='\u{fdff}' | '\u{fe70}'..='\u{fefc}');
     if rtl() && s.chars().any(arabic) { DT_RTLREADING } else { DT_LEFT }
@@ -325,14 +325,14 @@ impl Canvas {
         Self { dc, g }
     }
 
-    /// Kanvas untuk bingkai langsung: interpolasi bilinear yang ringan.
-    /// Dipakai tiap frame, jadi dipilih yang murah; untuk ikon kecil dan foto
-    /// mungil bedanya tak terlihat.
+    /// Canvas cho khung trực tiếp: nội suy bilinear nhẹ.
+    /// Dùng mỗi khung hình, nên chọn loại rẻ; với biểu tượng nhỏ và ảnh
+    /// bé xíu thì khác biệt không nhìn thấy.
     pub fn new(dc: HDC) -> Self {
         Self::with_mode(dc, InterpolationModeBilinear)
     }
 
-    /// Kanvas mutu tinggi untuk gambar yang di-cache sekali (wallpaper, thumbnail).
+    /// Canvas chất lượng cao cho ảnh được lưu đệm một lần (hình nền, ảnh thu nhỏ).
     pub fn hq(dc: HDC) -> Self {
         Self::with_mode(dc, InterpolationModeHighQualityBicubic)
     }
@@ -345,7 +345,7 @@ impl Canvas {
         }
     }
 
-    /// Lapisan warna tembus pandang di atas satu area.
+    /// Lớp màu trong suốt trên một vùng.
     pub fn shade(&self, r: &RECT, argb: u32) {
         unsafe {
             let mut b = null_mut();
@@ -355,17 +355,17 @@ impl Canvas {
         }
     }
 
-    /// Kotak bersudut bulat; warna 0xAARRGGBB.
+    /// Hộp bo góc; màu 0xAARRGGBB.
     pub fn round(&self, r: &RECT, radius: i32, argb: u32) {
         self.round2(r, radius, argb, argb);
     }
 
-    /// Kotak bersudut bulat dengan gradasi warna dari kiri ke kanan.
+    /// Hộp bo góc với dải màu chuyển từ trái sang phải.
     pub fn round2(&self, r: &RECT, radius: i32, argb: u32, argb2: u32) {
         self.shape(r, argb, argb2, |p| add_round(p, r, radius));
     }
 
-    /// Bingkai bersudut bulat setebal `t`, digambar di dalam `r`.
+    /// Khung bo góc dày `t`, vẽ bên trong `r`.
     pub fn ring(&self, r: &RECT, radius: i32, t: i32, argb: u32, argb2: u32) {
         let inner = RECT { left: r.left + t, top: r.top + t, right: r.right - t, bottom: r.bottom - t };
         self.shape(r, argb, argb2, |p| {
@@ -374,7 +374,7 @@ impl Canvas {
         });
     }
 
-    /// Tutup keempat sudut `r` dengan warna latar, supaya gambar di dalamnya tampak bersudut bulat.
+    /// Phủ bốn góc của `r` bằng màu nền, để ảnh bên trong trông bo góc.
     pub fn corners(&self, r: &RECT, radius: i32, argb: u32) {
         self.shape(r, argb, argb, |p| {
             unsafe { GdipAddPathRectangleI(p, r.left - 1, r.top - 1, r.right - r.left + 2, r.bottom - r.top + 2) };
@@ -405,7 +405,7 @@ impl Canvas {
         }
     }
 
-    /// Busur setebal `t` di dalam `r`; sudut dalam derajat, 0 = kanan.
+    /// Cung dày `t` bên trong `r`; góc tính bằng độ, 0 = phải.
     pub fn arc(&self, r: &RECT, t: i32, argb: u32, start: f32, sweep: f32) {
         let i = t / 2;
         unsafe {
@@ -458,7 +458,7 @@ impl Canvas {
         }
     }
 
-    /// Gambar yang dipotong menjadi bersudut bulat.
+    /// Ảnh được cắt thành bo góc.
     pub fn image_round(&self, img: &Image, r: &RECT, radius: i32) {
         unsafe {
             let mut p = null_mut();
@@ -471,7 +471,7 @@ impl Canvas {
         }
     }
 
-    /// Gambar memenuhi area tanpa mengubah rasio (seperti "cover").
+    /// Ảnh lấp đầy vùng mà không đổi tỉ lệ (như "cover").
     pub fn cover(&self, img: &Image, w: i32, h: i32) {
         let (iw, ih) = img.size();
         let k = (w as f64 / iw as f64).max(h as f64 / ih as f64);
@@ -493,7 +493,7 @@ impl Canvas {
         }
     }
 
-    /// Teks beberapa baris.
+    /// Văn bản nhiều dòng.
     pub fn para(&self, s: &str, r: &RECT, font: &Font, rgb: u32) {
         let mut buf: Vec<u16> = s.encode_utf16().take(1000).collect();
         let mut r = *r;
@@ -501,7 +501,7 @@ impl Canvas {
             SelectObject(self.dc, font.0.into());
             SetBkMode(self.dc, TRANSPARENT);
             SetTextColor(self.dc, cr(rgb));
-            // Paragraf Arab rata kanan, karena barisnya dimulai dari sana.
+            // Đoạn Ả Rập căn phải, vì dòng của nó bắt đầu từ đó.
             let side = if reading(s) == DT_LEFT { DT_LEFT } else { DT_RIGHT | DT_RTLREADING };
             DrawTextW(self.dc, &mut buf, &mut r, side | DT_WORDBREAK | DT_NOPREFIX);
         }

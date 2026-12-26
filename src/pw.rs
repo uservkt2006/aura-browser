@@ -848,7 +848,7 @@ impl App {
 
     fn save_reading_file(&mut self) {
         if !self.private {
-            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "doc-sau.json", &self.reading);
+            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "reading-list.json", &self.reading);
         }
     }
 
@@ -1273,7 +1273,7 @@ impl App {
         // Lọc + xóa mục đã đọc.
         let mut bx = x;
         let by = y0 + s(168);
-        for (code, label) in [(0u8, "Tất cả"), (1, "Chưa đọc"), (2, "Đã đọc")] {
+        for (code, label) in [(0u8, "All time"), (1, "Chưa đọc"), (2, "Đã đọc")] {
             let bw = c.text_width(label, &self.fonts.semi) + s(40);
             self.pill(&c, rect(bx, by, bw, s(38)), "", label, Hit::ReadBtn(code), self.read_filter == code);
             bx += bw + s(8);

@@ -1,5 +1,5 @@
-//! Unduhan: angka diambil langsung dari mesin empat kali per detik, kecepatannya dihitung
-//! dari byte yang benar-benar diterima, bukan perkiraan.
+//! Tải xuống: con số lấy trực tiếp từ máy web bốn lần mỗi giây, tốc độ được tính
+//! từ số byte thực sự nhận được, không phải ước tính.
 use super::ui::*;
 use super::*;
 use webview2_com::Microsoft::Web::WebView2::Win32::ICoreWebView2DownloadOperation;
@@ -9,7 +9,7 @@ enum State { Run, Paused, Done, Stopped }
 
 pub struct Dl {
     op: Option<ICoreWebView2DownloadOperation>,
-    /// Ditulis ke daftar unduhan di disk (tidak untuk jendela privat dan Tab Bara).
+    /// Được ghi vào danh sách tải xuống trên đĩa (không áp dụng cho cửa sổ riêng tư và Tab Bara).
     keep: bool,
     path: PathBuf,
     host: String,
@@ -19,7 +19,7 @@ pub struct Dl {
     why: &'static str,
     marks: VecDeque<(Instant, i64)>,
     speed: f64,
-    /// Waktu aktif mengunduh, tanpa jeda.
+    /// Thời gian tải đang hoạt động, không tính tạm dừng.
     active: Duration,
     last: Instant,
     /// Mốc tải xong (unix giây), cho xóa lịch sử tải theo khoảng thời gian.
@@ -29,15 +29,15 @@ pub struct Dl {
 #[derive(serde::Serialize, serde::Deserialize)]
 struct Saved { path: PathBuf, host: String, size: i64, #[serde(default)] time: u64 }
 
-/// Jeda sesudah byte terakhir sebelum berkas yang utuh dianggap selesai.
+/// Khoảng chờ sau byte cuối trước khi tệp nguyên vẹn được coi là hoàn tất.
 const SETTLE: Duration = Duration::from_secs(2);
 
-/// Berkas di letak akhirnya sudah berukuran penuh. Selama diunduh, isinya ada di berkas sementara.
+/// Tệp ở vị trí cuối đã đủ kích thước. Trong lúc tải, nội dung của nó nằm trong tệp tạm.
 fn complete(path: &std::path::Path, total: i64) -> bool {
     std::fs::metadata(path).is_ok_and(|m| m.is_file() && m.len() as i64 == total)
 }
 
-/// Byte per detik dari jejak (waktu, byte). Saat data berhenti datang, angkanya ikut turun.
+/// Byte mỗi giây từ vệt (thời gian, byte). Khi dữ liệu ngừng đến, con số cũng giảm theo.
 fn rate(m: &VecDeque<(Instant, i64)>, now: Instant) -> f64 {
     let (Some(a), Some(b)) = (m.front(), m.back()) else { return 0.0 };
     let quiet = now.duration_since(b.0).as_secs_f64();
@@ -60,9 +60,9 @@ pub fn size(b: f64) -> String {
 fn left(secs: f64) -> String {
     let t = secs.ceil().max(1.0) as u64;
     match t {
-        0..=59 => trf("{} dtk", &[&t]),
-        60..=3599 => trf("{} mnt {} dtk", &[&(t / 60), &(t % 60)]),
-        _ => trf("{} jam {} mnt", &[&(t / 3600), &(t % 3600 / 60)]),
+        0..=59 => trf("{} s", &[&t]),
+        60..=3599 => trf("{} min {} s", &[&(t / 60), &(t % 60)]),
+        _ => trf("{} h {} min", &[&(t / 3600), &(t % 3600 / 60)]),
     }
 }
 
@@ -73,7 +73,7 @@ impl Dl {
     fn part(&self) -> f32 {
         if self.state == State::Done { 1.0 } else if self.total > 0 { (self.got as f32 / self.total as f32).clamp(0.0, 1.0) } else { 0.0 }
     }
-    /// `true`: mesin sudah selesai dengan unduhan ini, tidak perlu ditanya lagi.
+    /// `true`: máy web đã xong với lượt tải này, không cần hỏi nữa.
     fn poll(&mut self) -> bool {
         let Some(op) = &self.op else { return true };
         let now = Instant::now();
@@ -89,15 +89,15 @@ impl Dl {
         while self.marks.len() > 2 && now.duration_since(self.marks[0].0) > Duration::from_secs(3) {
             self.marks.pop_front();
         }
-        // Waktu pemeriksaan antivirus sesudah byte terakhir tidak ikut dihitung.
+        // Thời gian kiểm tra antivirus sau byte cuối không được tính.
         if self.state == State::Run && !self.whole() {
             self.active += now.duration_since(self.last);
         }
         self.last = now;
         let ended = matches!(r.end, Some(engine::DlEnd::Done));
         let state = match r.end {
-            // Semua byte sudah diterima dan berkasnya sudah bernama asli, tetapi mesin masih menunggu
-            // antivirus, kadang bermenit-menit. Berkasnya sudah utuh, jadi unduhannya dianggap selesai.
+            // Mọi byte đã nhận và tệp đã mang tên gốc, nhưng máy web vẫn chờ
+            // antivirus, đôi khi vài phút. Tệp đã nguyên vẹn, nên lượt tải được coi là hoàn tất.
             None if self.whole() && self.marks.back().is_none_or(|m| now.duration_since(m.0) > SETTLE) && complete(&self.path, self.total) => State::Done,
             None => State::Run,
             Some(engine::DlEnd::Done) => State::Done,
@@ -114,23 +114,23 @@ impl Dl {
         self.speed = if state == State::Run { rate(&self.marks, now) } else { 0.0 };
         ended
     }
-    /// Semua byte sudah diterima.
+    /// Mọi byte đã nhận.
     fn whole(&self) -> bool {
         self.total > 0 && self.got >= self.total
     }
     fn info(&self) -> String {
         let (got, total, speed) = (size(self.got as f64), size(self.total as f64), size(self.speed));
         match self.state {
-            State::Run if self.whole() => trf("Memeriksa berkas…  ·  {}", &[&got]),
+            State::Run if self.whole() => trf("Checking the file…  ·  {}", &[&got]),
             State::Run if self.total > 0 && self.speed > 0.0 => {
-                trf("{} dari {}  ·  {}/dtk  ·  sisa {}", &[&got, &total, &speed, &left((self.total - self.got) as f64 / self.speed)])
+                trf("{} of {}  ·  {}/s  ·  {} left", &[&got, &total, &speed, &left((self.total - self.got) as f64 / self.speed)])
             }
-            State::Run => trf("{}  ·  {}/dtk", &[&got, &speed]),
-            State::Paused => trf("Dijeda  ·  {} dari {}", &[&got, &total]),
+            State::Run => trf("{}  ·  {}/s", &[&got, &speed]),
+            State::Paused => trf("Paused  ·  {} of {}", &[&got, &total]),
             State::Done if self.active.as_secs_f64() > 0.3 => {
-                trf("Selesai  ·  {}  ·  rata-rata {}/dtk", &[&got, &size(self.got as f64 / self.active.as_secs_f64())])
+                trf("Done  ·  {}  ·  average {}/s", &[&got, &size(self.got as f64 / self.active.as_secs_f64())])
             }
-            State::Done => trf("Selesai  ·  {}", &[&got]),
+            State::Done => trf("Done  ·  {}", &[&got]),
             State::Stopped => tr(self.why).into(),
         }
     }
@@ -141,7 +141,7 @@ impl App {
         if self.private {
             return;
         }
-        for d in load::<Vec<Saved>>(&self.dir, "unduhan.json").unwrap_or_default() {
+        for d in load::<Vec<Saved>>(&self.dir, "downloads.json").unwrap_or_default() {
             self.dls.push(Dl {
                 op: None, keep: true, path: d.path, host: d.host, got: d.size, total: d.size, state: State::Done, why: "",
                 marks: VecDeque::new(), speed: 0.0, active: Duration::ZERO, last: Instant::now(), time: d.time,
@@ -154,7 +154,7 @@ impl App {
             .map(|d| Saved { path: d.path.clone(), host: d.host.clone(), size: d.got, time: d.time }).collect();
         let v = &v[v.len().saturating_sub(100)..];
         if !self.private {
-            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "unduhan.json", v);
+            Self::store(&self.dir, &mut self.save_warned, &mut self.modals, "downloads.json", v);
         }
     }
 
@@ -179,7 +179,7 @@ impl App {
         self.dls.iter().any(|d| d.state == State::Run)
     }
 
-    /// Perbarui semua unduhan yang belum selesai.
+    /// Cập nhật mọi lượt tải chưa hoàn tất.
     pub(super) fn dl_poll(&mut self) {
         let mut changed = false;
         for d in self.dls.iter_mut().filter(|d| d.op.is_some()) {
@@ -197,7 +197,7 @@ impl App {
     pub(super) fn dl_act(&mut self, i: usize, what: u8) {
         let Some(d) = self.dls.get_mut(i) else { return };
         match (what, &d.op) {
-            (0 | 3, _) if !d.path.exists() => self.modals.push(Modal::Msg(tr("Berkasnya sudah tidak ada di folder unduhan.").into())),
+            (0 | 3, _) if !d.path.exists() => self.modals.push(Modal::Msg(tr("The file is no longer in the downloads folder.").into())),
             (0, _) => unsafe {
                 windows::Win32::UI::Shell::ShellExecuteW(Some(self.hwnd), w!("open"), &HSTRING::from(d.path.as_path()), None, None, SW_SHOWNORMAL);
             },
@@ -212,7 +212,7 @@ impl App {
                 use std::os::windows::process::CommandExt;
                 let _ = std::process::Command::new("explorer.exe").raw_arg(format!("/select,\"{}\"", d.path.display())).spawn();
             }
-            // Berkas yang ditahan pemeriksaan keamanan diputuskan di panel bawaan mesin.
+            // Tệp bị kiểm tra bảo mật giữ lại được quyết định trong bảng tích hợp của máy web.
             (5, _) => {
                 if let Some(v) = self.tabs.iter().find_map(|t| t.view.as_ref()) {
                     v.downloads();
@@ -227,7 +227,7 @@ impl App {
         self.dl_poll();
     }
 
-    /// Lebar pil unduhan di toolbar; 0 bila tidak ada unduhan pada sesi ini.
+    /// Chiều rộng viên thuốc tải xuống trên thanh công cụ; 0 nếu không có lượt tải nào trong phiên này.
     pub(super) fn dl_pill_w(&self, w: i32) -> i32 {
         let show = self.dls.iter().any(|d| d.op.is_some() || d.active > Duration::ZERO);
         if show && w > self.s(700) { self.s(150) } else { 0 }
@@ -248,7 +248,7 @@ impl App {
         c.text("\u{E896}", &d, &self.fonts.tiny, self.ac(), CENTER);
         let text = if run.is_empty() {
             let d = self.dls.iter().rev().find(|d| d.op.is_some() || d.active > Duration::ZERO);
-            tr(match d.map(|d| d.state) { Some(State::Paused) => "Dijeda", Some(State::Stopped) => "Unduhan", _ => "Selesai" }).to_string()
+            tr(match d.map(|d| d.state) { Some(State::Paused) => "Paused", Some(State::Stopped) => "Downloads", _ => "Done" }).to_string()
         } else {
             format!("{:.0}%  ·  {}/s", part * 100.0, size(run.iter().map(|d| d.speed).sum()))
         };
@@ -270,17 +270,17 @@ impl App {
         let y0 = area.top + s(20) - self.scroll;
         let run = self.dls.iter().filter(|d| d.state == State::Run).count();
         let sub = if run > 0 {
-            trf("{} berjalan  ·  {}/dtk", &[&run, &size(self.dls.iter().map(|d| d.speed).sum())])
+            trf("{} running  ·  {}/s", &[&run, &size(self.dls.iter().map(|d| d.speed).sum())])
         } else {
-            trf("{} berkas", &[&n])
+            trf("{} in the list", &[&n])
         };
-        self.hero(&c, rect(x, y0, w, s(104)), tr("Unduhan"), &sub, "\u{E896}");
+        self.hero(&c, rect(x, y0, w, s(104)), tr("Downloads"), &sub, "\u{E896}");
         let y1 = y0 + s(120);
         if n == 0 {
-            self.empty(&c, rect(x, y1, w, s(160)), "\u{E896}", tr("Belum ada unduhan"));
+            self.empty(&c, rect(x, y1, w, s(160)), "\u{E896}", tr("No downloads yet"));
         }
         for at in 0..n {
-            let i = n - 1 - at; // terbaru di atas
+            let i = n - 1 - at; // mới nhất ở trên
             let r = rect(x, y1 + at as i32 * rh, w, rh - s(10));
             if r.top > area.bottom {
                 break;
@@ -292,17 +292,17 @@ impl App {
             let d = &self.dls[i];
             let (state, part, name, host, info, why) = (d.state, d.part(), d.name(), d.host.clone(), d.info(), d.why);
             let resumable = d.op.as_ref().is_some_and(engine::dl_can_resume);
-            // tombol, dari kanan ke kiri
+            // nút, từ phải sang trái
             let mut acts: Vec<(&str, &str, u8, bool)> = match state {
-                State::Run => vec![("\u{E711}", "Batal", 2, false), ("\u{E769}", "Jeda", 1, false)],
-                State::Paused => vec![("\u{E711}", "Batal", 2, false), ("\u{E768}", "Lanjut", 1, true)],
-                State::Done => vec![("\u{E8BB}", "", 4, false), ("\u{E8B7}", "Folder", 3, false), ("\u{E8A7}", "Buka", 0, true)],
+                State::Run => vec![("\u{E711}", "Cancel", 2, false), ("\u{E769}", "Pause", 1, false)],
+                State::Paused => vec![("\u{E711}", "Cancel", 2, false), ("\u{E768}", "Resume", 1, true)],
+                State::Done => vec![("\u{E8BB}", "", 4, false), ("\u{E8B7}", "Folder", 3, false), ("\u{E8A7}", "Open", 0, true)],
                 State::Stopped => vec![("\u{E8BB}", "", 4, false)],
             };
             if state == State::Stopped && why == engine::DL_HELD {
-                acts.push(("\u{EA18}", "Tinjau", 5, true));
+                acts.push(("\u{EA18}", "Review", 5, true));
             } else if state == State::Stopped && resumable {
-                acts.push(("\u{E768}", "Lanjut", 1, true));
+                acts.push(("\u{E768}", "Resume", 1, true));
             }
             let mut end = r.right - s(16);
             for (g, label, what, main) in acts {
@@ -316,7 +316,7 @@ impl App {
                     end -= bw + s(8);
                 }
             }
-            // lingkaran persentase
+            // vòng tròn phần trăm
             let ring = rect(r.left + s(16), r.top + s(18), s(52), s(52));
             c.arc(&ring, s(5), op(k.hover), 0.0, 360.0);
             let color = if state == State::Stopped { 0xb3543f } else { self.ac() };
@@ -351,7 +351,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn berkas_utuh() {
+    fn complete_file() {
         let f = std::env::temp_dir().join(format!("aura-uji-{}", std::process::id()));
         std::fs::write(&f, [0; 5]).unwrap();
         assert!(complete(&f, 5) && !complete(&f, 6));
@@ -363,7 +363,7 @@ mod tests {
     fn kecepatan_asli() {
         let t = Instant::now();
         let at = |ms: u64| t + Duration::from_millis(ms);
-        // 2 MB per detik, dicatat tiap 500 ms
+        // 2 MB mỗi giây, ghi mỗi 500 ms
         let m: VecDeque<_> = (0..=6).map(|i| (at(i * 500), i as i64 * 1_000_000)).collect();
         assert_eq!(rate(&m, at(3000)).round(), 2_000_000.0);
         assert_eq!(rate(&m, at(3400)).round(), 2_000_000.0);
@@ -373,7 +373,7 @@ mod tests {
     }
 
     #[test]
-    fn tulisan_ukuran() {
+    fn size_label() {
         assert_eq!(size(512.0 * 1024.0), "512 KB");
         assert_eq!(size(12.34 * 1048576.0), "12.3 MB");
         assert_eq!(size(2.5 * 1073741824.0), "2.5 GB");

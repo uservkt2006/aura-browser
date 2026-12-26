@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/uservkt2006/aura-browser/releases/latest/download/Aura-Setup.exe">
-    <img alt="Tải Aura cho Windows" src="https://img.shields.io/badge/T%E1%BA%A3i_Aura_cho_Windows-1.3.2-b98a44?style=for-the-badge">
+    <img alt="Tải Aura cho Windows" src="https://img.shields.io/badge/T%E1%BA%A3i_Aura_cho_Windows-1.4.0-b98a44?style=for-the-badge">
   </a>
 </p>
 
@@ -29,8 +29,17 @@ hồ sơ riêng kèm proxy từng hồ sơ, gợi ý tìm kiếm trực tuyến 
 tiện ích mở rộng (MV2/MV3, side panel), đồng bộ Aura Sync mã hóa đầu-cuối, quản lý mật khẩu,
 chụp màn hình, danh sách đọc sau và nhóm tab.
 
-Tính năng nổi bật (1.3.2):
+Tính năng nổi bật (1.4.0):
 
+- **Cử chỉ chuột + kéo thả siêu tốc**: giữ chuột phải kéo để quay lại/tiến/đầu-cuối trang/
+  tải lại/đóng-mở tab; kéo liên kết, ảnh hoặc chữ đã chọn thả ra vùng trống để mở tab mới.
+  **Tải video/âm thanh trên trang** từ menu chuột phải (tệp trực tiếp, không lách DRM).
+- **Quyền riêng tư minh bạch** (`aura://privacy`): không telemetry, không mã định danh;
+  liệt kê rõ Aura liên lạc máy chủ nào và tắt ở đâu, gồm công tắc tắt tự cập nhật bộ lọc
+  và tắt tự lấy logo dấu trang.
+- **RAM đo thật**: trên cùng máy ảo Windows không GPU, hồ sơ mới, Aura dùng 674 MB ở 5 tab
+  và 1.167 MB ở 10 tab so với 854 MB / 1.626 MB của trình duyệt phổ biến đi kèm Windows;
+  xem video trên máy không GPU tốn CPU hơn vì giải mã bằng CPU. Chi tiết trong ghi chú phát hành.
 - **Dấu trang đầy đủ**: chuột phải vào dấu trang/thư mục trên thanh dấu trang và trình quản lý
   để mở, mở tất cả, mở cửa sổ mới/riêng tư/nhóm tab, sửa, cắt/sao chép/dán, xóa, thêm trang/thư mục,
   sắp xếp theo tên, hiện/ẩn thanh dấu trang. Chuột phải vào trang/tab để thêm dấu trang.

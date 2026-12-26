@@ -1,5 +1,5 @@
-//! Logo situs untuk bookmark yang belum pernah dibuka di Aura.
-//! Diambil langsung dari situsnya sendiri, tanpa layanan perantara yang bisa melihat isi bookmark.
+//! Logo trang web cho dấu trang chưa từng mở trong Aura.
+//! Lấy trực tiếp từ chính trang web, không qua dịch vụ trung gian có thể thấy nội dung dấu trang.
 
 use crate::engine::stream_bytes;
 use crate::google::http_max;
@@ -14,14 +14,14 @@ use windows::Win32::UI::Shell::SHCreateMemStream;
 const SIDE: u32 = 64;
 const DAY: u64 = 24 * 3600;
 
-/// Belum ada, atau sudah cukup lama untuk dicek lagi. Berkas kosong menandai situs yang tidak memberi logo.
+/// Chưa có, hoặc đã đủ lâu để kiểm tra lại. Tệp trống đánh dấu trang không cấp logo.
 pub fn stale(dir: &Path, host: &str) -> bool {
     let Ok(m) = std::fs::metadata(icon_file(dir, host)) else { return true };
     let days = if m.len() == 0 { 3 } else { 30 };
     m.modified().ok().and_then(|t| t.elapsed().ok()).is_some_and(|t| t > Duration::from_secs(days * DAY))
 }
 
-/// Ambil logo situs `url` dan simpan. `true` bila ada logo baru.
+/// Lấy logo trang `url` và lưu. `true` khi có logo mới.
 pub fn fetch(dir: &Path, url: &str) -> bool {
     let _ = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) };
     let file = icon_file(dir, host_of(url));
@@ -31,7 +31,7 @@ pub fn fetch(dir: &Path, url: &str) -> bool {
             std::fs::write(&tmp, png).is_ok() && std::fs::rename(&tmp, &file).is_ok()
         }
         None => {
-            // Logo lama lebih baik daripada tidak ada; yang belum punya ditandai supaya tidak ditanya terus.
+            // Logo cũ tốt hơn không có; trang chưa có được đánh dấu để không bị hỏi mãi.
             if std::fs::metadata(&file).map_or(true, |m| m.len() == 0) {
                 let _ = std::fs::write(&file, []);
             }
@@ -59,7 +59,7 @@ fn find(url: &str) -> Option<Vec<u8>> {
     }
 }
 
-/// Alamat logo yang disebut halaman, yang paling pas ukurannya di depan.
+/// Địa chỉ logo trang nhắc tới, kích thước phù hợp nhất ở phía trước.
 fn links(html: &str, root: &str) -> Vec<String> {
     let mut out: Vec<(u32, String)> = Vec::new();
     for tag in html.split('<').filter(|t| t.get(..5).is_some_and(|n| n.eq_ignore_ascii_case("link ") || n.eq_ignore_ascii_case("link\n"))) {
@@ -74,11 +74,11 @@ fn links(html: &str, root: &str) -> Vec<String> {
             h if h.starts_with("https://") || h.starts_with("http://") => href,
             h if h.starts_with("//") => format!("{}:{h}", root.split(':').next().unwrap_or("https")),
             h if h.starts_with('/') => format!("{root}{h}"),
-            h if h.contains(':') => continue, // data: dan sejenisnya
+            h if h.contains(':') => continue, // data: và các loại tương tự
             h => format!("{root}/{h}"),
         };
         let size = attr(tag, "sizes").split(['x', 'X']).next().and_then(|n| n.trim().parse().ok()).unwrap_or(if touch { 180 } else { 16 });
-        // Ikon biasa didahulukan: ikon sentuh sering berlatar penuh.
+        // Biểu tượng thường được ưu tiên: biểu tượng cảm ứng thường có nền đầy.
         let rank = if size >= 32 { size + if touch { 10_000 } else { 0 } } else { 20_000 - size.min(31) };
         out.push((rank, full));
     }
@@ -100,7 +100,7 @@ fn attr(tag: &str, name: &str) -> String {
     String::new()
 }
 
-/// Baca gambar format apa pun yang dikenal Windows, pilih ukuran terbaik, lalu jadikan PNG kecil.
+/// Đọc ảnh ở mọi định dạng Windows biết, chọn kích thước tốt nhất, rồi biến thành PNG nhỏ.
 fn png(raw: &[u8]) -> Option<(u32, Vec<u8>)> {
     if raw.len() < 16 {
         return None;
@@ -152,7 +152,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn tautan_logo() {
+    fn logo_links() {
         let html = r#"<head><LINK rel="shortcut icon" href="/a.ico"><link rel="icon" type="image/svg+xml" href="/b.svg">
             <link href='//cdn.x/c.png?a=1&amp;b=2' sizes="96x96" rel='icon'><link rel="icon" sizes="32x32" href=d.png>
             <link rel="apple-touch-icon" href="https://x.y/t.png"><link rel="stylesheet" href="/icon.css"><link rel="icon" href="data:image/png,1">"#;
@@ -161,7 +161,7 @@ mod tests {
     }
 
     #[test]
-    fn jadi_png() {
+    fn to_png() {
         let _ = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) };
         let (w, p) = png(include_bytes!("../assets/aura.ico")).unwrap();
         assert!(w == 64 && p.starts_with(b"\x89PNG"));

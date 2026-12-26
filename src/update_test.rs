@@ -2,7 +2,7 @@ use super::*;
 use std::io::{Read, Write};
 
 #[test]
-fn banding_versi() {
+fn compare_versions() {
     assert!(newer("v1.0.1", "1.0.0") && newer("1.10", "1.9.9") && newer("2", "1.99.99"));
     assert!(!newer("1.0.0", "1.0.0") && !newer("0.9", "1.0.0") && !newer("beta", "1.0.0") && !newer("1.0.0.1", "1.0.0"));
 }
@@ -17,7 +17,7 @@ fn sumber_rilis() {
 
 /// Server tiruan menggantikan GitHub: sidik cocok diterima, sidik salah dan alamat asing ditolak.
 #[test]
-fn unduh_dan_cocokkan_sidik() {
+fn download_and_verify_hash() {
     let srv = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let base = format!("http://{}/", srv.local_addr().unwrap());
     let good: String = sha256(b"ISI INSTALLER").iter().map(|b| format!("{b:02X}")).collect();

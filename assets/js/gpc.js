@@ -1,0 +1,1 @@
+(()=>{try{Object.defineProperty(Navigator.prototype,'globalPrivacyControl',{get(){return true},enumerable:true,configurable:true})}catch(e){}})()

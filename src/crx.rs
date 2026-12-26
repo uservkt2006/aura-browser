@@ -1,4 +1,4 @@
-//! Ekstensi dari Chrome Web Store: unduh paketnya, cocokkan pemiliknya, bongkar, dan baca manifestnya.
+//! Tiện ích từ Chrome Web Store: tải gói của nó, đối chiếu chủ sở hữu, giải nén, và đọc manifest của nó.
 use crate::google::{http_max, sha256};
 use crate::lang::{tr, trf};
 use serde_json::Value;
@@ -13,54 +13,54 @@ pub struct Info {
     pub name: String,
     pub version: String,
     pub about: String,
-    /// Halaman tombol dan halaman pilihan, relatif terhadap folder ekstensi.
+    /// Trang nút và trang tùy chọn, tương đối so với thư mục tiện ích.
     pub popup: String,
     pub options: String,
-    /// Halaman panel samping (manifest `side_panel.default_path`), kosong bila tidak ada.
+    /// Trang panel bên (manifest `side_panel.default_path`), trống nếu không có.
     pub side_panel: String,
-    /// Perintah papan ketik manifest: (nama, pintasan bawaan mis. "Alt+Shift+C", keterangan).
-    /// Pintasan kosong berarti belum ditetapkan.
+    /// Lệnh bàn phím của manifest: (tên, phím tắt mặc định vd. "Alt+Shift+C", mô tả).
+    /// Phím tắt trống nghĩa là chưa được đặt.
     pub commands: Vec<(String, String, String)>,
-    /// Kata kunci omnibox manifest (`omnibox.keyword`), kosong bila tidak ada.
+    /// Từ khóa omnibox của manifest (`omnibox.keyword`), trống nếu không có.
     pub omnibox: String,
     pub icon: Option<PathBuf>,
-    /// Punya tombol tanpa halaman: kliknya diteruskan ke ekstensi.
+    /// Có nút không có trang: cú nhấp của nó được chuyển tiếp tới tiện ích.
     pub click: bool,
-    /// Yang bisa dilakukan ekstensi ini, dalam bahasa pengguna.
+    /// Những gì tiện ích này làm được, bằng ngôn ngữ của người dùng.
     pub access: Vec<String>,
-    /// Untuk pengelola skrip pengguna: nama-nama yang mungkin dipakai dunia terpisahnya.
+    /// Cho trình quản lý script người dùng: các tên thế giới tách biệt của nó có thể dùng.
     pub worlds: Vec<String>,
-    /// Izin mentah, untuk mengetahui apakah pembaruan meminta lebih dan untuk mode pengembang.
+    /// Quyền thô, để biết liệu bản cập nhật có yêu cầu thêm hay không và cho chế độ nhà phát triển.
     pub wants: Vec<String>,
-    /// Ukuran folder ekstensi di disk, byte.
+    /// Kích thước thư mục tiện ích trên đĩa, byte.
     pub size: u64,
-    /// Galat dan peringatan manifest: berkas yang hilang, format lama, dsb.
+    /// Lỗi và cảnh báo manifest: tệp bị thiếu, định dạng cũ, v.v.
     pub errors: Vec<String>,
-    /// Halaman beranda dari manifest (`homepage_url`), kosong bila tidak ada.
+    /// Trang chủ từ manifest (`homepage_url`), trống nếu không có.
     pub homepage: String,
-    /// Service worker atau halaman latar, untuk pemeriksaan (inspect).
+    /// Service worker hoặc trang nền, để kiểm tra (inspect).
     pub bg: String,
-    /// `host_permissions` yang sedang berlaku di manifest (sesudah penyesuaian akses situs).
+    /// `host_permissions` đang có hiệu lực trong manifest (sau khi điều chỉnh quyền truy cập trang web).
     pub hosts: Vec<String>,
 }
 
 impl Info {
-    /// Mengambil suara atau gambar tab, misalnya pengeras volume.
+    /// Lấy âm thanh hoặc hình ảnh tab, ví dụ bộ tăng âm lượng.
     pub fn captures(&self) -> bool {
         self.wants.iter().any(|w| w == "tabCapture")
     }
 }
 
 pub enum Msg {
-    /// Mesin web yang lama sudah berhenti; yang baru boleh dinyalakan.
+    /// Máy web cũ đã dừng; máy mới được phép khởi động.
     EngineOff,
-    /// Bookmark (None: tidak terbaca) dan riwayat dari browser lain.
+    /// Bookmark (None: không đọc được) và lịch sử từ trình duyệt khác.
     Imported(Option<Vec<crate::store::Bookmark>>, Vec<crate::store::Visit>),
-    /// Logo sebuah situs (nama host) baru saja disimpan.
+    /// Logo của một trang web (tên host) vừa được lưu.
     Icon(String),
     Ready(String, Info),
     Failed(String),
-    /// Kabar untuk pengguna dari pekerjaan latar (kemas, perbarui, muat folder).
+    /// Tin cho người dùng từ công việc nền (đóng gói, cập nhật, nạp thư mục).
     Note(String),
 }
 
@@ -68,7 +68,7 @@ fn valid(id: &str) -> bool {
     id.len() == 32 && id.bytes().all(|b| (b'a'..=b'p').contains(&b))
 }
 
-/// Id ekstensi bila alamat ini halaman ekstensi di Chrome Web Store.
+/// Id tiện ích nếu địa chỉ này là trang tiện ích ở Chrome Web Store.
 pub fn store_id(url: &str) -> Option<&str> {
     let path = url
         .strip_prefix("https://chromewebstore.google.com/")
@@ -81,8 +81,8 @@ pub fn folder(dir: &Path, id: &str) -> PathBuf {
     dir.join("ekstensi").join(id)
 }
 
-/// Sinyal dari shim ekstensi: navigasi ke `chrome-extension://<id>/aura-panel.html`
-/// atau `aura-popup.html` (boleh kèm `?p=<halaman>`). Mengembalikan (id, jenis, halaman).
+/// Tín hiệu từ shim tiện ích: điều hướng tới `chrome-extension://<id>/aura-panel.html`
+/// hoặc `aura-popup.html` (có thể kèm `?p=<halaman>`). Trả về (id, loại, trang).
 pub fn signal(url: &str) -> Option<(String, &'static str, String)> {
     let rest = url.strip_prefix("chrome-extension://")?;
     let (id, tail) = rest.split_once('/')?;
@@ -108,13 +108,13 @@ pub fn signal(url: &str) -> Option<(String, &'static str, String)> {
         }
     }
     if kind == "bridge" {
-        // Muatan jembatan adalah JSON dari shim; batasi ukurannya.
+        // Dữ liệu cầu nối là JSON từ shim; giới hạn kích thước của nó.
         if path.len() > 262_144 {
             path.clear();
         }
         return Some((id.to_string(), kind, path));
     }
-    // Halaman tujuan harus tetap di dalam folder ekstensi.
+    // Trang đích phải vẫn nằm trong thư mục tiện ích.
     if path.contains("..") || path.contains(':') || path.contains('\\') {
         path.clear();
     }
@@ -139,9 +139,9 @@ fn pct_decode(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// Id ekstensi bila sebuah unduhan sebenarnya paket CRX dari Chrome Web Store.
-/// Dikenali dari nama berkas `<id>_<versi>.crx` atau dari alamat layanan CRX,
-/// supaya paket ekstensi langsung dipasang, bukan diunduh sebagai berkas (lalu gagal).
+/// Id tiện ích nếu một lượt tải xuống thực ra là gói CRX từ Chrome Web Store.
+/// Nhận diện từ tên tệp `<id>_<versi>.crx` hoặc từ địa chỉ dịch vụ CRX,
+/// để gói tiện ích được cài trực tiếp, không tải xuống thành tệp (rồi lỗi).
 pub fn download_id(uri: &str, file: &str) -> Option<String> {
     let name = file.rsplit(['\\', '/']).next().unwrap_or(file).to_ascii_lowercase();
     let crx = name.ends_with(".crx") || uri.contains("/service/update2/crx") || uri.contains("/crx/blobs/");
@@ -170,7 +170,7 @@ fn varint(b: &mut &[u8]) -> Option<u64> {
     None
 }
 
-/// Isian bertipe byte dari satu pesan protobuf: (nomor, isi).
+/// Trường kiểu byte của một tin nhắn protobuf: (số, nội dung).
 fn fields(mut b: &[u8]) -> Option<Vec<(u64, &[u8])>> {
     let mut out = vec![];
     while !b.is_empty() {
@@ -185,8 +185,8 @@ fn fields(mut b: &[u8]) -> Option<Vec<(u64, &[u8])>> {
     Some(out)
 }
 
-/// Pisahkan paket CRX3 menjadi kunci publik pemiliknya dan arsip ZIP-nya.
-/// Paket yang kuncinya bukan milik `id` ditolak.
+/// Tách gói CRX3 thành khóa công khai của chủ sở hữu và kho lưu trữ ZIP của nó.
+/// Gói có khóa không thuộc về `id` bị từ chối.
 fn split<'a>(raw: &'a [u8], id: &str) -> Option<(&'a [u8], &'a [u8])> {
     let num = |at: usize| Some(u32::from_le_bytes(raw.get(at..at + 4)?.try_into().ok()?) as usize);
     if !raw.starts_with(b"Cr24") || num(4)? != 3 {
@@ -219,7 +219,7 @@ fn json(file: &Path) -> Option<Value> {
     serde_json::from_slice(raw.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&raw)).ok()
 }
 
-/// Teks manifest; `__MSG_nama__` diambil dari folder bahasa ekstensi.
+/// Văn bản manifest; `__MSG_nama__` lấy từ thư mục ngôn ngữ của tiện ích.
 fn text(dir: &Path, m: &Value, s: &str) -> String {
     let Some(key) = s.strip_prefix("__MSG_").and_then(|s| s.strip_suffix("__")) else { return s.into() };
     let code = crate::lang::code().replace('-', "_");
@@ -234,7 +234,7 @@ fn text(dir: &Path, m: &Value, s: &str) -> String {
     key.into()
 }
 
-/// Semua nama ekstensi dalam bahasa apa pun yang disediakannya. Mesin web memakai salah satunya.
+/// Mọi tên tiện ích bằng bất kỳ ngôn ngữ nào nó cung cấp. Máy web dùng một trong số đó.
 fn names(dir: &Path, m: &Value) -> Vec<String> {
     let raw = m["name"].as_str().unwrap_or_default();
     let mut out = vec![text(dir, m, raw)];
@@ -251,7 +251,7 @@ fn names(dir: &Path, m: &Value) -> Vec<String> {
     out
 }
 
-/// Berkas di dalam folder ekstensi; alamat yang keluar dari folder itu tidak dipakai.
+/// Tệp trong thư mục tiện ích; địa chỉ thoát ra khỏi thư mục đó không được dùng.
 fn page(v: &Value) -> String {
     let p = v.as_str().unwrap_or("").trim_start_matches('/');
     if p.contains("..") || p.contains(':') || p.contains('\\') { String::new() } else { p.into() }
@@ -262,28 +262,28 @@ fn access(wants: &[String]) -> Vec<String> {
     let every = |w: &String| w == "<all_urls>" || w.split_once("://").is_some_and(|(_, r)| r.starts_with("*/"));
     let mut out = vec![];
     if wants.iter().any(every) {
-        out.push(tr("Membaca dan mengubah isi semua situs yang kamu buka").to_string());
+        out.push(tr("Read and change content on every site you open").to_string());
     } else {
         let mut sites: Vec<&str> = wants.iter().filter(host).filter_map(|w| w.split("://").nth(1)?.split('/').next()).map(|h| h.trim_start_matches("*.")).collect();
         sites.sort();
         sites.dedup();
         if !sites.is_empty() {
             let more = if sites.len() > 3 { ", …" } else { "" };
-            out.push(trf("Membaca dan mengubah isi {}", &[&format!("{}{more}", sites[..sites.len().min(3)].join(", "))]));
+            out.push(trf("Read and change content on {}", &[&format!("{}{more}", sites[..sites.len().min(3)].join(", "))]));
         }
     }
     let has = |n: &[&str]| wants.iter().any(|w| n.contains(&w.as_str()));
     for (names, line) in [
-        (&["tabs", "webNavigation", "history"][..], "Melihat alamat yang kamu kunjungi"),
-        (&["downloads"][..], "Mengatur unduhan"),
-        (&["clipboardRead"][..], "Membaca papan klip"),
-        (&["proxy"][..], "Mengendalikan koneksi atau halaman"),
-        (&["nativeMessaging"][..], "Berbicara dengan aplikasi lain di komputer ini"),
-        (&["management"][..], "Mengatur ekstensi lain"),
-        (&["userScripts"][..], "Menjalankan skrip tambahan yang kamu pasang di dalamnya"),
-        (&["notifications"][..], "Menampilkan pemberitahuan"),
-        (&["identity"][..], "Masuk dengan akun Google"),
-        (&["debugger"][..], "Mengendalikan halaman yang dibuka untukmu"),
+        (&["tabs", "webNavigation", "history"][..], "See the addresses you visit"),
+        (&["downloads"][..], "Manage downloads"),
+        (&["clipboardRead"][..], "Read the clipboard"),
+        (&["proxy"][..], "Control your connection or pages"),
+        (&["nativeMessaging"][..], "Talk to other apps on this computer"),
+        (&["management"][..], "Manage other extensions"),
+        (&["userScripts"][..], "Run extra scripts that you add to it"),
+        (&["notifications"][..], "Show notifications"),
+        (&["identity"][..], "Sign in with a Google account"),
+        (&["debugger"][..], "Control pages it opens for you"),
     ] {
         if has(names) {
             out.push(tr(line).into());
@@ -292,16 +292,16 @@ fn access(wants: &[String]) -> Vec<String> {
     out
 }
 
-/// Baca manifest ekstensi yang sudah dibongkar.
+/// Đọc manifest tiện ích đã giải nén.
 pub fn read(dir: &Path) -> Result<Info, String> {
-    let m = json(&dir.join("manifest.json")).ok_or_else(|| tr("Paket ekstensinya rusak.").to_string())?;
+    let m = json(&dir.join("manifest.json")).ok_or_else(|| tr("The extension package is damaged.").to_string())?;
     if m.get("theme").is_some() || m.get("app").is_some() {
-        return Err(tr("Ini tema atau aplikasi Chrome, bukan ekstensi.").into());
+        return Err(tr("This is a Chrome theme or app, not an extension.").into());
     }
-    // MV3 adalah standar sekarang; MV2 diterima juga (mesin Chromium di WebView2
-    // masih memuatnya untuk banyak ekstensi lama) — lihat adapt() untuk latar MV2.
+    // MV3 là tiêu chuẩn hiện nay; MV2 cũng được chấp nhận (máy Chromium trong WebView2
+    // vẫn nạp nó cho nhiều tiện ích cũ) — xem adapt() cho nền MV2.
     if !matches!(m["manifest_version"].as_u64(), Some(2) | Some(3)) {
-        return Err(tr("Ekstensi ini memakai format lama (Manifest V2) yang sudah tidak didukung mesin Chromium.").into());
+        return Err(tr("This extension uses the old Manifest V2 format, which the Chromium engine no longer supports.").into());
     }
     let list = |v: &Value| -> Vec<String> { v.as_array().into_iter().flatten().filter_map(|x| x.as_str()).map(String::from).collect() };
     let mut wants = list(&m["permissions"]);
@@ -316,7 +316,7 @@ pub fn read(dir: &Path) -> Result<Info, String> {
         (!p.is_empty()).then(|| dir.join(p))
     });
     let options = page(&m["options_ui"]["page"]);
-    // MV2 memakai browser_action/page_action; MV3 memakai action.
+    // MV2 dùng browser_action/page_action; MV3 dùng action.
     let mut popup = page(&m["action"]["default_popup"]);
     if popup.is_empty() {
         popup = page(&m["browser_action"]["default_popup"]);
@@ -347,20 +347,20 @@ pub fn read(dir: &Path) -> Result<Info, String> {
     };
     let homepage = m["homepage_url"].as_str().or_else(|| m["homepage"].as_str()).unwrap_or("").trim().to_string();
     let homepage = if homepage.starts_with("https://") || homepage.starts_with("http://") { homepage } else { String::new() };
-    // Galat yang bisa dilihat pengguna di kartu dan halaman detail, seperti Chrome.
+    // Lỗi người dùng thấy được trên thẻ và trang chi tiết, như Chrome.
     let mut errors = Vec::new();
     if m["manifest_version"].as_u64() == Some(2) {
-        errors.push(tr("Manifest V2 lama; sebagian fitur mungkin tidak berjalan.").to_string());
+        errors.push(tr("Old Manifest V2; some features may not work.").to_string());
     }
     if m["name"].as_str().is_none_or(|n| n.trim().is_empty()) {
-        errors.push(tr("Manifest tidak punya nama.").to_string());
+        errors.push(tr("The manifest has no name.").to_string());
     }
     if m["version"].as_str().is_none_or(|n| n.trim().is_empty()) {
-        errors.push(tr("Manifest tidak punya versi.").to_string());
+        errors.push(tr("The manifest has no version.").to_string());
     }
     let mut check = |p: &str| {
         if !p.is_empty() && !dir.join(p).is_file() {
-            errors.push(trf("Berkas {} tidak ditemukan.", &[&p]));
+            errors.push(trf("File {} not found.", &[&p]));
         }
     };
     check(&popup);
@@ -433,7 +433,7 @@ fn address(id: &str, version: &str, response: &str) -> String {
     )
 }
 
-/// Id ekstensi dari header CRX3 (signed_header_data → crx_id), untuk berkas `.crx` mana pun.
+/// Id tiện ích từ header CRX3 (signed_header_data → crx_id), cho bất kỳ tệp `.crx` nào.
 fn header_id(raw: &[u8]) -> Option<String> {
     let num = |at: usize| Some(u32::from_le_bytes(raw.get(at..at + 4)?.try_into().ok()?) as usize);
     if !raw.starts_with(b"Cr24") || num(4)? != 3 {
@@ -445,11 +445,11 @@ fn header_id(raw: &[u8]) -> Option<String> {
     (cid.len() == 16).then(|| cid.iter().flat_map(|b| [b >> 4, b & 15]).map(|n| (b'a' + n) as char).collect())
 }
 
-/// Siapkan ekstensi dari berkas `.crx` yang dipilih pengguna (bukan dari toko).
-/// Id diambil dari header paket, lalu kuncinya dicocokkan dan paketnya dibongkar.
+/// Chuẩn bị tiện ích từ tệp `.crx` người dùng chọn (không phải từ cửa hàng).
+/// Id lấy từ header gói, rồi khóa của nó được đối chiếu và gói được giải nén.
 pub fn open_file(dir: &Path, file: &Path) -> Result<(String, Info), String> {
-    let bad = || tr("Paket ekstensinya rusak.").to_string();
-    // Ukuran dicek dulu supaya berkas raksasa tidak dimuat ke memori.
+    let bad = || tr("The extension package is damaged.").to_string();
+    // Kích thước được kiểm tra trước để tệp khổng lồ không bị nạp vào bộ nhớ.
     if std::fs::metadata(file).map_err(|e| e.to_string())?.len() > MAX as u64 {
         return Err(bad());
     }
@@ -460,9 +460,9 @@ pub fn open_file(dir: &Path, file: &Path) -> Result<(String, Info), String> {
     Ok((id, info))
 }
 
-/// Penyesuai API tab untuk ekstensi. WebView2 tidak menyuntikkan skrip ke halaman ekstensi,
-/// jadi `adapt` menaruhnya di berkas ekstensi itu sendiri.
-const SHIM: &str = include_str!("../assets/ekstensi.js");
+/// Bộ thích ứng API tab cho tiện ích. WebView2 không chèn script vào trang tiện ích,
+/// nên `adapt` đặt nó trong chính tệp của tiện ích.
+const SHIM: &str = include_str!("../assets/js/extension-shim.js");
 
 fn shim_hash() -> String {
     let mut h: u32 = 0x811c_9dc5;
@@ -472,14 +472,14 @@ fn shim_hash() -> String {
     format!("{h:08x}")
 }
 
-/// Alamat shim berpenanda isi: mesin web meng-cache modul service worker,
-/// jadi shim baru hanya terbaca bila alamat impornya ikut berubah.
+/// Địa chỉ shim kèm dấu nội dung: máy web cache module service worker,
+/// nên shim mới chỉ đọc được nếu địa chỉ import của nó cũng thay đổi.
 fn shim_url() -> String {
     format!("/aura-ekstensi.js?v={}", shim_hash())
 }
 
-/// Nama berkas pembungkus worker, ikut berubah bersama shim supaya mesin
-/// mendaftarkan service worker baru dan tidak menjalankan shim lama dari cache.
+/// Tên tệp bao bọc worker, thay đổi cùng shim để máy
+/// đăng ký service worker mới và không chạy shim cũ từ cache.
 fn worker_name() -> String {
     format!("aura-latar-{}.js", shim_hash())
 }
@@ -492,7 +492,7 @@ fn tag() -> String {
     format!("<script src=\"{}\"></script>", shim_url())
 }
 
-/// Tulis hanya bila isinya berubah; true bila berubah.
+/// Chỉ ghi khi nội dung thay đổi; true nếu thay đổi.
 fn put(file: &Path, text: &[u8]) -> std::io::Result<bool> {
     if std::fs::read(file).is_ok_and(|b| b == text) {
         return Ok(false);
@@ -501,13 +501,13 @@ fn put(file: &Path, text: &[u8]) -> std::io::Result<bool> {
     Ok(true)
 }
 
-/// Halaman dengan penyesuai sebagai skrip pertamanya. None bila tidak perlu diubah.
+/// Trang có bộ thích ứng làm script đầu tiên của nó. None nếu không cần thay đổi.
 fn tagged(html: &[u8]) -> Option<Vec<u8>> {
     let low = html.to_ascii_lowercase();
     let find = |w: &str, from: usize| low[from..].windows(w.len()).position(|x| x == w.as_bytes()).map(|n| n + from);
     let script = find("<script", 0)?;
     if let Some(at) = find("/aura-ekstensi.js", 0) {
-        // Sudah terpasang: segarkan penanda isinya bila shim berubah.
+        // Đã cài: làm mới dấu nội dung của nó nếu shim thay đổi.
         let end = html[at..].iter().position(|b| *b == b'"' || *b == b'\'').map(|n| at + n)?;
         let want = shim_url();
         if &html[at..end] == want.as_bytes() {
@@ -541,7 +541,7 @@ fn pages(dir: &Path, depth: u8, changed: &mut bool) -> std::io::Result<()> {
     Ok(())
 }
 
-/// Versi sedikit lebih tinggi: mesin web hanya membaca ulang service worker bila versinya berubah.
+/// Phiên bản cao hơn một chút: máy web chỉ đọc lại service worker nếu phiên bản thay đổi.
 fn bump(v: &str) -> String {
     let mut n: Vec<u32> = v.split('.').map(|x| x.parse().unwrap_or(0)).collect();
     let full = n.len() >= 4;
@@ -552,20 +552,20 @@ fn bump(v: &str) -> String {
     n.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(".")
 }
 
-/// Pasang penyesuai Aura di folder ekstensi. Aman dijalankan berulang kali.
-/// `known`: ekstensinya sudah pernah dimuat mesin web.
+/// Cài bộ thích ứng Aura vào thư mục tiện ích. An toàn khi chạy lặp lại.
+/// `known`: tiện ích đã từng được máy web nạp.
 pub fn adapt(dir: &Path, known: bool) -> std::io::Result<()> {
     let file = dir.join("manifest.json");
     let Some(mut m) = json(&file) else { return Ok(()) };
     let mut changed = put(&dir.join("aura-ekstensi.js"), SHIM.as_bytes())?;
     changed |= put(&dir.join("aura-klik.html"), format!("<!doctype html><title>Aura</title>{}", tag()).as_bytes())?;
-    // Halaman sinyal: shim menavigasi ke sini untuk meminta Aura membuka panel
-    // samping / popup (chrome.sidePanel.open dan action.openPopup tidak punya
-    // tuan rumah UI di WebView2). Navigasinya dicegat mesin sebelum dimuat.
+    // Trang tín hiệu: shim điều hướng tới đây để yêu cầu Aura mở panel
+    // bên / popup (chrome.sidePanel.open và action.openPopup không có
+    // máy chủ UI trong WebView2). Điều hướng của nó bị máy chặn trước khi nạp.
     for signal in ["aura-panel.html", "aura-popup.html", "aura-bridge.html"] {
         changed |= put(&dir.join(signal), format!("<!doctype html><title>Aura</title>{}", tag()).as_bytes())?;
     }
-    // MV2: skrip latar dibungkus halaman latar supaya shim ikut berjalan di sana.
+    // MV2: script nền được bao bọc bằng trang nền để shim cũng chạy ở đó.
     if m["manifest_version"].as_u64() == Some(2) {
         if let Some(scripts) = m["background"]["scripts"].as_array().cloned() {
             let mut html = format!("<!doctype html><title>Aura</title>{}", tag());
@@ -582,16 +582,16 @@ pub fn adapt(dir: &Path, known: bool) -> std::io::Result<()> {
         }
     }
     if m["permissions"].as_array().is_some_and(|l| l.iter().any(|x| x == "userScripts")) {
-        changed |= put(&dir.join("aura-skrip.js"), include_bytes!("../assets/skrip.js"))?;
-        changed |= put(&dir.join("aura-kode.js"), include_bytes!("../assets/kode.js"))?;
+        changed |= put(&dir.join("aura-skrip.js"), include_bytes!("../assets/js/user-script-runner.js"))?;
+        changed |= put(&dir.join("aura-kode.js"), include_bytes!("../assets/js/user-script-code.js"))?;
     }
     pages(dir, 0, &mut changed)?;
     let own = page(&m["background"]["service_worker"]);
     let (base, name) = own.rsplit_once('/').map_or(("", own.as_str()), |(b, n)| (b, n));
     if !own.is_empty() {
-        // Pembungkusnya di folder yang sama, supaya alamat relatif di dalam kode ekstensi tidak berubah.
-        // Bila sudah terbungkus, nama worker aslinya dibaca kembali dari pembungkus lama,
-        // dan pembungkus ditulis ulang supaya penanda isi shim selalu segar.
+        // Lớp bao bọc ở cùng thư mục, để địa chỉ tương đối trong mã tiện ích không thay đổi.
+        // Nếu đã được bao bọc, tên worker gốc được đọc lại từ lớp bao bọc cũ,
+        // và lớp bao bọc được ghi lại để dấu nội dung shim luôn mới.
         let original = if is_wrapper(name) {
             std::fs::read_to_string(dir.join(base).join(name)).ok().and_then(|old| {
                 old.split('"').find(|s| s.starts_with("./")).map(|s| s[2..].to_string())
@@ -999,12 +999,12 @@ pub fn pack_zip(folder: &Path, name: &str) -> Result<PathBuf, String> {
     if run.status.success() && out.is_file() {
         Ok(out)
     } else {
-        Err(tr("Mengemas ekstensi gagal.").to_string())
+        Err(tr("Packing the extension failed.").to_string())
     }
 }
 
-/// Izin `activeTab` baru berlaku setelah klik di tombol asli peramban, yang tidak ada di WebView2.
-/// Gantinya akses situs biasa, yang ikut ditampilkan di pertanyaan sebelum memasang.
+/// Quyền `activeTab` chỉ có hiệu lực sau cú nhấp vào nút gốc của trình duyệt, vốn không có trong WebView2.
+/// Thay vào đó là quyền truy cập trang web thông thường, cũng được hiển thị trong câu hỏi trước khi cài.
 fn widen(m: &mut Value) {
     let has = |m: &Value, k: &str, w: &str| m[k].as_array().is_some_and(|l| l.iter().any(|x| x == w));
     if has(m, "permissions", "activeTab") && has(m, "permissions", "scripting") && !has(m, "host_permissions", "<all_urls>") {
@@ -1015,15 +1015,15 @@ fn widen(m: &mut Value) {
     }
 }
 
-/// Unduh ekstensi dan siapkan di `<id>.baru`. Belum dipasang ke mesin.
-/// Unduhannya lewat HTTPS dari Google, dan kunci di paketnya harus cocok dengan `id`.
+/// Tải tiện ích xuống và chuẩn bị trong `<id>.baru`. Chưa cài vào máy.
+/// Lượt tải của nó qua HTTPS từ Google, và khóa trong gói phải khớp với `id`.
 pub fn fetch(dir: &Path, id: &str, wide: bool) -> Result<Info, String> {
-    let bad = || tr("Paket ekstensinya rusak.").to_string();
+    let bad = || tr("The extension package is damaged.").to_string();
     if !valid(id) {
         return Err(bad());
     }
     let raw = http_max("GET", &address(id, "%26installsource%3Dondemand", "redirect"), "", &[], MAX).map_err(|e| match e.as_str() {
-        "HTTP 204" | "HTTP 404" => tr("Chrome Web Store tidak menyediakan ekstensi ini untuk Aura.").into(),
+        "HTTP 204" | "HTTP 404" => tr("Chrome Web Store does not offer this extension to Aura.").into(),
         _ => e,
     })?;
     let (key, zip) = split(&raw, id).ok_or_else(bad)?;
@@ -1040,17 +1040,17 @@ fn unpack(dir: &Path, id: &str, key: &[u8], zip: &[u8], wide: bool) -> Result<In
     let out = (|| {
         let file = new.join("paket.zip");
         std::fs::write(&file, zip).map_err(e)?;
-        // tar bawaan Windows membaca ZIP dan menolak nama berkas yang keluar dari folder tujuan.
+        // tar tích hợp sẵn của Windows đọc ZIP và từ chối tên tệp thoát ra khỏi thư mục đích.
         let tar = PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_else(|| "C:\\Windows".into())).join("System32\\tar.exe");
         let run = std::process::Command::new(tar).arg("-xf").arg(&file).arg("-C").arg(&new).creation_flags(0x0800_0000).output().map_err(e)?;
         std::fs::remove_file(&file).map_err(e)?;
         if !run.status.success() {
-            return Err(tr("Paket ekstensinya rusak.").to_string());
+            return Err(tr("The extension package is damaged.").to_string());
         }
-        // Folder tanda tangan toko tidak diterima mesin untuk ekstensi yang dimuat dari folder.
+        // Thư mục chữ ký cửa hàng không được máy chấp nhận cho tiện ích nạp từ thư mục.
         let _ = std::fs::remove_dir_all(new.join("_metadata"));
         read(&new)?;
-        // Dengan kunci aslinya, id ekstensi sama seperti di Chrome.
+        // Với khóa gốc của nó, id tiện ích giống như trong Chrome.
         let file = new.join("manifest.json");
         let mut m = json(&file).unwrap_or_default();
         m["key"] = b64(key).into();
@@ -1070,7 +1070,7 @@ fn unpack(dir: &Path, id: &str, key: &[u8], zip: &[u8], wide: bool) -> Result<In
     out
 }
 
-/// Pasang folder yang sudah disiapkan. Folder lama baru dihapus setelah penggantinya di tempat.
+/// Cài thư mục đã chuẩn bị. Thư mục cũ chỉ bị xóa sau khi bản thay thế đã vào chỗ.
 pub fn swap(dir: &Path, id: &str) -> std::io::Result<()> {
     let base = dir.join("ekstensi");
     let (now, new, old) = (base.join(id), base.join(format!("{id}.baru")), base.join(format!("{id}.lama")));
@@ -1101,8 +1101,8 @@ fn offered(xml: &str) -> Option<&str> {
     (t.contains("status=\"ok\"") && !v.is_empty()).then_some(v)
 }
 
-/// Siapkan versi baru sebuah ekstensi; dipakai saat Aura dibuka berikutnya.
-/// Versi yang meminta izin tambahan tidak dipasang diam-diam.
+/// Chuẩn bị phiên bản mới của một tiện ích; dùng khi Aura mở lần tiếp theo.
+/// Phiên bản yêu cầu quyền bổ sung không được cài âm thầm.
 pub fn refresh(dir: &Path, id: &str, now: &Info) {
     let ask = address(id, &format!("%26v%3D{}", now.version), "updatecheck");
     let Ok(raw) = http_max("GET", &ask, "", &[], 1_000_000) else { return };
@@ -1110,7 +1110,7 @@ pub fn refresh(dir: &Path, id: &str, now: &Info) {
     if offered(&xml).is_none_or(|v| v == now.version) {
         return;
     }
-    // Ekstensi dari versi Aura lama belum disetujui untuk akses pengganti `activeTab`.
+    // Tiện ích từ phiên bản Aura cũ chưa được phê duyệt cho quyền truy cập thay thế `activeTab`.
     let wide = now.wants.iter().any(|w| w == "<all_urls>");
     if fetch(dir, id, wide).is_ok_and(|i| i.wants.iter().any(|w| !now.wants.contains(w))) {
         discard(dir, id);
@@ -1122,7 +1122,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn alamat_toko() {
+    fn store_address() {
         let id = "ddkjiahejlhfcafbddmgiahcphecmpfh";
         assert_eq!(store_id(&format!("https://chromewebstore.google.com/detail/ublock-origin-lite/{id}?hl=en")), Some(id));
         assert_eq!(store_id(&format!("https://chromewebstore.google.com/detail/{id}")), Some(id));
@@ -1133,7 +1133,7 @@ mod tests {
     }
 
     #[test]
-    fn paket_crx() {
+    fn crx_package() {
         let key = b"kunci-publik";
         let id: String = sha256(key)[..16].iter().flat_map(|b| [b >> 4, b & 15]).map(|n| (b'a' + n) as char).collect();
         let mut proof = vec![0x0a, key.len() as u8];
@@ -1153,7 +1153,7 @@ mod tests {
     }
 
     #[test]
-    fn izin_dan_versi() {
+    fn permissions_and_version() {
         let w = |v: &[&str]| access(&v.iter().map(|s| s.to_string()).collect::<Vec<_>>()).len();
         assert_eq!((w(&["storage"]), w(&["<all_urls>", "*://*/*", "tabs"]), w(&["https://a.com/*"])), (0, 2, 1));
         assert_eq!(offered("<app><updatecheck codebase=\"x\" version=\"1.2\" status=\"ok\"/></app>"), Some("1.2"));
@@ -1169,7 +1169,7 @@ mod tests {
         manifest(r#"{"manifest_version":3,"version":"1.2","action":{},"background":{"service_worker":"js/a.js"},"permissions":["tabCapture"]}"#);
         std::fs::write(dir.join("js/p.html"), "<!DOCTYPE html><html><HEAD lang=x><script src=a></script>").unwrap();
         adapt(&dir, false).unwrap();
-        adapt(&dir, true).unwrap(); // kedua kali tidak ada yang berubah, versinya pun tidak
+        adapt(&dir, true).unwrap(); // lần thứ hai không có gì thay đổi, phiên bản của nó cũng không
         assert_eq!(json(&dir.join("manifest.json")).unwrap()["version"], "1.2");
         assert_eq!(std::fs::read_to_string(dir.join("js/p.html")).unwrap(), format!("<!DOCTYPE html><html><HEAD lang=x>{}<script src=a></script>", tag()));
         assert_eq!(json(&dir.join("manifest.json")).unwrap()["background"]["service_worker"], format!("js/{}", worker_name()));
@@ -1196,21 +1196,21 @@ mod tests {
     }
 
     #[test]
-    fn unduhan_crx() {
+    fn crx_download() {
         let id = "ddkjiahejlhfcafbddmgiahcphecmpfh";
-        // Nama berkas <id>_<versi>.crx dari panel unduhan (alamat sudah dibuang).
+        // Tên tệp <id>_<versi>.crx từ panel tải xuống (địa chỉ đã bị bỏ).
         assert_eq!(
             download_id("permanently-removed.invalid", &format!("C:\\Users\\a\\Downloads\\{id}_62114.crx")),
             Some(id.to_string())
         );
-        // Nama berkas huruf besar dari blob redirect.
+        // Tên tệp chữ hoa từ blob redirect.
         assert_eq!(download_id("", &format!("{}_2026.crx", id.to_uppercase())), Some(id.to_string()));
-        // Dari alamat layanan CRX langsung.
+        // Từ địa chỉ dịch vụ CRX trực tiếp.
         assert_eq!(
             download_id(&format!("https://clients2.google.com/service/update2/crx?x=id%3D{id}%26uc"), "berkas"),
             Some(id.to_string())
         );
-        // Unduhan biasa tidak disentuh.
+        // Lượt tải xuống thông thường không bị chạm tới.
         assert_eq!(download_id("https://contoh.com/a.zip", "a.zip"), None);
         assert_eq!(download_id("https://contoh.com/report.pdf", "report.pdf"), None);
     }
@@ -1296,9 +1296,9 @@ mod tests {
     }
 
     #[test]
-    fn id_dari_berkas() {
+    fn id_from_file() {
         let cid: Vec<u8> = (0u8..16).collect();
-        let mut signed = vec![0x0a, 16u8]; // SignedData: field 1 (crx_id), panjang 16
+        let mut signed = vec![0x0a, 16u8]; // SignedData: field 1 (crx_id), độ dài 16
         signed.extend(&cid);
         let mut head = vec![0x82u8, 0xf1, 0x04]; // tag field 10000, wire type 2
         head.push(signed.len() as u8);

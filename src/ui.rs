@@ -3,12 +3,12 @@
 //! ô nhập địa chỉ; mọi thứ vẽ tay bằng GDI/GDI+ cho mượt và nhẹ.
 use super::*;
 
-/// Penanda `group` pada popup Rename yang berarti "buat profil baru", bukan ganti nama grup.
+/// Dấu hiệu `group` trên popup Rename nghĩa là "tạo hồ sơ mới", không phải đổi tên nhóm.
 const PROFILE_NEW: u8 = 255;
 pub(super) const FOLDER_NEW: u8 = 254;
 pub(super) const FOLDER_NAME: u8 = 253;
 pub(super) const FOLDER_CREATE: u8 = 252;
-/// Isi folder sebanyak ini tampil di menunya; sisanya lewat halaman Bookmark.
+/// Nội dung thư mục tới mức này hiện trong menu của nó; phần còn lại qua trang Dấu trang.
 const FOLDER_SHOW: usize = 14;
 
 /// Bảng màu Aura Pearl: tên, hai đầu chuyển sắc trầm, màu chủ đạo.
@@ -28,41 +28,41 @@ pub const THEMES: [(&str, u32, u32, u32); 18] = [
     ("Rêu non", 0x718355, 0xbcc9a3, 0x7f9162),
     ("Cà phê sữa", 0x8a6a52, 0xd6bfa5, 0x9a7a60),
     ("Than ấm", 0x5c564c, 0xb5aa99, 0x6e675c),
-    ("Ngọc trai hồng", 0xc08a94, 0xeccfd2, 0xcfa0a8),
-    ("Bạc hà sữa", 0x6fae9c, 0xc4e2d4, 0x7fb8a6),
-    ("Tím khói", 0x8478a0, 0xc9c2dc, 0x9488ae),
-    ("Vàng cát", 0xc2a15c, 0xe9d9ae, 0xcdb06e),
-    ("Đỏ gạch", 0xa85a4e, 0xdfb3a6, 0xb96a5c),
-    ("Xám ngọc", 0x7d8a84, 0xc6d0ca, 0x8b9991),
+    ("Rose pearl", 0xc08a94, 0xeccfd2, 0xcfa0a8),
+    ("Milky mint", 0x6fae9c, 0xc4e2d4, 0x7fb8a6),
+    ("Smoky violet", 0x8478a0, 0xc9c2dc, 0x9488ae),
+    ("Sand gold", 0xc2a15c, 0xe9d9ae, 0xcdb06e),
+    ("Brick red", 0xa85a4e, 0xdfb3a6, 0xb96a5c),
+    ("Jade grey", 0x7d8a84, 0xc6d0ca, 0x8b9991),
 ];
 
-/// Server DNS terenkripsi (DoH): nama, keterangan, alamat. Yang pertama bawaan sistem, terakhir alamat sendiri.
+/// Máy chủ DNS mã hóa (DoH): tên, mô tả, địa chỉ. Mục đầu tiên là mặc định của hệ thống, mục cuối là địa chỉ tự nhập.
 pub const DNS: [(&str, &str, &str); 8] = [
-    ("Sistem", "Ikut pengaturan Windows", ""),
+    ("System", "Follows Windows settings", ""),
     ("Google", "8.8.8.8", "https://dns.google/dns-query"),
     ("Cloudflare", "1.1.1.1", "https://cloudflare-dns.com/dns-query"),
-    ("Quad9", "Blokir situs berbahaya", "https://dns.quad9.net/dns-query"),
-    ("AdGuard", "Blokir iklan", "https://dns.adguard-dns.com/dns-query"),
+    ("Quad9", "Blocks harmful sites", "https://dns.quad9.net/dns-query"),
+    ("AdGuard", "Blocks ads", "https://dns.adguard-dns.com/dns-query"),
     ("OpenDNS", "208.67.222.222", "https://doh.opendns.com/dns-query"),
-    ("CleanBrowsing", "Aman untuk keluarga", "https://doh.cleanbrowsing.org/doh/family-filter/"),
-    ("Alamat sendiri", "", ""),
+    ("CleanBrowsing", "Family friendly", "https://doh.cleanbrowsing.org/doh/family-filter/"),
+    ("Custom", "", ""),
 ];
 
 const SECTIONS: [(&str, &str, &str); 11] = [
-    ("Tampilan", "Wallpaper, warna, dan tema", "\u{E790}"),
-    ("Khas Aura", "Fitur yang lahir di Aura", "\u{E72E}"),
-    ("Performa", "Memori dan tab yang tidur", "\u{EC4A}"),
-    ("Privasi", "Iklan, pelacak, dan jejak", "\u{EA18}"),
-    ("Umum", "Bahasa, pencarian, dan penyimpanan", "\u{E713}"),
-    ("Pintasan", "Semua tombol cepat", "\u{E765}"),
-    ("Akun", "Profil kamu di Aura", "\u{E77B}"),
-    ("DNS", "Server alamat yang dipakai Aura", "\u{E774}"),
-    ("Proxy", "Proxy untuk profil ini", "\u{E753}"),
-    ("Tentang", "Versi dan mesin", "\u{E946}"),
+    ("Appearance", "Themes, wallpaper, and colors", "\u{E790}"),
+    ("Only in Aura", "Features born in Aura", "\u{E72E}"),
+    ("Performance", "Memory and sleeping tabs", "\u{EC4A}"),
+    ("Privacy", "Ads, trackers, and traces", "\u{EA18}"),
+    ("General", "Language, search, and storage", "\u{E713}"),
+    ("Shortcuts", "Every keyboard shortcut", "\u{E765}"),
+    ("Account", "Your Aura profile", "\u{E77B}"),
+    ("DNS", "The address server Aura uses", "\u{E774}"),
+    ("Proxy", "Proxy for this profile", "\u{E753}"),
+    ("About", "Version and engine", "\u{E946}"),
     ("Hệ thống", "Khởi động, tải xuống, đặt lại", "\u{E713}"),
 ];
 
-// Kunci pengaturan yang dibawa Hit::Set.
+// Khóa cài đặt mà Hit::Set mang theo.
 const WALL: u8 = 0;
 const ACCENT: u8 = 1;
 const MODE: u8 = 2;
@@ -76,7 +76,7 @@ const BURN: u8 = 9;
 pub(super) const LANG: u8 = 10;
 const DNSKEY: u8 = 11;
 const PROXYKEY: u8 = 12;
-/// Sakelar Aura (online_suggest, riêng tư, widget...): tách khỏi TOGGLE cũ vì
+/// Công tắc Aura (online_suggest, riêng tư, widget...): tách khỏi TOGGLE cũ vì
 /// mảng hoạt hình `tog` trong app.rs cố định 10 phần tử. Chỉ số:
 /// 0 online_suggest, 1 privacy_shield, 2 block_3p_cookies, 3 https_upgrade,
 /// 4 fingerprint_guard, 5 widget_clock, 6 widget_shortcuts, 7 widget_tasks,
@@ -98,7 +98,7 @@ const STARTUP: u8 = 23;
 const PAGEZOOM: u8 = 24;
 
 thread_local! {
-    /// Vị trí 0..1 của từng sakelar TOGGLE2, để trượt mượt như sakelar cũ.
+    /// Vị trí 0..1 của từng công tắc TOGGLE2, để trượt mượt như công tắc cũ.
     static TOG2: RefCell<HashMap<u8, f32>> = RefCell::new(HashMap::new());
     /// URL các ô lối tắt trang chủ (bookmark dùng Hit riêng, còn lại tra ở đây).
     static HOME_LINKS: RefCell<Vec<String>> = RefCell::new(Vec::new());
@@ -140,11 +140,11 @@ const BURNS: [u64; 4] = [5, 10, 30, 60];
 #[derive(Clone, Copy, PartialEq)]
 enum Look {
     Row,
-    /// Pita bergradasi di puncak menu utama.
+    /// Dải chuyển sắc ở đỉnh menu chính.
     Banner,
-    /// Ubin cepat; yang berurutan berbagi satu baris.
+    /// Ô nhanh; các ô liên tiếp dùng chung một hàng.
     Tile,
-    /// Tombol zoom; yang berurutan berbagi satu baris dan tidak menutup menu.
+    /// Nút zoom; các nút liên tiếp dùng chung một hàng và không đóng menu.
     Zoom,
 }
 
@@ -159,15 +159,15 @@ pub struct Item {
 
 enum Kind {
     Menu(Vec<Item>),
-    /// Teks, label tombol utama, aksi, dan apakah ada tombol Batal.
+    /// Chữ, nhãn nút chính, hành động, và có nút Hủy hay không.
     Ask(String, &'static str, Option<Ev>, bool),
-    /// Dialog tambah bookmark manual, dengan dua kotak isian.
+    /// Hộp thoại thêm dấu trang thủ công, với hai ô nhập.
     AddMark { title: HWND, url: HWND, edit: Option<usize>, folder: String },
     /// Hộp xóa dữ liệu duyệt web kiểu Brave (khoảng thời gian + mục chọn).
     ClearData,
-    /// Dialog ganti nama grup tab, dengan satu kotak isian.
+    /// Hộp thoại đổi tên nhóm tab, với một ô nhập.
     Rename { edit: HWND, group: u8 },
-    /// Dialog daftar situs yang diizinkan untuk satu ekstensi (akses situs tertentu).
+    /// Hộp thoại danh sách trang web được phép cho một tiện ích (quyền truy cập trang web nhất định).
     ExtSites { edit: HWND, id: String },
     /// Hộp thoại biểu mẫu dùng chung (mật khẩu/PIN/xác nhận): mã hộp, tiêu đề,
     /// mô tả, các ô nhập (nhãn, ô EDIT, che mật khẩu), các nút trái->phải
@@ -256,7 +256,7 @@ impl App {
         let a = THEMES[self.set.accent.min(THEMES.len() - 1)];
         (op(a.1), op(a.2))
     }
-    /// Warna aksen polos untuk teks dan ikon.
+    /// Màu nhấn trơn cho chữ và biểu tượng.
     pub(super) fn ac(&self) -> u32 {
         let (a, b) = self.grad();
         soften(lerp(a & 0xffffff, b & 0xffffff, if self.dark { 0.7 } else { 0.15 }), self.dark)
@@ -269,7 +269,7 @@ impl App {
         self.anim.get(&h).copied().unwrap_or(0.0)
     }
 
-    // ---- animasi ----
+    // ---- hoạt hình ----
 
     fn toggles(&self) -> [bool; 10] {
         [self.set.adblock, self.set.bookmark_bar, self.set.restore, self.set.live_wall, self.set.updates, self.set.side_tabs, self.set.ram_cache, self.set.drive_sync, self.set.bar_home, self.set.side_slim]
@@ -278,7 +278,7 @@ impl App {
     pub(super) fn moving(&self) -> bool {
         !self.minimized && (self.easing() || self.intro.is_some() || self.tabs.iter().any(|t| t.loading))
     }
-    /// Ada tombol atau sakelar yang sedang berubah.
+    /// Có nút hoặc công tắc đang thay đổi.
     pub(super) fn easing(&self) -> bool {
         self.intro_moving()
             || self.hover.is_some_and(|h| self.glow(h) < 1.0)
@@ -295,7 +295,7 @@ impl App {
             || self.exts.iter().any(|e| (e.tog - e.on as u8 as f32).abs() > 0.01)
     }
 
-    /// Satu langkah animasi. Timer hanya hidup selama ada yang bergerak.
+    /// Một bước hoạt hình. Timer chỉ sống trong khi có thứ đang chuyển động.
     pub(super) fn step(&mut self) {
         // Bước theo thời gian thật giữa hai khung hình: máy chậm không làm
         // chuyển động chậm theo, máy nhanh không làm nó giật cục.
@@ -348,7 +348,7 @@ impl App {
                 }
             }
         });
-        // Panel samping trượt vào/ra; đóng giữa chừng thì đảo chiều mượt.
+        // Panel bên trượt vào/ra; đóng giữa chừng thì đảo chiều mượt.
         if self.ext_panel.is_some() {
             let to = if self.panel_closing { 0.0 } else { 1.0 };
             self.panel_anim += (to - self.panel_anim) * smooth_alpha(dt, 0.075);
@@ -397,9 +397,9 @@ impl App {
         self.spin = (self.spin + dt * 420.0) % 360.0;
     }
 
-    // ---- komponen ----
+    // ---- thành phần ----
 
-    /// Lebar toolbar. Dengan tab vertikal, tombol jendela dan celah untuk menggeser ikut di baris ini.
+    /// Chiều rộng thanh công cụ. Với tab dọc, nút cửa sổ và khoảng trống để kéo cũng nằm trên hàng này.
     fn bar_w(&self, w: i32) -> i32 {
         if self.set.side_tabs { w - self.s(138 + 32) } else { w }
     }
@@ -426,7 +426,7 @@ impl App {
         c.text(glyph, &r, &self.fonts.icon, fg, CENTER);
     }
 
-    /// Ikon satu ekstensi tersemat di toolbar: latar saat disorot, lalu ikon aslinya.
+    /// Biểu tượng của một tiện ích đã ghim trên thanh công cụ: nền khi được rê chuột, rồi biểu tượng gốc của nó.
     pub(super) fn paint_ext_pin(&mut self, c: &Canvas, r: RECT, i: usize, on: bool) {
         let k = self.col();
         let hit = Hit::Ext(i, super::ext::OPEN);
@@ -443,13 +443,13 @@ impl App {
             Some(m) => c.image_round(m, &ir, self.s(5)),
             None => c.text("\u{EA86}", &r, &self.fonts.icon, if on { k.text } else { k.dim }, CENTER),
         }
-        // Ekstensi yang dimatikan tampil redup.
+        // Tiện ích đã tắt hiện mờ.
         if !on {
             c.round(&ir, self.s(5), 0x9e << 24 | (k.bar & 0xffffff));
         }
     }
 
-    /// Tombol pil. `main` memakai gradasi aksen.
+    /// Nút viên thuốc. `main` dùng chuyển sắc màu nhấn.
     pub(super) fn pill(&mut self, c: &Canvas, r: RECT, glyph: &str, text: &str, h: Hit, main: bool) {
         let text = tr(text);
         let k = self.col();
@@ -492,7 +492,7 @@ impl App {
         c.round(&rect(x, r.top + s(3), s(20), s(20)), s(10), 0xffff_ffff);
     }
 
-    /// Trạng thái hiện tại của sakelar Aura theo chỉ số TOGGLE2.
+    /// Trạng thái hiện tại của công tắc Aura theo chỉ số TOGGLE2.
     pub(super) fn toggle2_on(&self, i: u8) -> bool {
         match i {
             0 => self.set.online_suggest,
@@ -514,11 +514,15 @@ impl App {
             17 => self.set.dl_ask,
             18 => self.set.hw_accel,
             19 => self.set.bg_mode,
+            20 => self.set.filter_update,
+            21 => self.set.favicon_fetch,
+            22 => self.set.mouse_gestures,
+            23 => self.set.super_drag,
             _ => self.set.pw_sync,
         }
     }
 
-    /// Sakelar Aura: cùng hình dáng sakelar cũ, vị trí lấy từ TOG2 (trượt mượt).
+    /// Công tắc Aura: cùng hình dáng công tắc cũ, vị trí lấy từ TOG2 (trượt mượt).
     pub(super) fn toggle2(&self, c: &Canvas, right: i32, cy: i32, i: u8) {
         let k = self.col();
         let on = self.toggle2_on(i) as u8 as f32;
@@ -532,7 +536,7 @@ impl App {
         c.round(&rect(x, r.top + s(3), s(20), s(20)), s(10), 0xffff_ffff);
     }
 
-    /// Hàng sakelar Aura trong Cài đặt.
+    /// Hàng công tắc Aura trong Cài đặt.
     pub(super) fn toggle2_row(&mut self, c: &Canvas, r: RECT, glyph: &str, title: &str, sub: &str, i: u8) {
         let hit = Hit::Set(TOGGLE2, i);
         let right = r.right - self.s(18);
@@ -541,7 +545,7 @@ impl App {
         self.hits.push((r, hit));
     }
 
-    /// Pilihan bersegmen. Mengembalikan tepi kirinya.
+    /// Lựa chọn dạng đoạn. Trả về mép trái của nó.
     pub(super) fn segments(&mut self, c: &Canvas, right: i32, cy: i32, labels: &[&str], sel: usize, key: u8) -> i32 {
         let k = self.col();
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
@@ -572,14 +576,14 @@ impl App {
         c.round(&inset(r, 1), self.corner(self.s(15)), op(lerp(k.field, k.hover, g * 0.35)));
     }
 
-    /// Ikon dalam kotak bulat berwarna aksen transparan.
+    /// Biểu tượng trong hộp tròn màu nhấn trong suốt.
     pub(super) fn chip(&self, c: &Canvas, x: i32, cy: i32, d: i32, glyph: &str) {
         let r = rect(x, cy - d / 2, d, d);
         c.round(&r, d / 3, 0x30 << 24 | self.ac() & 0xffffff);
         c.text(glyph, &r, &self.fonts.icon, self.ac(), CENTER);
     }
 
-    /// Kartu baris pengaturan: ikon, judul, keterangan. `end` = batas kanan teks.
+    /// Thẻ hàng cài đặt: biểu tượng, tiêu đề, mô tả. `end` = giới hạn phải của chữ.
     pub(super) fn row_card(&self, c: &Canvas, r: RECT, glyph: &str, title: &str, sub: &str, end: i32, g: f32) {
         let k = self.col();
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
@@ -607,7 +611,7 @@ impl App {
         c.text(&ch, &r, if d >= self.s(48) { &self.fonts.head } else if d > self.s(24) { &self.fonts.bold } else { &self.fonts.small }, 0xffffff, CENTER);
     }
 
-    /// Lebar satu butir di bar bookmark, termasuk jarak ke butir berikutnya.
+    /// Chiều rộng một mục trên thanh dấu trang, gồm khoảng cách tới mục tiếp theo.
     fn mark_w(&self, c: &Canvas, e: &Entry) -> i32 {
         let name = match *e {
             Entry::Folder(i, _) => &self.marks[i].folder,
@@ -617,7 +621,7 @@ impl App {
         (c.text_width(name, &self.fonts.small) + self.s(40)).min(self.s(180)) + self.s(4)
     }
 
-    /// Logo situs, atau lambang folder.
+    /// Logo trang web, hoặc biểu tượng thư mục.
     fn mark_badge(&self, c: &Canvas, e: Entry, x: i32, y: i32, d: i32) {
         match e {
             Entry::Mark(i) => {
@@ -627,7 +631,7 @@ impl App {
             _ => {
                 let r = rect(x, y, d, d);
                 c.round(&r, d / 3, op(self.ac()));
-                // Lambangnya digambar sendiri supaya tetap tajam di semua ukuran.
+                // Biểu tượng của nó được tự vẽ để vẫn sắc nét ở mọi kích thước.
                 let u = |n: i32| (d * n + 15) / 30;
                 if e == Entry::Up {
                     c.text("\u{E72B}", &r, &self.fonts.icon, 0xffffff, CENTER);
@@ -639,7 +643,7 @@ impl App {
         }
     }
 
-    // ---- gambar utama ----
+    // ---- vẽ chính ----
 
     pub fn paint(&mut self, dc: HDC) {
         let mut r = RECT::default();
@@ -676,7 +680,7 @@ impl App {
         let side = self.content.left;
         if !web {
             self.scroll_max = 0;
-            // Halaman selalu digambar mulai dari kiri nol, lalu digeser ke kanan bar tab samping.
+            // Trang luôn được vẽ bắt đầu từ trái bằng không, rồi dịch sang phải thanh tab bên.
             let real = self.content;
             let part = (side > 0).then(|| Surface::new(dc, real.right - side, h));
             let whole = &buf;
@@ -690,6 +694,7 @@ impl App {
                 Page::Passwords => self.paint_passwords(buf),
                 Page::Reading => self.paint_reading(buf),
                 Page::Apps => self.paint_apps(buf),
+                Page::Privacy => self.paint_privacy(buf),
                 Page::Web if self.tabs[self.active].err.is_some() => {
                     let (t, u) = self.tabs[self.active].err.unwrap_or_default();
                     self.paint_error(&Canvas::new(buf.dc), t, u);
@@ -711,7 +716,7 @@ impl App {
             }
         }
         if top > 0 {
-            // Bagian halaman yang tergulir ke bawah toolbar tidak boleh menangkap klik.
+            // Phần trang đã cuộn xuống dưới thanh công cụ không được bắt cú nhấp.
             self.hits.iter_mut().for_each(|(r, _)| r.top = r.top.max(top));
             self.paint_chrome(&buf, r.right);
         }
@@ -723,14 +728,14 @@ impl App {
         buf.copy_to(dc, 0, 0);
         self.paint_panel_head(dc, r, top);
         if self.scroll > self.scroll_max {
-            // Isi halaman memendek (baris dihapus, jendela membesar): gambar ulang pada posisi yang sah.
+            // Nội dung trang ngắn lại (hàng bị xóa, cửa sổ lớn hơn): vẽ lại ở vị trí hợp lệ.
             self.scroll = self.scroll_max;
             post(Ev::Anim);
         }
     }
 
-    /// Kepala panel samping ekstensi: nama + tombol tutup, di strip kanan
-    /// yang dicadangkan tata letak. Isi panelnya jendela anak di bawahnya.
+    /// Đầu panel bên của tiện ích: tên + nút đóng, trên dải bên phải
+    /// mà bố cục dành sẵn. Nội dung panel là cửa sổ con bên dưới nó.
     fn paint_panel_head(&mut self, dc: HDC, r: RECT, top: i32) {
         let w = self.panel_w(r.right);
         let Some(name) = self.panel_name() else { return };
@@ -750,6 +755,53 @@ impl App {
             LEFT,
         );
         self.button(&c, rect(head.right - self.s(40), head.top + self.s(4), self.s(32), self.s(32)), "\u{E711}", Hit::PanelClose, true, Some(k.dim));
+    }
+
+    /// Trang Quyền riêng tư (aura://privacy): nói rõ dữ liệu nào ở lại máy,
+    /// Aura liên lạc máy chủ nào và tắt ở đâu. Không hứa quá sự thật.
+    pub(super) fn paint_privacy(&mut self, buf: &Surface) {
+        let c = Canvas::new(buf.dc);
+        let k = self.col();
+        let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
+        let area = self.content;
+        c.fill(&area, k.page);
+        let w = s(860).min(area.right - s(40)).max(s(200));
+        let x = (area.right - w) / 2;
+        let mut y = area.top + s(20) - self.scroll;
+        self.hero(&c, rect(x, y, w, s(104)), "Quyền riêng tư và dữ liệu",
+            "Dữ liệu của bạn ở lại máy này. Aura không có quảng cáo, không đo lường người dùng.", "\u{E72E}");
+        y += s(104) + s(14);
+        const ROWS: [(&str, &str, &str); 9] = [
+            ("\u{E72E}", "Không telemetry, không mã định danh",
+             "Aura không có analytics, báo cáo sự cố hay mã định danh người dùng/thiết bị. Không có máy chủ nào của Aura nhận lịch sử duyệt web của bạn."),
+            ("\u{E8B7}", "Dữ liệu ở lại máy này",
+             "Dấu trang, lịch sử, mật khẩu (kho mã hóa, xem cần mã PIN), cookie và phiên đăng nhập nằm trong thư mục dữ liệu của hồ sơ trên máy này. Đăng nhập ngân hàng hay tài khoản cá nhân đi thẳng tới trang web đó như mọi trình duyệt."),
+            ("\u{E895}", "Kiểm tra bản cập nhật",
+             "Aura hỏi GitHub bản mới nhất (tối đa 6 giờ một lần) và chỉ cài khi bạn đồng ý, sau khi kiểm tra SHA-256. Tắt ở Cài đặt → Giới thiệu → Báo khi có bản mới."),
+            ("\u{E72E}", "Bộ lọc quảng cáo",
+             "Mỗi tuần Aura tải danh sách lọc mới từ máy chủ của các dự án bộ lọc. Tắt ở Cài đặt → Quyền riêng tư → Tự cập nhật bộ lọc quảng cáo; khi tắt, Aura dùng bản đóng gói sẵn và không gọi đi."),
+            ("\u{E721}", "Gợi ý tìm kiếm trực tuyến",
+             "Khi bạn gõ ở thanh địa chỉ, chữ đang gõ được gửi tới công cụ tìm kiếm để lấy gợi ý (không gửi trong cửa sổ riêng tư). Tắt ở Cài đặt → Chung → Gợi ý tìm kiếm trực tuyến."),
+            ("\u{E8B7}", "Logo dấu trang",
+             "Aura hỏi chính trang web của dấu trang để lấy logo, không qua dịch vụ trung gian. Tắt ở Cài đặt → Quyền riêng tư → Lấy logo dấu trang tự động."),
+            ("\u{E895}", "Đồng bộ (chỉ khi bạn bật)",
+             "Aura Sync mã hóa đầu cuối bằng mã đồng bộ do máy bạn tạo: máy chủ chỉ giữ bản mã, không đọc được nội dung. Mật khẩu chỉ đồng bộ khi bạn bật riêng. Đồng bộ qua Google Drive dùng tài khoản của chính bạn."),
+            ("\u{E774}", "Trang web và tiện ích",
+             "Trang web bạn mở và tiện ích bạn cài vẫn liên lạc mạng theo chính sách của chúng, như trên mọi trình duyệt. Aura Shields chặn quảng cáo/theo dõi và cookie bên thứ ba theo cài đặt của bạn."),
+            ("\u{E8A7}", "Mã nguồn mở và chữ ký số",
+             "Toàn bộ mã nguồn Aura công khai trên GitHub (MIT) để ai cũng kiểm chứng được các điều trên. Bộ cài hiện chưa ký số nên Windows SmartScreen có thể cảnh báo; hãy tải từ trang phát hành chính thức và đối chiếu SHA-256 đính kèm."),
+        ];
+        for (glyph, title, body) in ROWS {
+            let bh = c.para_height(body, w - s(96), &self.fonts.ui);
+            let h = (bh + s(58)).max(s(84));
+            let r = rect(x, y, w, h);
+            self.card(&c, &r, 0.0);
+            self.chip(&c, r.left + s(16), r.top + s(34), s(38), glyph);
+            c.text(title, &rect(r.left + s(68), r.top + s(12), w - s(96), s(26)), &self.fonts.bold, k.text, LEFT);
+            c.para(body, &rect(r.left + s(68), r.top + s(40), w - s(96), bh), &self.fonts.ui, k.dim);
+            y += h + s(10);
+        }
+        self.scroll_max = (y + self.scroll + s(14) - area.bottom).max(0);
     }
 
     pub(super) fn paint_apps(&mut self, buf: &Surface) {
@@ -849,7 +901,7 @@ impl App {
         let tool_y = s(34) - self.lift();
         c.fill(&rect(0, tool_y, w, (h - tool_y).max(0)), tool);
 
-        // kartu pemberitahuan versi baru
+        // thẻ thông báo phiên bản mới
         if let Some(v) = self.news.as_ref().map(|n| n.version.clone()) {
             let r = rect(s(10), h - s(NOTICE) + s(4), w - s(20), s(NOTICE - 12));
             c.round(&r, s(14), op(lerp(k.field, ac, 0.18)));
@@ -857,17 +909,17 @@ impl App {
             c.logo(r.left + s(16), r.top + s(11), s(32));
             let close = rect(r.right - s(42), r.top + s(11), s(32), s(32));
             self.button(&c, close, "\u{E8BB}", Hit::NoNews, true, Some(k.dim));
-            let label = if self.fetching { "Mengunduh…" } else { "Perbarui" };
+            let label = if self.fetching { "Downloading…" } else { "Update" };
             let bw = c.text_width(tr(label), &self.fonts.semi) + s(62);
             let b = rect(close.left - s(8) - bw, r.top + s(9), bw, s(36));
             self.pill(&c, b, "\u{E896}", label, Hit::Upgrade, !self.fetching);
             let l = r.left + s(62);
-            c.text(&trf("Aura {} sudah tersedia", &[&v]), &RECT { left: l, top: r.top + s(8), right: b.left - s(10), bottom: r.top + s(29) }, &self.fonts.bold, k.text, LEFT);
-            let sub = tr("Aura dibuka ulang setelah diperbarui, tab kamu tetap ada");
+            c.text(&trf("Aura {} is available", &[&v]), &RECT { left: l, top: r.top + s(8), right: b.left - s(10), bottom: r.top + s(29) }, &self.fonts.bold, k.text, LEFT);
+            let sub = tr("Aura reopens after updating, and your tabs stay");
             c.text(sub, &RECT { left: l, top: r.top + s(28), right: b.left - s(10), bottom: r.top + s(47) }, &self.fonts.small, k.dim, LEFT);
         }
 
-        // tombol jendela
+        // nút cửa sổ
         let zoomed = unsafe { IsZoomed(self.hwnd) }.as_bool();
         for (i, (g, hit)) in [("\u{E8BB}", Hit::Close), (if zoomed || self.full() { "\u{E923}" } else { "\u{E922}" }, Hit::Max), ("\u{E921}", Hit::Min)].into_iter().enumerate() {
             let r = rect(w - s(46) * (i as i32 + 1), 0, s(46), s(34));
@@ -925,7 +977,7 @@ impl App {
         let back = page != Page::Home;
         let fwd = if page == Page::Web { t.fwd } else { !t.url.is_empty() };
         let url = t.url.clone();
-        // Dengan tab vertikal toolbar menempati baris paling atas, di kiri tombol jendela.
+        // Với tab dọc, thanh công cụ chiếm hàng trên cùng, ở bên trái nút cửa sổ.
         let (full_w, w, y) = (w, self.bar_w(w), s(38) - self.lift());
         self.button(&c, rect(s(8), y, s(32), s(32)), "\u{E72B}", Hit::Back, back, None);
         self.button(&c, rect(s(42), y, s(32), s(32)), "\u{E72A}", Hit::Forward, fwd, None);
@@ -1007,12 +1059,12 @@ impl App {
         let offer = std::mem::take(&mut self.offer_w);
         if let Some(label) = self.ext_offer() {
             let bw = c.text_width(tr(label), &self.fonts.semi) + s(28);
-            // Di jendela sempit alamatnya lebih penting daripada tombolnya.
+            // Trong cửa sổ hẹp, địa chỉ quan trọng hơn nút của nó.
             if o.right - o.left > bw + s(170) {
                 let key_w = if self.pw_key_shown() { s(30) } else { 0 } + if self.install_shown() { s(30) } else { 0 };
                 let r = rect(o.right - s(68) - key_w - bw, o.top + s(3), bw, s(24));
                 let hit = Hit::Ext(0, super::ext::INSTALL);
-                let main = label != "Terpasang";
+                let main = label != "Installed";
                 if main {
                     c.round(&inset(&r, -(s(2) as f32 * self.glow(hit)) as i32), s(14), op(ac));
                 } else {
@@ -1024,7 +1076,7 @@ impl App {
             }
         }
         if offer != self.offer_w {
-            post(Ev::Anim); // kotak alamat ikut menyesuaikan lebarnya
+            post(Ev::Anim); // ô địa chỉ cũng điều chỉnh chiều rộng theo
         }
 
         // Đồng hồ bộ nhớ: viên thuốc đầy theo mức RAM đang dùng
@@ -1055,8 +1107,8 @@ impl App {
         c.text("\u{E950}", &d, &self.fonts.tiny, hot, CENTER);
         let label = match &self.doused {
             Some((_, Some(mb), _)) if *mb > 0 => format!("−{mb} MB"),
-            Some((_, Some(_), _)) => tr("Sudah hemat").into(),
-            Some(_) => tr("Đang ngủ…").into(),
+            Some((_, Some(_), _)) => tr("Already lean").into(),
+            Some(_) => tr("Sleeping…").into(),
             None => format!("{} MB", self.mem_total()),
         };
         c.text(&label, &rect(m.left + s(32), m.top, s(64), s(30)), &self.fonts.small, k.text, LEFT);
@@ -1089,7 +1141,7 @@ impl App {
                     Entry::Up => continue,
                 };
                 let bw = self.mark_w(&c, &e) - s(4);
-                // Sisakan tempat untuk panah bila sisanya tidak muat.
+                // Để dành chỗ cho mũi tên nếu phần còn lại không vừa.
                 if x + bw > w - s(8) || x + left - s(4) > w - s(8) && x + bw > w - s(46) {
                     let r = rect(w - s(42), s(77) - self.lift(), s(32), s(26));
                     self.button(&c, r, "\u{E76C}", Hit::MoreMarks(n), true, None);
@@ -1108,7 +1160,7 @@ impl App {
             }
         }
         if loading && page == Page::Web {
-            // garis muat yang berjalan
+            // đường tải đang chạy
             let seg = w / 3;
             let x = ((self.spin / 360.0) * (w + seg) as f32) as i32 - seg;
             c.fill(&rect(0, h - s(3), w, s(3)), k.hover);
@@ -1133,7 +1185,7 @@ impl App {
         self.s(34) + c.text_width(&self.group_label(g), &self.fonts.ui)
     }
 
-    /// Kepala grup di bar tab: titik warna + nama, klik untuk lipat/buka.
+    /// Đầu nhóm trên thanh tab: chấm màu + tên, nhấp để gấp/mở.
     fn paint_group_head(&mut self, c: &Canvas, g: u8, r: RECT, dy: i32) {
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
         let k = self.col();
@@ -1145,10 +1197,10 @@ impl App {
         self.hits.push((RECT { top: r.top + dy, bottom: r.bottom + dy, ..r }, Hit::Group(g)));
     }
 
-    /// Warna strip untuk grup tab 1..=6.
+    /// Màu dải cho nhóm tab 1..=6.
     const GROUP_COLS: [u32; 6] = [0x00b3_543f, 0x00b9_6f52, 0x00bf_8f3d, 0x007f_9162, 0x0059_7d9e, 0x008a_84a8];
 
-    /// Satu tab di `r`. `tw` = lebar jatahnya; `dy` = jarak kanvas dari atas jendela (nol untuk bar tab atas).
+    /// Một tab trong `r`. `tw` = chiều rộng được cấp; `dy` = khoảng cách canvas từ đỉnh cửa sổ (không cho thanh tab trên).
     fn paint_tab(&mut self, c: &Canvas, i: usize, r: RECT, tw: i32, dy: i32) {
         let k = self.col();
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
@@ -1248,7 +1300,7 @@ impl App {
         }
     }
 
-    /// Bar tab samping, digambar di kanvasnya sendiri yang mulai di `dy`.
+    /// Thanh tab bên, vẽ trên canvas riêng của nó bắt đầu tại `dy`.
     fn paint_side(&mut self, buf: &Surface, dy: i32) {
         let c = Canvas::new(buf.dc);
         let k = self.col();
@@ -1289,7 +1341,7 @@ impl App {
                 }
             }
         }
-        // Kepala digambar terakhir supaya tab yang tergulir tidak menembusnya.
+        // Đầu được vẽ cuối cùng để tab đã cuộn không xuyên qua nó.
         c.fill(&rect(0, 0, buf.w, top), base);
         let r = rect(s(8), s(6), w, s(33));
         let real = RECT { top: r.top + dy, bottom: r.bottom + dy, ..r };
@@ -1299,7 +1351,7 @@ impl App {
         let wide = w > s(100);
         c.text("\u{E710}", &rect(r.left + if wide { s(9) } else { (w - s(20)) / 2 }, r.top, s(20), s(33)), &self.fonts.icon, self.ac(), CENTER);
         if wide {
-            c.text(tr("Tab baru"), &RECT { left: r.left + s(36), right: r.right - s(8), ..r }, &self.fonts.semi, k.text, LEFT);
+            c.text(tr("New tab"), &RECT { left: r.left + s(36), right: r.right - s(8), ..r }, &self.fonts.semi, k.text, LEFT);
         }
         self.hits.push((real, Hit::NewTab));
         c.fill(&rect(buf.w - 1, 0, 1, buf.h), k.field);
@@ -1309,16 +1361,16 @@ impl App {
 
     /// Khóa hình nền; Aura sống đổi theo bộ nhớ và buổi trong ngày.
     fn wall_key(&self) -> String {
-        let base = if self.set.wallpaper == "tema:0" && self.set.live_wall {
+        let base = if self.set.wallpaper == "theme:0" && self.set.live_wall {
             let hour = unsafe { GetLocalTime() }.wHour;
-            format!("tema:0|{}|{}", self.lava, scene::phase(hour))
+            format!("theme:0|{}|{}", self.lava, scene::phase(hour))
         } else {
             self.set.wallpaper.clone()
         };
         format!("{base}#d{}b{}a{}c{}", self.set.wall_dim, self.set.wall_blur, self.set.accent, self.set.custom_accent)
     }
 
-    /// Siapkan bitmap wallpaper. Tema bawaan dilukis di thread lain supaya antarmuka tidak tersendat.
+    /// Chuẩn bị bitmap hình nền. Chủ đề mặc định được vẽ ở thread khác để giao diện không bị khựng.
     pub(super) fn prepare_wall(&mut self, dc: HDC, w: i32, h: i32) {
         let key = self.wall_key();
         if self.wall.as_ref().is_some_and(|(k, s)| *k == key && s.w == w && s.h == h) {
@@ -1357,7 +1409,7 @@ impl App {
             drop(c);
             self.wall = Some((key, finish(sf)));
         } else if self.painting.is_none() {
-            let mut p = self.set.wallpaper.strip_prefix("tema:").unwrap_or("0").split('|').map(|n| n.parse::<usize>().unwrap_or(0));
+            let mut p = self.set.wallpaper.strip_prefix("theme:").unwrap_or("0").split('|').map(|n| n.parse::<usize>().unwrap_or(0));
             let (n, heat, phase) = (p.next().unwrap_or(0), p.next().unwrap_or(2), p.next().unwrap_or(3));
             if self.wall.is_none() {
                 let (sw, sh) = ((w / 8).max(1), (h / 8).max(1));
@@ -1386,7 +1438,7 @@ impl App {
             None => c.fill(&self.content, 0x171512),
         }
         // Nền chủ đề vẽ ở thread khác: làm tối thêm tại đây theo cài đặt.
-        if self.set.wallpaper.starts_with("tema:") && self.set.wall_dim > 0 {
+        if self.set.wallpaper.starts_with("theme:") && self.set.wall_dim > 0 {
             let a = [0_u32, 0x33, 0x59, 0x85][self.set.wall_dim.min(3) as usize];
             c.shade(&rect(0, top, w, h), a << 24);
         }
@@ -1413,14 +1465,14 @@ impl App {
             let line = match burn {
                 Some(end) => {
                     let left = end.saturating_duration_since(Instant::now()).as_secs();
-                    trf("Tab Sementara  ·  tertutup dalam {} menit  ·  tanpa riwayat", &[&left.div_ceil(60)])
+                    trf("Temporary tab  ·  closes in {} min  ·  no history", &[&left.div_ceil(60)])
                 }
                 None => {
                     let hello = match t.wHour {
-                        4..=10 => tr("Selamat pagi"),
-                        11..=14 => tr("Selamat siang"),
-                        15..=17 => tr("Selamat sore"),
-                        _ => tr("Selamat malam"),
+                        4..=10 => tr("Good morning"),
+                        11..=14 => tr("Good midday"),
+                        15..=17 => tr("Good afternoon"),
+                        _ => tr("Good evening"),
                     };
                     match self.first_name() {
                         Some(n) => format!("{hello}, {n}"),
@@ -1436,10 +1488,10 @@ impl App {
             y += s(40);
         } else if self.set.widget_greeting {
             let hello = match t.wHour {
-                4..=10 => tr("Selamat pagi"),
-                11..=14 => tr("Selamat siang"),
-                15..=17 => tr("Selamat sore"),
-                _ => tr("Selamat malam"),
+                4..=10 => tr("Good morning"),
+                11..=14 => tr("Good midday"),
+                15..=17 => tr("Good afternoon"),
+                _ => tr("Good evening"),
             };
             let line = match self.first_name() {
                 Some(n) => format!("{hello}, {n}"),
@@ -1460,7 +1512,7 @@ impl App {
         c.round(&inset(&b, -s(1)), s(29), 0x59f3efe6);
         c.round(&b, s(28), 0xe61d1a15);
         c.logo(b.left + s(15), b.top + s(13), s(30));
-        c.text(tr("Cari di web atau ketik alamat"), &rect(b.left + s(58), b.top, bw - s(120), s(56)), &self.fonts.bold, lerp(0xd8d0bf, 0xffffff, v), LEFT);
+        c.text(tr("Search the web or type an address"), &rect(b.left + s(58), b.top, bw - s(120), s(56)), &self.fonts.bold, lerp(0xd8d0bf, 0xffffff, v), LEFT);
         let go = rect(b.right - s(48), b.top + s(8), s(40), s(40));
         c.round(&go, s(20), op(self.ac()));
         c.text("\u{E721}", &go, &self.fonts.icon, self.on_ac(), CENTER);
@@ -1560,7 +1612,7 @@ impl App {
                 let tile = rect(r.left + s(16), r.top + s(4) - (s(4) as f32 * v) as i32, s(60), s(60));
                 c.round(&tile, s(19), 0x59ffffff);
                 c.text("\u{E710}", &tile, &self.fonts.big, 0xffffff, CENTER);
-                shadow(tr("Tambah"), rect(r.left - s(8), r.top + s(70), s(108), s(22)), &self.fonts.small, CENTER);
+                shadow(tr("Add"), rect(r.left - s(8), r.top + s(70), s(108), s(22)), &self.fonts.small, CENTER);
                 self.hits.push((r, hit));
             }
         }
@@ -1570,14 +1622,14 @@ impl App {
             let mut v = Vec::new();
             if self.set.widget_tasks {
                 let lines: Vec<String> = self.set.tasks_text.lines().filter(|l| !l.trim().is_empty()).take(4).map(str::to_string).collect();
-                v.push(("\u{E73E}", "Tugas hari ini", lines));
+                v.push(("\u{E73E}", "Today's tasks", lines));
             }
             if self.set.widget_notes {
                 let lines: Vec<String> = self.set.note_text.lines().filter(|l| !l.trim().is_empty()).take(3).map(str::to_string).collect();
-                v.push(("\u{E70F}", "Catatan cepat", lines));
+                v.push(("\u{E70F}", "Quick notes", lines));
             }
             if self.set.widget_news {
-                v.push(("\u{E774}", "Berita", Vec::new()));
+                v.push(("\u{E774}", "News", Vec::new()));
             }
             v
         };
@@ -1597,15 +1649,15 @@ impl App {
                 c.text(tr(title), &rect(card.left + s(46), card.top + s(12), s(250), s(24)), &self.fonts.bold, 0xffffff, LEFT);
                 if lines.is_empty() {
                     let hint = match *title {
-                        "Tugas hari ini" => tr("Belum ada tugas. Tulis di Pengaturan, bagian Tampilan."),
-                        "Catatan cepat" => tr("Chưa có ghi chú nào."),
-                        _ => tr("Tin tức sẽ hiện ở đây khi có nguồn tin."),
+                        "Today's tasks" => tr("No tasks yet. Add them in Settings, Appearance."),
+                        "Quick notes" => tr("No notes yet."),
+                        _ => tr("News will appear here once a source is set."),
                     };
                     c.para(hint, &RECT { left: card.left + s(20), top: card.top + s(46), right: card.right - s(20), bottom: card.bottom - s(12) }, &self.fonts.ui, 0xe6dfd0);
                 } else {
                     for (i, line) in lines.iter().enumerate() {
                         let ly = card.top + s(48) + i as i32 * s(30);
-                        if *title == "Tugas hari ini" {
+                        if *title == "Today's tasks" {
                             c.ring(&rect(card.left + s(20), ly + s(3), s(16), s(16)), s(5), s(2), 0x99ffffff, 0x99ffffff);
                             c.text(line, &rect(card.left + s(46), ly, s(254), s(24)), &self.fonts.ui, 0xffffff, LEFT);
                         } else {
@@ -1621,9 +1673,9 @@ impl App {
         let by = top + h - s(54);
         shadow("A U R A", rect(s(20), by - s(30), s(140), s(22)), &self.fonts.semi, LEFT);
         let count = engine::BLOCK_COUNT.get();
-        let mut chips: Vec<(&str, String, Hit)> = vec![("\u{E916}", tr("Tab Sementara").into(), Hit::Burn)];
+        let mut chips: Vec<(&str, String, Hit)> = vec![("\u{E916}", tr("Temporary tab").into(), Hit::Burn)];
         if count > 0 {
-            chips.push(("\u{EA18}", trf("{} iklan dan pelacak diblokir", &[&count]), Hit::Shield));
+            chips.push(("\u{EA18}", trf("{} ads and trackers blocked", &[&count]), Hit::Shield));
         }
         let mut x = s(16);
         for (g, text, hit) in chips {
@@ -1642,7 +1694,7 @@ impl App {
             self.hits.push((r, hit));
             x += cw + s(10);
         }
-        let label = tr("Sesuaikan halaman ini");
+        let label = tr("Customize this page");
         let cw = c.text_width(label, &self.fonts.semi) + s(62);
         let r = rect(w - cw - s(16), by, cw, s(38));
         let hit = Hit::Set(BUTTON, 14);
@@ -1658,7 +1710,7 @@ impl App {
         self.hits.push((r, hit));
     }
 
-    // ---- pengaturan ----
+    // ---- cài đặt ----
 
     fn paint_settings(&mut self, buf: &Surface) {
         let c = Canvas::new(buf.dc);
@@ -1676,7 +1728,7 @@ impl App {
         let (title, sub, glyph) = SECTIONS[sec];
         let y0 = area.top + s(20) - self.scroll;
 
-        // pita judul bergradasi
+        // dải tiêu đề chuyển sắc
         self.hero(&c, rect(x, y0, w, s(104)), tr(title), tr(sub), glyph);
         let mut y = y0 + s(120);
         let rh = s(68);
@@ -1687,7 +1739,7 @@ impl App {
         match sec {
             0 => {
                 y += self.theme_card(&c, x, y, w) + gap;
-                // galeri wallpaper
+                // thư viện hình nền
                 let cols = if w >= s(560) { 3 } else { 2 };
                 let tw = (w - s(36) - (cols - 1) * s(14)) / cols;
                 let th = tw * 9 / 16;
@@ -1696,7 +1748,7 @@ impl App {
                 let card = rect(x, y, w, s(60) + rows * (th + s(38)));
                 self.card(&c, &card, 0.0);
                 self.chip(&c, x + s(16), y + s(30), s(34), "\u{E790}");
-                c.text(tr("Wallpaper home page"), &rect(x + s(62), y + s(8), w - s(80), s(44)), &self.fonts.bold, k.text, LEFT);
+                c.text(tr("Home page wallpaper"), &rect(x + s(62), y + s(8), w - s(80), s(44)), &self.fonts.bold, k.text, LEFT);
                 self.make_thumbs(buf.dc, tw, th);
                 let own = self.set.wallpaper.strip_prefix("file:").map(str::to_string);
                 if own.is_some() && self.own_thumb.as_ref().is_none_or(|(n, t)| Some(n) != own.as_ref() || t.w != tw) {
@@ -1716,7 +1768,7 @@ impl App {
 
                 self.mode_row(&c, row(y));
                 y += rh + gap;
-                self.toggle2_row(&c, row(y), "\u{E916}", "Mode mengikuti jam", &format!("Sáng từ {}h đến {}h, tối còn lại. Mọi thay đổi áp dụng ngay", self.set.auto_start_hour, self.set.auto_end_hour), 10);
+                self.toggle2_row(&c, row(y), "\u{E916}", "Follow the clock", &format!("Sáng từ {}h đến {}h, tối còn lại. Mọi thay đổi áp dụng ngay", self.set.auto_start_hour, self.set.auto_end_hour), 10);
                 y += rh + gap;
                 if self.set.auto_time_mode {
                     let labels = ["5h", "6h", "7h", "8h"];
@@ -1736,7 +1788,7 @@ impl App {
                     ("\u{E790}", "Độ bo góc", "Góc bo của thanh địa chỉ, thẻ và menu", ["Ít", "Vừa", "Nhiều"], self.set.corner.min(2) as usize, CORNERK),
                     ("\u{E8D2}", "Cỡ chữ giao diện", "Cỡ chữ của menu, cài đặt và thanh tab", ["Nhỏ", "Vừa", "Lớn"], self.set.font_scale.min(2) as usize, FONTK),
                     ("\u{E706}", "Làm tối hình nền", "Làm tối nền tab mới để chữ dễ đọc", ["Ít", "Vừa", "Nhiều"], (self.set.wall_dim.min(2)) as usize, WALLDIM),
-                    ("\u{E790}", "Làm mờ hình nền", "Mờ dần nền tab mới, hợp với ảnh riêng", ["Tắt", "Nhẹ", "Vừa"], (self.set.wall_blur.min(2)) as usize, WALLBLUR),
+                    ("\u{E790}", "Làm mờ hình nền", "Mờ dần nền tab mới, hợp với ảnh riêng", ["Turn off", "Nhẹ", "Vừa"], (self.set.wall_blur.min(2)) as usize, WALLBLUR),
                     ("\u{E80F}", "Bố cục tab mới", "Cột phải có tiện ích, căn giữa gọn, tối giản chỉ đồng hồ và tìm kiếm", ["Cột phải", "Căn giữa", "Tối giản"], self.set.home_layout.min(2) as usize, HOMELAYOUT),
                 ] {
                     let l = self.probe(&c, right, &labels);
@@ -1751,7 +1803,7 @@ impl App {
                         Some(c) => format!("Đang dùng #{c:06X} cho thanh tab, thanh công cụ, cài đặt và nền tab mới"),
                         None => "Mặc định Aura Pearl. Chọn màu riêng hoặc nhập mã hex".into(),
                     };
-                    self.button_row(&c, row(y), "\u{E771}", title, &sub, "Tùy chỉnh", id, false);
+                    self.button_row(&c, row(y), "\u{E771}", title, &sub, "Customize", id, false);
                     y += rh + gap;
                 }
                 self.button_row(&c, row(y), "\u{E72C}", "Đặt lại màu nền", "Trở về nền sứ ấm và than ấm mặc định của Aura Pearl", "Mặc định", 59, false);
@@ -1760,38 +1812,38 @@ impl App {
                 y += rh + gap;
                 self.button_row(&c, row(y), "\u{E8B5}", "Nhập giao diện", "Áp dụng giao diện từ tệp aura-theme.json đã xuất", "Nhập", 46, false);
                 y += rh + gap;
-                self.toggle_row(&c, row(y), "\u{E734}", "Bar bookmark", "Deretan bookmark di bawah kotak alamat", 1);
+                self.toggle_row(&c, row(y), "\u{E734}", "Bookmarks bar", "Your bookmarks below the address bar", 1);
                 y += rh + gap;
                 if self.set.bookmark_bar {
-                    self.toggle_row(&c, row(y), "\u{E80F}", "Bar bookmark hanya di tab baru", "Disembunyikan saat membuka situs", 8);
+                    self.toggle_row(&c, row(y), "\u{E80F}", "Bookmarks bar only on new tab", "Hidden while you browse websites", 8);
                     y += rh + gap;
                 }
                 // Widget trang tab mới (mockup tùy chỉnh trang tab mới).
                 for (glyph, title, sub, i) in [
-                    ("\u{E916}", "Jam dan sapaan", "Đồng hồ lớn trên tab mới", 5u8),
+                    ("\u{E916}", "Clock and greeting", "Đồng hồ lớn trên tab mới", 5u8),
                     ("\u{E77B}", "Lời chào theo buổi", "Chào buổi sáng, chiều, tối kèm tên anh", 15),
                     ("\u{E721}", "Ô tìm kiếm tab mới", "Ô tìm kiếm kính mờ ở giữa tab mới", 16),
-                    ("\u{E734}", "Pintasan situs favorit", "Lưới lối tắt trang yêu thích trên tab mới", 6),
-                    ("\u{E73E}", "Tugas hari ini", "Thẻ việc hôm nay ở cột phải tab mới", 7),
-                    ("\u{E70F}", "Catatan cepat", "Thẻ ghi chú nhanh ở cột phải tab mới", 8),
-                    ("\u{E774}", "Berita", "Chỉ hiện khi anh bật", 9),
+                    ("\u{E734}", "Favorite site shortcuts", "Lưới lối tắt trang yêu thích trên tab mới", 6),
+                    ("\u{E73E}", "Today's tasks", "Thẻ việc hôm nay ở cột phải tab mới", 7),
+                    ("\u{E70F}", "Quick notes", "Thẻ ghi chú nhanh ở cột phải tab mới", 8),
+                    ("\u{E774}", "News", "Chỉ hiện khi anh bật", 9),
                 ] {
                     self.toggle2_row(&c, row(y), glyph, title, sub, i);
                     y += rh + gap;
                 }
             }
             1 => {
-                self.toggle_row(&c, row(y), "\u{E72E}", "Aura hidup", "Hào quang nền Aura sáng hơn khi bộ nhớ tăng, bầu trời theo buổi", 3);
+                self.toggle_row(&c, row(y), "\u{E72E}", "Living Aura", "Hào quang nền Aura sáng hơn khi bộ nhớ tăng, bầu trời theo buổi", 3);
                 y += rh + gap;
-                let labels = ["5 menit", "10 menit", "30 menit", "1 jam"];
+                let labels = ["5 min", "10 min", "30 min", "1 hour"];
                 let l = self.probe(&c, right, &labels);
-                self.row_card(&c, row(y), "\u{E916}", "Tab Sementara: waktu tutup", "Tab riêng tư tự đóng sau thời gian đã chọn", l, 0.0);
+                self.row_card(&c, row(y), "\u{E916}", "Temporary tab: close time", "Tab riêng tư tự đóng sau thời gian đã chọn", l, 0.0);
                 let sel = BURNS.iter().position(|v| *v == self.set.burn_min).unwrap_or(1);
                 self.segments(&c, right, y + rh / 2, &labels, sel, BURN);
                 y += rh + gap;
-                self.button_row(&c, row(y), "\u{E710}", "Buka Tab Sementara", "Không lưu lịch sử và cookie. Ctrl+Shift+E", "Buka", 4, true);
+                self.button_row(&c, row(y), "\u{E710}", "Open a temporary tab", "Không lưu lịch sử và cookie. Ctrl+Shift+E", "Open", 4, true);
                 y += rh + gap;
-                self.button_row(&c, row(y), "\u{E708}", "Tidurkan tab lain", "Cho mọi tab khác ngủ ngay, không đóng chúng", "Tidurkan", 5, true);
+                self.button_row(&c, row(y), "\u{E708}", "Sleep other tabs", "Cho mọi tab khác ngủ ngay, không đóng chúng", "Sleep", 5, true);
                 y += rh + gap;
             }
             2 => {
@@ -1806,36 +1858,36 @@ impl App {
                 let asleep = self.tabs.iter().filter(|t| t.view.as_ref().is_some_and(|v| v.suspended)).count();
                 let unloaded = self.tabs.iter().filter(|t| t.page == Page::Web && t.view.is_none()).count();
                 let own = self.mem.first().map_or(0.0, |m| m.1 as f64 / 1048576.0);
-                c.text(&trf("Aplikasi Aura {} MB, sisanya mesin web", &[&format!("{own:.1}")]), &rect(x + s(140), y + s(64), w - s(320), s(22)), &self.fonts.ui, k.dim, LEFT);
-                c.text(&trf("{} tab tidur  ·  {} tab belum dimuat", &[&asleep, &unloaded]), &rect(x + s(140), y + s(86), w - s(320), s(22)), &self.fonts.ui, k.dim, LEFT);
-                self.pill(&c, rect(right - s(132), y + s(48), s(132), s(38)), "\u{E950}", "Rincian", Hit::Set(BUTTON, 2), false);
+                c.text(&trf("Aura app {} MB, the rest is the web engine", &[&format!("{own:.1}")]), &rect(x + s(140), y + s(64), w - s(320), s(22)), &self.fonts.ui, k.dim, LEFT);
+                c.text(&trf("{} tabs asleep  ·  {} tabs not loaded", &[&asleep, &unloaded]), &rect(x + s(140), y + s(86), w - s(320), s(22)), &self.fonts.ui, k.dim, LEFT);
+                self.pill(&c, rect(right - s(132), y + s(48), s(132), s(38)), "\u{E950}", "Details", Hit::Set(BUTTON, 2), false);
                 y = card.bottom + gap;
                 self.limit_row(&c, row(y));
                 y += rh + gap;
-                let labels = ["15 dtk", "30 dtk", "1 mnt", "5 mnt"];
+                let labels = ["15 s", "30 s", "1 min", "5 min"];
                 let l = self.probe(&c, right, &labels);
-                self.row_card(&c, row(y), "\u{E708}", "Tidurkan tab", "Kecuali yang bersuara atau mengunduh", l, 0.0);
+                self.row_card(&c, row(y), "\u{E708}", "Put tabs to sleep", "Except tabs with sound or downloads", l, 0.0);
                 let sel = SLEEPS.iter().position(|v| *v == self.set.sleep_secs).unwrap_or(1);
                 self.segments(&c, right, y + rh / 2, &labels, sel, SLEEP);
                 y += rh + gap;
-                let labels = ["Tidak", "5 mnt", "15 mnt", "30 mnt"];
+                let labels = ["Never", "5 min", "15 min", "30 min"];
                 let l = self.probe(&c, right, &labels);
-                self.row_card(&c, row(y), "\u{E74D}", "Lepas dari memori", "Paling hemat, tapi isian formulir hilang", l, 0.0);
+                self.row_card(&c, row(y), "\u{E74D}", "Unload from memory", "Saves the most, but form input is lost", l, 0.0);
                 let sel = DISCARDS.iter().position(|v| *v == self.set.discard_min).unwrap_or(0);
                 self.segments(&c, right, y + rh / 2, &labels, sel, DISCARD);
                 y += rh + gap;
-                self.toggle_row(&c, row(y), "\u{EDA2}", "Kurangi penulisan ke SSD", "Cache web hanya di memori. Halaman yang pernah dibuka bisa dimuat lebih lama", 6);
+                self.toggle_row(&c, row(y), "\u{EDA2}", "Reduce SSD writes", "Web cache stays in memory only. Pages you visited before may load more slowly", 6);
                 y += rh + gap;
             }
             3 => {
                 let n = engine::BLOCK_COUNT.get();
-                self.toggle_row(&c, row(y), "\u{EA18}", "Blokir iklan dan pelacak", &trf("{} permintaan diblokir sejak Aura dibuka", &[&n]), 0);
+                self.toggle_row(&c, row(y), "\u{EA18}", "Block ads and trackers", &trf("{} requests blocked since Aura opened", &[&n]), 0);
                 y += rh + gap;
                 for (glyph, title, sub, i) in [
                     ("\u{E72E}", "Aura Shield", "Lớp bảo vệ riêng tư tổng thể của Aura", 1u8),
-                    ("\u{E894}", "Blokir cookie pihak ketiga", "Chặn cookie theo dõi từ trang khác", 2),
-                    ("\u{E72E}", "Tingkatkan ke HTTPS", "Tự chuyển http sang https khi trang hỗ trợ", 3),
-                    ("\u{E77B}", "Chống nhận diện trình duyệt", "Giảm dấu vân tay để trang khó nhận diện anh", 4),
+                    ("\u{E894}", "Block third-party cookies", "Chặn cookie theo dõi từ trang khác", 2),
+                    ("\u{E72E}", "Upgrade to HTTPS", "Tự chuyển http sang https khi trang hỗ trợ", 3),
+                    ("\u{E77B}", "Anti-fingerprinting", "Giảm dấu vân tay để trang khó nhận diện anh", 4),
                 ] {
                     self.toggle2_row(&c, row(y), glyph, title, sub, i);
                     y += rh + gap;
@@ -1855,11 +1907,17 @@ impl App {
                 {
                     let (net, cos, versions) = engine::filters_info().unwrap_or_default();
                     let ver = versions.iter().map(|(n, v)| format!("{n} {v}")).collect::<Vec<_>>().join(" · ");
-                    let sub = trf("{} aturan jaringan · {} ẩn phần tử · {}", &[&net, &cos, &ver]);
-                    let label = if self.filters_busy { "Đang cập nhật…" } else { "Cập nhật bộ lọc" };
-                    self.button_row(&c, row(y), "\u{EA18}", "Bộ lọc quảng cáo", &sub, label, 15, false);
+                    let sub = trf("{} network rules · {} cosmetic rules · {}", &[&net, &cos, &ver]);
+                    let label = if self.filters_busy { "Updating…" } else { "Update filters" };
+                    self.button_row(&c, row(y), "\u{EA18}", "Ad filters", &sub, label, 15, false);
                     y += rh + gap;
                 }
+                self.toggle2_row(&c, row(y), "\u{E895}", "Tự cập nhật bộ lọc quảng cáo", "Mỗi tuần Aura tải danh sách lọc mới. Tắt thì dùng bản đóng gói sẵn", 20);
+                y += rh + gap;
+                self.toggle2_row(&c, row(y), "\u{E8B7}", "Lấy logo dấu trang tự động", "Aura hỏi chính trang web đó để lấy logo. Tắt thì không hỏi", 21);
+                y += rh + gap;
+                self.button_row(&c, row(y), "\u{E72E}", "Quyền riêng tư và dữ liệu", "Aura liên lạc máy chủ nào, dữ liệu nào ở lại máy này", "Xem chi tiết", 60, false);
+                y += rh + gap;
                 self.toggle2_row(&c, row(y), "\u{E72E}", "Đề nghị lưu mật khẩu", "Khi đăng nhập, Aura hỏi lưu vào kho mã hóa trên máy này", 12);
                 y += rh + gap;
                 self.toggle2_row(&c, row(y), "\u{E8D7}", "Tự điền mật khẩu đã lưu", "Chỉ đúng trang đã lưu và chỉ trên https", 13);
@@ -1872,19 +1930,19 @@ impl App {
                 y += rh + gap;
                 self.button_row(&c, row(y), "\u{E722}", "Chụp màn hình trang", "Vùng nhìn thấy, toàn trang hoặc chọn vùng. Lưu PNG vào Downloads", "Chụp", 42, false);
                 y += rh + gap;
-                self.toggle2_row(&c, row(y), "\u{E894}", "Xóa dữ liệu khi đóng", "Đóng Aura là xóa cookie, cache và lịch sử của hồ sơ này", 11);
+                self.toggle2_row(&c, row(y), "\u{E894}", "Clear data on close", "Closing Aura deletes this profile's cookies, cache and history", 11);
                 y += rh + gap;
-                self.button_row(&c, row(y), "\u{E74D}", "Xóa dữ liệu duyệt web", &format!("Chọn khoảng thời gian và loại dữ liệu · {} trang trong lịch sử", self.history.len()), "Xóa dữ liệu…", 47, true);
+                self.button_row(&c, row(y), "\u{E74D}", "Clear browsing data", &format!("Chọn khoảng thời gian và loại dữ liệu · {} trang trong lịch sử", self.history.len()), "Xóa dữ liệu…", 47, true);
                 y += rh + gap;
             }
             4 => {
-                self.pick_row(&c, row(y), "\u{F2B7}", "Bahasa", "Bahasa halaman web ikut berubah setelah Aura dibuka ulang", &lang::LANGS.map(|l| l.0), self.set.lang, LANG);
+                self.pick_row(&c, row(y), "\u{F2B7}", "Language", "Websites follow after Aura restarts", &lang::LANGS.map(|l| l.0), self.set.lang, LANG);
                 y += rh + gap;
                 {
                     let mut names: Vec<String> = ENGINES.iter().map(|e| e.0.to_string()).collect();
                     names.extend(self.set.custom_engines.iter().map(|e| e.0.clone()));
                     let refs: Vec<&str> = names.iter().map(String::as_str).collect();
-                    self.pick_row(&c, row(y), "\u{E721}", "Mesin pencari", "Dipakai saat ketikan bukan alamat", &refs, self.set.engine, ENGINE);
+                    self.pick_row(&c, row(y), "\u{E721}", "Search engine", "Used when what you type is not an address", &refs, self.set.engine, ENGINE);
                     y += rh + gap;
                 }
                 self.button_row(&c, row(y), "\u{E710}", "Thêm công cụ tìm kiếm", "Tên và địa chỉ tìm kiếm, dùng {} cho từ khóa", "Thêm", 48, false);
@@ -1895,35 +1953,35 @@ impl App {
                 }
                 self.row_card(&c, row(y), "\u{F2B7}", "Dịch trang", "Bấm biểu tượng dịch trên thanh địa chỉ hoặc Alt+T, chọn ngôn ngữ đích trong menu", right, 0.0);
                 y += rh + gap;
-                self.toggle2_row(&c, row(y), "\u{E721}", "Saran pencarian Google", "Gợi ý trực tuyến khi gõ ở thanh địa chỉ. Tắt thì chỉ gợi ý trên máy", 0);
+                self.toggle2_row(&c, row(y), "\u{E721}", "Google search suggestions", "Gợi ý trực tuyến khi gõ ở thanh địa chỉ. Tắt thì chỉ gợi ý trên máy", 0);
                 y += rh + gap;
-                self.row_card(&c, row(y), "\u{E721}", "Pintasan pencarian", "Ketik @youtube, @github, !yt, !gh, !w, @maps, @shopee… lalu kata kunci di kotak alamat", right, 0.0);
+                self.row_card(&c, row(y), "\u{E721}", "Search shortcuts", "Type @youtube, @github, !yt, !gh, !w, @maps, @shopee… then keywords in the address box", right, 0.0);
                 y += rh + gap;
-                self.toggle_row(&c, row(y), "\u{E81C}", "Pulihkan tab saat Aura dibuka", "Halaman baru dimuat ketika tabnya diklik", 2);
+                self.toggle_row(&c, row(y), "\u{E81C}", "Restore tabs when Aura opens", "Pages load only when you click their tab", 2);
                 y += rh + gap;
                 if crate::store::package().is_none() {
                     if self.is_default {
-                        self.row_card(&c, row(y), "\u{E73E}", "Browser default", "Tautan dari aplikasi lain dibuka di Aura", right, 0.0);
+                        self.row_card(&c, row(y), "\u{E73E}", "Default browser", "Links from other apps open in Aura", right, 0.0);
                     } else {
-                        self.button_row(&c, row(y), "\u{E774}", "Browser default", "Buka pengaturan Windows, lalu pilih Aura", "Jadikan default", 8, false);
+                        self.button_row(&c, row(y), "\u{E774}", "Default browser", "Opens Windows settings, where you choose Aura", "Make default", 8, false);
                     }
                     y += rh + gap;
                 }
-                self.button_row(&c, row(y), "\u{E8B5}", "Impor bookmark dan riwayat", "Dari browser lain di komputer ini, atau dari berkas HTML", "Impor", 9, false);
+                self.button_row(&c, row(y), "\u{E8B5}", "Import bookmarks and history", "From another browser on this computer, or from an HTML file", "Import", 9, false);
                 y += rh + gap;
-                self.button_row(&c, row(y), "\u{EDE1}", "Ekspor bookmark", "Berkas HTML yang bisa dibuka browser lain", "Ekspor", 10, false);
+                self.button_row(&c, row(y), "\u{EDE1}", "Export bookmarks", "An HTML file that other browsers can open", "Export", 10, false);
                 y += rh + gap;
                 let dir = self.dir.display().to_string();
-                self.button_row(&c, row(y), "\u{E8B7}", "Folder data", &dir, "Buka folder", 3, false);
+                self.button_row(&c, row(y), "\u{E8B7}", "Data folder", &dir, "Open folder", 3, false);
                 y += rh + gap;
             }
             5 => {
                 const KEYS: [(&str, &str); 22] = [
-                    ("Tab baru", "Ctrl+T"), ("Tab Sementara", "Ctrl+Shift+E"), ("Tutup tab", "Ctrl+W"),
-                    ("Buka lagi tab tertutup", "Ctrl+Shift+T"), ("Pindah tab", "Ctrl+Tab"), ("Kotak alamat", "Ctrl+L"),
-                    ("Bookmark halaman", "Ctrl+D"), ("Riwayat", "Ctrl+H"), ("Unduhan", "Ctrl+J"), ("Cari di halaman", "Ctrl+F"),
-                    ("Jendela privat", "Ctrl+Shift+N"), ("Muat ulang", "F5"), ("Layar penuh", "F11"), ("Home page", "Alt+Home"),
-                    ("Video di jendela kecil", "Alt+P"), ("Salin tautan bersih", "Ctrl+Shift+C"),
+                    ("New tab", "Ctrl+T"), ("Temporary tab", "Ctrl+Shift+E"), ("Close tab", "Ctrl+W"),
+                    ("Reopen closed tab", "Ctrl+Shift+T"), ("Switch tab", "Ctrl+Tab"), ("Address bar", "Ctrl+L"),
+                    ("Bookmark this page", "Ctrl+D"), ("History", "Ctrl+H"), ("Downloads", "Ctrl+J"), ("Find in page", "Ctrl+F"),
+                    ("Private window", "Ctrl+Shift+N"), ("Reload", "F5"), ("Full screen", "F11"), ("Home page", "Alt+Home"),
+                    ("Picture-in-picture", "Alt+P"), ("Copy clean link", "Ctrl+Shift+C"),
                     ("Chụp vùng chọn", "Ctrl+Shift+S"), ("Lưu để đọc sau", "Ctrl+Shift+L"),
                     ("Nhóm tab hiện tại", "Ctrl+Shift+G"), ("Tìm tab đang mở", "Ctrl+Shift+A"),
                     ("Đóng tab trùng", "Ctrl+Shift+D"), ("Dịch trang", "Alt+T"),
@@ -1949,36 +2007,36 @@ impl App {
             6 => {
                 self.account_card(&c, rect(x, y, w, s(104)));
                 y += s(104) + gap;
-                self.row_card(&c, row(y), "\u{EA18}", "Privasi akun", "Hanya nama, email, dan foto yang disimpan, di komputer ini saja", right, 0.0);
+                self.row_card(&c, row(y), "\u{EA18}", "Account privacy", "Only your name, email, and photo are kept, on this computer only", right, 0.0);
                 y += rh + gap;
-                self.button_row(&c, row(y), "\u{E8B5}", "Impor dari Chrome atau browser lain", "Bookmark dan riwayat dari profil di komputer ini", "Impor", 9, true);
+                self.button_row(&c, row(y), "\u{E8B5}", "Import from Chrome or another browser", "Bookmarks and history from a profile on this computer", "Import", 9, true);
                 y += rh + gap;
-                self.toggle_row(&c, row(y), "\u{E753}", "Sinkron antarperangkat (opsional)", "Menyalin bookmark, riwayat, dan pengaturan ke Google Drive milikmu", 7);
+                self.toggle_row(&c, row(y), "\u{E753}", "Sync across devices (optional)", "Copies bookmarks, history, and settings to your own Google Drive", 7);
                 y += rh + gap;
                 // Aura Sync: mã hóa đầu cuối bằng mã đồng bộ, không cần tài khoản.
                 let aura_sub = if self.aura_code.is_none() {
-                    "Aura Sync: mã hóa đầu cuối, không cần tài khoản"
+                    "Aura Sync: end-to-end encrypted, no account needed"
                 } else {
                     match self.aura_state {
-                        1 => "Aura Sync: đang đồng bộ…",
-                        2 => "Aura Sync: đã đồng bộ, mã hóa đầu cuối",
-                        3 => "Aura Sync: chưa đồng bộ được, sẽ thử lại",
-                        _ => "Aura Sync: đang bật, mã hóa đầu cuối",
+                        1 => "Aura Sync: syncing…",
+                        2 => "Aura Sync: synced, end-to-end encrypted",
+                        3 => "Aura Sync: could not sync yet, will retry",
+                        _ => "Aura Sync: on, end-to-end encrypted",
                     }
                 };
                 self.row_card(&c, row(y), "\u{E72E}", "Aura Sync", aura_sub, right, 0.0);
                 y += rh + gap;
                 if self.aura_code.is_none() {
-                    self.button_row(&c, row(y), "\u{E710}", "Tạo mã đồng bộ mới", "Thiết bị đầu tiên: tạo mã rồi nhập mã đó ở thiết bị khác", "Tạo mã", 30, true);
+                    self.button_row(&c, row(y), "\u{E710}", "Create a new sync code", "First device: create a code, then enter it on your other device", "Create code", 30, true);
                     y += rh + gap;
-                    self.button_row(&c, row(y), "\u{E8AC}", "Nhập mã đồng bộ có sẵn", "Gõ ở thanh địa chỉ dạng sync:XXXX-XXXX-...", "Nhập mã", 31, false);
+                    self.button_row(&c, row(y), "\u{E8AC}", "Enter an existing sync code", "Type in the address bar: sync:XXXX-XXXX-...", "Enter code", 31, false);
                     y += rh + gap;
                 } else {
-                    self.button_row(&c, row(y), "\u{E895}", "Đồng bộ ngay", "Dấu trang, lịch sử, cài đặt và tab đang mở", "Đồng bộ", 32, true);
+                    self.button_row(&c, row(y), "\u{E895}", "Sync now", "Bookmarks, history, settings and open tabs", "Sync", 32, true);
                     y += rh + gap;
-                    self.button_row(&c, row(y), "\u{E8C8}", "Xem mã đồng bộ", "Mã được sao chép vào bộ nhớ tạm để dán sang thiết bị khác", "Xem mã", 33, false);
+                    self.button_row(&c, row(y), "\u{E8C8}", "View sync code", "The code is copied to the clipboard to paste on another device", "View code", 33, false);
                     y += rh + gap;
-                    self.button_row(&c, row(y), "\u{E711}", "Tắt Aura Sync", "Chỉ tắt trên thiết bị này; dữ liệu trên máy chủ vẫn là bản mã", "Tắt", 34, false);
+                    self.button_row(&c, row(y), "\u{E711}", "Turn off Aura Sync", "Turns off on this device only; server data stays encrypted", "Turn off", 34, false);
                     y += rh + gap;
                 }
             }
@@ -2014,6 +2072,10 @@ impl App {
                 y += rh + gap;
                 self.button_row(&c, row(y), "\u{E71D}", "Ứng dụng web đã cài", &format!("{} ứng dụng chạy như app máy tính", self.apps.len()), "Quản lý", 53, false);
                 y += rh + gap;
+                self.toggle2_row(&c, row(y), "\u{E8B0}", "Cử chỉ chuột", "Giữ chuột phải kéo: trái quay lại, phải tiến, lên đầu trang, xuống cuối trang, xuống-phải đóng tab", 22);
+                y += rh + gap;
+                self.toggle2_row(&c, row(y), "\u{E8B0}", "Kéo thả siêu tốc", "Kéo liên kết, ảnh hoặc chữ đã chọn thả ra vùng trống để mở tab mới", 23);
+                y += rh + gap;
                 self.button_row(&c, row(y), "\u{E72C}", "Đặt lại cài đặt", "Về mặc định ban đầu. Dấu trang, lịch sử và mật khẩu được giữ nguyên", "Đặt lại…", 54, false);
                 y += rh + gap;
             }
@@ -2023,19 +2085,19 @@ impl App {
                 let cx = x + w / 2;
                 c.logo(cx - s(46), y + s(24), s(92));
                 c.text("Aura", &rect(x, y + s(126), w, s(40)), &self.fonts.head, k.text, CENTER);
-                c.text(&trf("Versi {}", &[&env!("CARGO_PKG_VERSION")]), &rect(x, y + s(166), w, s(24)), &self.fonts.bold, ac, CENTER);
-                let e = trf("Aplikasi ditulis dengan Rust  ·  Mesin web: WebView2 {}", &[&engine::version()]);
+                c.text(&trf("Version {}", &[&env!("CARGO_PKG_VERSION")]), &rect(x, y + s(166), w, s(24)), &self.fonts.bold, ac, CENTER);
+                let e = trf("App written in Rust  ·  Web engine: WebView2 {}", &[&engine::version()]);
                 c.text(&e, &rect(x + s(16), y + s(196), w - s(32), s(24)), &self.fonts.ui, k.dim, CENTER);
-                c.text(tr("Phát triển từ mã nguồn mở của madriztra, giấy phép MIT"), &rect(x + s(16), y + s(224), w - s(32), s(24)), &self.fonts.small, k.dim, CENTER);
-                c.text(tr("Phông chữ Be Vietnam Pro, giấy phép SIL OFL 1.1"), &rect(x + s(16), y + s(248), w - s(32), s(24)), &self.fonts.small, k.dim, CENTER);
+                c.text(tr("Built on open source by madriztra, MIT license"), &rect(x + s(16), y + s(224), w - s(32), s(24)), &self.fonts.small, k.dim, CENTER);
+                c.text(tr("Be Vietnam Pro font, SIL OFL 1.1 license"), &rect(x + s(16), y + s(248), w - s(32), s(24)), &self.fonts.small, k.dim, CENTER);
                 c.text("Nhà phát triển: Võ Khắc Tâm", &rect(x + s(16), y + s(280), w - s(32), s(26)), &self.fonts.bold, k.text, CENTER);
                 c.text("Ủng hộ phát triển (donate): MB Bank · 666799979 · VO KHAC TAM", &rect(x + s(16), y + s(308), w - s(32), s(24)), &self.fonts.small, k.dim, CENTER);
                 y = card.bottom + gap;
                 if crate::store::package().is_none() {
-                    self.toggle_row(&c, row(y), "\u{E895}", "Beri tahu versi baru", "Aura menanyakan rilis terbaru ke GitHub", 4);
+                    self.toggle_row(&c, row(y), "\u{E895}", "Tell me about new versions", "Aura asks GitHub for the latest release", 4);
                     y += rh + gap;
                 }
-                self.button_row(&c, row(y), "\u{E768}", "Putar ulang sambutan", "Animasi pembuka dan pilihan awal", "Putar", 6, false);
+                self.button_row(&c, row(y), "\u{E768}", "Replay the welcome tour", "Opening animation and first choices", "Play", 6, false);
                 y += rh + gap;
                 self.button_row(&c, row(y), "\u{E8C8}", "Sao chép số tài khoản donate", "MB Bank · 666799979 · VO KHAC TAM", "Sao chép", 43, true);
                 y += rh + gap;
@@ -2048,14 +2110,14 @@ impl App {
         let max = (y + self.scroll + s(14) - area.bottom).max(0);
         self.scroll_max = max;
 
-        // sidebar, digambar terakhir supaya selalu di atas
+        // thanh bên, vẽ cuối cùng để luôn ở trên
         let nav = rect(s(16), area.top + s(20), nw, area.bottom - area.top - s(40));
         self.card(&c, &nav, 0.0);
         c.logo(nav.left + s(15), nav.top + s(16), s(34));
         if wide {
             c.text("Aura", &rect(nav.left + s(60), nav.top + s(14), nw - s(70), s(38)), &self.fonts.title, k.text, LEFT);
         }
-        // Di jendela pendek jaraknya dirapatkan supaya semua menu tetap terlihat.
+        // Trong cửa sổ thấp, khoảng cách được thu hẹp để mọi menu vẫn nhìn thấy.
         let step = ((nav.bottom - nav.top - s(76)) / SECTIONS.len() as i32).clamp(s(20), s(46));
         for (i, (name, _, g)) in SECTIONS.iter().enumerate() {
             let hit = Hit::Nav(i);
@@ -2096,7 +2158,7 @@ impl App {
         c.text(sub, &rect(r.left + s(26), r.top + s(54), w, s(24)), &self.fonts.bold, k.dim, LEFT);
     }
 
-    /// Kartu untuk daftar yang masih kosong.
+    /// Thẻ cho danh sách vẫn còn trống.
     pub(super) fn empty(&self, c: &Canvas, r: RECT, glyph: &str, text: &str) {
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
         self.card(c, &r, 0.0);
@@ -2104,7 +2166,7 @@ impl App {
         c.text(text, &rect(r.left + s(16), r.top + s(94), r.right - r.left - s(32), s(32)), &self.fonts.bold, self.col().dim, CENTER);
     }
 
-    /// Gambar kecil semua tema, dibuat ulang bila ukurannya berubah.
+    /// Hình thu nhỏ của mọi chủ đề, tạo lại nếu kích thước của chúng thay đổi.
     pub(super) fn make_thumbs(&mut self, dc: HDC, w: i32, h: i32) {
         if self.thumbs.first().is_none_or(|t| t.w != w || t.h != h) {
             self.thumbs = (0..scene::NAMES.len())
@@ -2113,7 +2175,7 @@ impl App {
         }
     }
 
-    /// Satu kotak wallpaper; indeks setelah tema terakhir berarti gambar sendiri. `bg` = warna di belakangnya.
+    /// Một ô hình nền; chỉ số sau chủ đề cuối cùng nghĩa là ảnh tự chọn. `bg` = màu phía sau nó.
     pub(super) fn wall_tile(&mut self, c: &Canvas, buf: &Surface, r: RECT, i: usize, bg: u32) {
         let k = self.col();
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
@@ -2122,7 +2184,7 @@ impl App {
         let last = i == scene::NAMES.len() + 1;
         let grad_tile = i == scene::NAMES.len();
         let own = self.set.wallpaper.starts_with("file:");
-        let on = if last { own } else if grad_tile { self.set.wallpaper == "grad" } else { self.set.wallpaper == format!("tema:{i}") };
+        let on = if last { own } else if grad_tile { self.set.wallpaper == "grad" } else { self.set.wallpaper == format!("theme:{i}") };
         let g = self.glow(hit);
         if grad_tile {
             let (ga, gb) = self.grad();
@@ -2147,7 +2209,7 @@ impl App {
             let a = ((g * 255.0) as u32) << 24;
             c.ring(&inset(&r, -s(2)), s(16), s(2), a | ac & 0xffffff, a | ac & 0xffffff);
         }
-        let name = if last { "Gambar sendiri" } else if grad_tile { "Chuyển sắc Pearl" } else { scene::NAMES[i] };
+        let name = if last { "Your own image" } else if grad_tile { "Pearl gradient" } else { scene::NAMES[i] };
         c.text(tr(name), &rect(r.left + s(4), r.bottom + s(5), r.right - r.left - s(8), s(24)), &self.fonts.semi, if on { ac } else { lerp(k.dim, k.text, g) }, LEFT);
         self.hits.push((RECT { bottom: r.bottom + s(28), ..r }, hit));
     }
@@ -2162,7 +2224,7 @@ impl App {
         } else {
             THEMES[self.set.accent.min(THEMES.len() - 1)].0
         };
-        self.row_card(c, r, "\u{E771}", "Warna utama", sub, left, 0.0);
+        self.row_card(c, r, "\u{E771}", "Accent color", sub, left, 0.0);
         for (i, a) in THEMES.iter().enumerate() {
             let hit = Hit::Set(ACCENT, i as u8);
             let d = rect(left + i as i32 * s(37) + s(5), r.top + s(20), s(28), s(28));
@@ -2179,7 +2241,7 @@ impl App {
         }
     }
 
-    /// Pilihan tema sebagai jendela mini. Mengembalikan tinggi kartunya.
+    /// Lựa chọn chủ đề dưới dạng cửa sổ thu nhỏ. Trả về chiều cao thẻ của nó.
     fn theme_card(&mut self, c: &Canvas, x: i32, y: i32, w: i32) -> i32 {
         let k = self.col();
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
@@ -2190,7 +2252,7 @@ impl App {
         let h = s(60) + (n + cols - 1) / cols * (th + s(32)) + s(4);
         self.card(c, &rect(x, y, w, h), 0.0);
         self.chip(c, x + s(16), y + s(30), s(34), "\u{E771}");
-        c.text(tr("Warna utama"), &rect(x + s(62), y + s(8), w - s(80), s(44)), &self.fonts.bold, k.text, LEFT);
+        c.text(tr("Accent color"), &rect(x + s(62), y + s(8), w - s(80), s(44)), &self.fonts.bold, k.text, LEFT);
         for (i, t) in THEMES.iter().enumerate() {
             let r = rect(x + s(18) + (i as i32 % cols) * (tw + s(12)), y + s(56) + (i as i32 / cols) * (th + s(32)), tw, th);
             let hit = Hit::Set(ACCENT, i as u8);
@@ -2203,7 +2265,7 @@ impl App {
             } else {
                 c.round(&inset(&r, -s(2)), s(14), op(lerp(k.hover, t.1, g)));
             }
-            // jendela mini: bar, kotak alamat, kartu
+            // cửa sổ thu nhỏ: thanh, ô địa chỉ, thẻ
             c.round(&r, s(12), op(m.page));
             c.round(&rect(r.left, r.top, tw, s(26)), s(12), op(m.bar));
             c.round(&rect(r.left + s(8), r.top + s(9), s(8), s(8)), s(4), a);
@@ -2219,7 +2281,7 @@ impl App {
 
     // ---- DNS ----
 
-    /// Alamat DoH yang dipilih; kosong berarti ikut sistem.
+    /// Địa chỉ DoH đã chọn; trống nghĩa là theo hệ thống.
     pub(super) fn dns_url(&self) -> String {
         match self.set.dns {
             0 => String::new(),
@@ -2236,14 +2298,14 @@ impl App {
             self.typed = true;
             unsafe {
                 let _ = SetFocus(Some(self.edit));
-                SendMessageW(self.edit, 0x00B1, Some(WPARAM(99)), Some(LPARAM(99))); // EM_SETSEL: kursor di ujung
+                SendMessageW(self.edit, 0x00B1, Some(WPARAM(99)), Some(LPARAM(99))); // EM_SETSEL: con trỏ ở cuối
             }
             return;
         }
         self.set.dns = i.min(own);
     }
 
-    /// Tangani ketikan "dns:https://…". Benar bila itu memang perintah DNS.
+    /// Xử lý nội dung gõ "dns:https://…". Đúng nếu đó thật sự là lệnh DNS.
     pub(super) fn typed_dns(&mut self, t: &str) -> bool {
         let Some(v) = t.trim().strip_prefix("dns:") else { return false };
         match store::doh_url(v) {
@@ -2252,7 +2314,7 @@ impl App {
                 self.set.dns = DNS.len() - 1;
                 self.save_settings();
             }
-            None => self.modals.push(Modal::Msg(tr("Alamat DNS harus berupa server DoH, contohnya dns:https://dns.google/dns-query").into())),
+            None => self.modals.push(Modal::Msg(tr("A DNS address must be a DoH server, for example dns:https://dns.google/dns-query").into())),
         }
         self.typed = false;
         self.shown_url.1 = "\0".into();
@@ -2283,7 +2345,7 @@ impl App {
             if on {
                 c.text("\u{E73E}", &rect(r.right - s(38), r.top + s(16), s(28), s(28)), &self.fonts.icon, self.ac(), CENTER);
             }
-            let sub = if i + 1 < DNS.len() { tr(d.1) } else if self.set.dns_own.is_empty() { tr("Server DoH pilihanmu") } else { host_of(&self.set.dns_own) };
+            let sub = if i + 1 < DNS.len() { tr(d.1) } else if self.set.dns_own.is_empty() { tr("Your own DoH server") } else { host_of(&self.set.dns_own) };
             c.text(tr(d.0), &rect(r.left + s(16), r.top + s(50), tw - s(28), s(24)), &self.fonts.bold, k.text, LEFT);
             c.text(sub, &rect(r.left + s(16), r.top + s(72), tw - s(28), s(20)), &self.fonts.small, k.dim, LEFT);
             self.hits.push((r, hit));
@@ -2291,10 +2353,10 @@ impl App {
         y += (DNS.len() as i32 + cols - 1) / cols * (s(100) + gap);
         let r = rect(x, y, w, s(68));
         if self.env.is_some() && engine::dns_active() != self.dns_url() {
-            self.button_row(c, r, "\u{E72C}", "Terapkan sekarang", "Semua halaman yang terbuka akan dimuat ulang", "Terapkan", 7, true);
+            self.button_row(c, r, "\u{E72C}", "Apply now", "Every open page will reload", "Apply", 7, true);
         } else {
-            let safe = if self.set.dns == 0 { "DNS Windows kamu tidak diubah" } else { "Terenkripsi, dan hanya berlaku di Aura" };
-            let t = if self.set.dns == 0 { "DNS bawaan sistem dipakai" } else { "DNS pilihanmu dipakai" };
+            let safe = if self.set.dns == 0 { "Your Windows DNS is not changed" } else { "Encrypted, and only inside Aura" };
+            let t = if self.set.dns == 0 { "Using the system DNS" } else { "Using your chosen DNS" };
             self.row_card(c, r, "\u{E72E}", t, safe, r.right - s(18), 0.0);
         }
         y + s(68) + s(10)
@@ -2307,7 +2369,7 @@ impl App {
             self.set.proxy_mode = 0;
             return;
         }
-        // Alamatnya diketik di kotak alamat, sama seperti DNS.
+        // Địa chỉ của nó được gõ trong ô địa chỉ, giống như DNS.
         let pre = if i == 2 { "proxy:socks5://" } else { "proxy:" };
         self.set_edit(pre);
         self.typed = true;
@@ -2317,7 +2379,7 @@ impl App {
         }
     }
 
-    /// Tangani ketikan "proxy:host:port:user:pass". Benar bila itu memang perintah proxy.
+    /// Xử lý nội dung gõ "proxy:host:port:user:pass". Đúng nếu đó thật sự là lệnh proxy.
     pub(super) fn typed_proxy(&mut self, t: &str) -> bool {
         let Some(v) = t.trim().strip_prefix("proxy:") else { return false };
         match store::parse_proxy(v) {
@@ -2331,7 +2393,7 @@ impl App {
             }
             None => self
                 .modals
-                .push(Modal::Msg(tr("Alamat proxy harus seperti proxy:host:port:user:pass atau proxy:socks5://host:port").into())),
+                .push(Modal::Msg(tr("A proxy address looks like proxy:host:port:user:pass or proxy:socks5://host:port").into())),
         }
         self.typed = false;
         self.shown_url.1 = "\0".into();
@@ -2345,9 +2407,9 @@ impl App {
         let (dpi_, den_) = (self.dpi, self.set.density); let s = move |v: i32| { let f = match den_ { 0 => 0.92f32, 2 => 1.08, _ => 1.0 }; ((v as f32 * f) as i32) * dpi_ / 96 };
         let gap = s(12);
         let cards: [(&str, &str, &str); 3] = [
-            ("Tidak memakai proxy", "Langsung, tanpa proxy", "\u{E7F8}"),
-            ("Proxy HTTP", "Proxy HTTP", "\u{E774}"),
-            ("Proxy SOCKS5", "Proxy SOCKS5", "\u{E753}"),
+            ("No proxy", "Direct connection, no proxy", "\u{E7F8}"),
+            ("HTTP proxy", "HTTP proxy", "\u{E774}"),
+            ("SOCKS5 proxy", "SOCKS5 proxy", "\u{E753}"),
         ];
         let tw = (w - 2 * gap) / 3;
         for (i, (name, sub, glyph)) in cards.iter().enumerate() {
@@ -2368,7 +2430,7 @@ impl App {
             let detail = if i > 0 && on && !self.set.proxy_host.is_empty() {
                 format!("{}:{}", self.set.proxy_host, self.set.proxy_port)
             } else if i > 0 {
-                tr("Belum diatur").to_string()
+                tr("Not set yet").to_string()
             } else {
                 tr(sub).to_string()
             };
@@ -2378,20 +2440,20 @@ impl App {
         }
         y += s(100) + gap;
         let r = rect(x, y, w, s(68));
-        self.button_row(c, r, "\u{E70F}", "Atur proxy", "Ketik di kotak alamat, contohnya proxy:host:port:user:pass", "Atur proxy", 11, false);
+        self.button_row(c, r, "\u{E70F}", "Set proxy", "Type it in the address bar, for example proxy:host:port:user:pass", "Set proxy", 11, false);
         y += s(68) + gap;
         let r = rect(x, y, w, s(68));
         if self.env.is_some() && engine::proxy_active() != self.set.proxy_url() {
-            self.button_row(c, r, "\u{E72C}", "Terapkan sekarang", "Semua halaman yang terbuka akan dimuat ulang", "Terapkan", 7, true);
+            self.button_row(c, r, "\u{E72C}", "Apply now", "Every open page will reload", "Apply", 7, true);
         } else if self.set.proxy_mode == 0 {
-            self.row_card(c, r, "\u{E72E}", "Proxy mati untuk profil ini", "Hanya berlaku di profil ini", r.right - s(18), 0.0);
+            self.row_card(c, r, "\u{E72E}", "Proxy is off for this profile", "Applies to this profile only", r.right - s(18), 0.0);
         } else {
-            self.row_card(c, r, "\u{E72E}", "Proxy dipakai profil ini", "Hanya berlaku di profil ini", r.right - s(18), 0.0);
+            self.row_card(c, r, "\u{E72E}", "This profile uses a proxy", "Applies to this profile only", r.right - s(18), 0.0);
         }
         y + s(68) + s(10)
     }
 
-    // ---- halaman galat ----
+    // ---- trang lỗi ----
 
     fn paint_error(&mut self, c: &Canvas, title: &str, sub: &str) {
         let k = self.col();
@@ -2410,27 +2472,27 @@ impl App {
         c.text(tr(sub), &rect(x + s(16), y + s(192), w - s(32), s(24)), &self.fonts.ui, k.dim, CENTER);
         if self.set.proxy_mode != 0 {
             // Proxy chết là nguyên nhân trắng trang khó đoán nhất: nói rõ ngay tại đây.
-            let note = tr("Profil ini memakai proxy; bila proxy mati, halaman tidak akan terbuka");
+            let note = tr("This profile uses a proxy; if the proxy is down, pages will not open");
             c.text(note, &rect(x + s(16), y + s(216), w - s(32), s(24)), &self.fonts.small, self.ac(), CENTER);
         }
-        let bw = c.text_width(tr("Coba lagi"), &self.fonts.semi) + s(70);
-        let dw = c.text_width(tr("Pilih DNS"), &self.fonts.semi) + s(70);
+        let bw = c.text_width(tr("Try again"), &self.fonts.semi) + s(70);
+        let dw = c.text_width(tr("Choose DNS"), &self.fonts.semi) + s(70);
         let l = a.right / 2 - (bw + dw + s(10)) / 2;
-        self.pill(c, rect(l, y + s(242), bw, s(42)), "\u{E72C}", "Coba lagi", Hit::Reload, true);
-        self.pill(c, rect(l + bw + s(10), y + s(242), dw, s(42)), "\u{E774}", "Pilih DNS", Hit::PickDns, false);
+        self.pill(c, rect(l, y + s(242), bw, s(42)), "\u{E72C}", "Try again", Hit::Reload, true);
+        self.pill(c, rect(l + bw + s(10), y + s(242), dw, s(42)), "\u{E774}", "Choose DNS", Hit::PickDns, false);
     }
 
     pub(super) fn mode_row(&mut self, c: &Canvas, r: RECT) {
         let sel = self.set.mode.min(2) as usize;
-        self.pick_row(c, r, "\u{E706}", "Mode warna", "Otomatis mengikuti Windows", &["Otomatis", "Gelap", "Terang"], sel, MODE);
+        self.pick_row(c, r, "\u{E706}", "Color mode", "Automatic follows Windows", &["Automatic", "Dark", "Light"], sel, MODE);
     }
 
     pub(super) fn limit_row(&mut self, c: &Canvas, r: RECT) {
         let sel = LIMITS.iter().position(|v| *v == self.set.mem_limit).unwrap_or(2);
-        self.pick_row(c, r, "\u{EC4A}", "Batas memori", "Lewat batas, tab lain langsung ditidurkan", &["Mati", "500 MB", "800 MB", "1.5 GB"], sel, LIMIT);
+        self.pick_row(c, r, "\u{EC4A}", "Memory limit", "Past the limit, other tabs go to sleep right away", &["Off", "500 MB", "800 MB", "1.5 GB"], sel, LIMIT);
     }
 
-    /// Baris dengan pilihan bersegmen di kanan.
+    /// Hàng với lựa chọn dạng đoạn ở bên phải.
     #[allow(clippy::too_many_arguments)]
     pub(super) fn pick_row(&mut self, c: &Canvas, r: RECT, glyph: &str, title: &str, sub: &str, labels: &[&str], sel: usize, key: u8) {
         let right = r.right - self.s(18);
@@ -2439,7 +2501,7 @@ impl App {
         self.segments(c, right, (r.top + r.bottom) / 2, labels, sel, key);
     }
 
-    /// Tepi kiri pilihan bersegmen tanpa menggambarnya.
+    /// Mép trái của lựa chọn dạng đoạn mà không vẽ nó.
     pub(super) fn probe(&self, c: &Canvas, right: i32, labels: &[&str]) -> i32 {
         right - self.s(8) - labels.iter().map(|l| c.text_width(tr(l), &self.fonts.semi) + self.s(26)).sum::<i32>()
     }
@@ -2464,11 +2526,11 @@ impl App {
     fn toggle_drive(&mut self) {
         self.set.drive_sync = !self.set.drive_sync;
         if !self.set.drive_sync {
-            self.forget_sync(); // izin Drive ikut dihapus dari komputer ini
+            self.forget_sync(); // quyền Drive cũng bị xóa khỏi máy tính này
         } else if self.refresh.is_some() {
             self.start_sync();
         } else {
-            let m = if self.account.is_some() { "Keluar dari akun lalu masuk lagi, supaya Google menanyakan izin Drive." } else { "Sinkron mulai setelah kamu masuk dengan Google." };
+            let m = if self.account.is_some() { "Sign out, then sign in again so Google can ask for Drive access." } else { "Sync starts after you sign in with Google." };
             self.modals.push(Modal::Msg(tr(m).into()));
         }
     }
@@ -2476,7 +2538,7 @@ impl App {
     pub(super) fn set_option(&mut self, key: u8, v: u8) {
         let i = v as usize;
         match key {
-            WALL if i < scene::NAMES.len() => self.handle(Ev::Wallpaper(format!("tema:{i}"))),
+            WALL if i < scene::NAMES.len() => self.handle(Ev::Wallpaper(format!("theme:{i}"))),
             WALL if i == scene::NAMES.len() => self.handle(Ev::Wallpaper("grad".into())),
             WALL => self.modals.push(Modal::PickImage),
             ACCENT => {
@@ -2567,6 +2629,26 @@ impl App {
                     }
                 }
                 19 => self.set.bg_mode = !self.set.bg_mode,
+                20 => self.set.filter_update = !self.set.filter_update,
+                21 => self.set.favicon_fetch = !self.set.favicon_fetch,
+                22 => {
+                    self.set.mouse_gestures = !self.set.mouse_gestures;
+                    engine::set_gesture_cfg(self.set.mouse_gestures, self.set.super_drag);
+                    for t in &self.tabs {
+                        if let Some(v) = &t.view {
+                            v.gesture_script_sync();
+                        }
+                    }
+                }
+                23 => {
+                    self.set.super_drag = !self.set.super_drag;
+                    engine::set_gesture_cfg(self.set.mouse_gestures, self.set.super_drag);
+                    for t in &self.tabs {
+                        if let Some(v) = &t.view {
+                            v.gesture_script_sync();
+                        }
+                    }
+                }
                 _ => {
                     self.set.auto_time_mode = !self.set.auto_time_mode;
                     if self.set.auto_time_mode {
@@ -2608,7 +2690,7 @@ impl App {
                 7 => self.restart_engine(),
                 8 => {
                     if let Err(e) = crate::shell::ask_default() {
-                        self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Pengaturan Windows tidak bisa dibuka."))));
+                        self.modals.push(Modal::Msg(format!("{}\n\n{e}", tr("Windows settings could not be opened."))));
                     }
                 }
                 9 => self.modals.push(Modal::ImportMenu),
@@ -2627,8 +2709,8 @@ impl App {
                         self.enable_aura_sync(code.clone());
                         self.modals.push(Modal::Msg(format!(
                             "{}\n\n{code}\n\n{}",
-                            tr("Mã đồng bộ Aura của bạn (đã sao chép):"),
-                            tr("Hãy lưu mã này ở nơi an toàn và nhập vào Aura trên thiết bị khác. Ai có mã đều đọc được dữ liệu đồng bộ; mất mã là mất quyền truy cập bản đồng bộ, Aura không khôi phục được.")
+                            tr("Your Aura sync code (copied):"),
+                            tr("Keep this code somewhere safe and enter it in Aura on your other device. Anyone with the code can read the synced data; if you lose it, the synced copy cannot be recovered.")
                         )));
                     }
                 }
@@ -2649,8 +2731,8 @@ impl App {
                         let _ = crate::shell::copy_text(&code);
                         self.modals.push(Modal::Msg(format!(
                             "{}\n\n{code}\n\n{}",
-                            tr("Mã đồng bộ Aura của bạn (đã sao chép):"),
-                            tr("Hãy lưu mã này ở nơi an toàn và nhập vào Aura trên thiết bị khác. Ai có mã đều đọc được dữ liệu đồng bộ; mất mã là mất quyền truy cập bản đồng bộ, Aura không khôi phục được.")
+                            tr("Your Aura sync code (copied):"),
+                            tr("Keep this code somewhere safe and enter it in Aura on your other device. Anyone with the code can read the synced data; if you lose it, the synced copy cannot be recovered.")
                         )));
                     }
                 }
@@ -2688,6 +2770,7 @@ impl App {
                     self.set_custom_bg(true, None);
                     self.toast("Đã đặt lại màu nền về Aura Pearl mặc định.".into());
                 }
+                60 => self.open_page(Page::Privacy),
                 20..=27 => {
                     if let Some(url) = HOME_LINKS.with(|l| l.borrow().get(i - 20).cloned()) {
                         if !url.is_empty() {
@@ -2703,7 +2786,7 @@ impl App {
         }
     }
 
-    // ---- riwayat, bookmark, memori ----
+    // ---- lịch sử, dấu trang, bộ nhớ ----
 
     fn paint_list(&mut self, buf: &Surface) {
         let c = Canvas::new(buf.dc);
@@ -2720,10 +2803,10 @@ impl App {
         let y0 = area.top + s(20) - self.scroll;
         let hero = rect(x, y0, w, s(104));
         let (glyph, sub) = match page {
-            Page::History => ("\u{E81C}", trf("{} kunjungan tersimpan di komputer ini", &[&n])),
-            Page::Bookmarks if self.open_dir().is_empty() => ("\u{E735}", trf("{} situs tersimpan", &[&self.marks.iter().filter(|m| !store::is_placeholder(m)).count()])),
-            Page::Bookmarks => ("\u{E8B7}", trf("{} situs tersimpan", &[&(n - 1)])),
-            _ => ("\u{E950}", trf("Total {} MB  ·  diperbarui otomatis", &[&self.mem_total()])),
+            Page::History => ("\u{E81C}", trf("{} visits saved on this computer", &[&n])),
+            Page::Bookmarks if self.open_dir().is_empty() => ("\u{E735}", trf("{} saved sites", &[&self.marks.iter().filter(|m| !store::is_placeholder(m)).count()])),
+            Page::Bookmarks => ("\u{E8B7}", trf("{} saved sites", &[&(n - 1)])),
+            _ => ("\u{E950}", trf("Total {} MB  ·  updates by itself", &[&self.mem_total()])),
         };
         let head = match page {
             Page::Bookmarks if !self.open_dir().is_empty() => self.open_dir().to_string(),
@@ -2732,15 +2815,15 @@ impl App {
         self.hero(&c, hero, &head, &sub, glyph);
         let marks = if page == Page::Bookmarks { self.mark_rows() } else { Vec::new() };
         if page == Page::History && n > 0 {
-            let bw = c.text_width(tr("Hapus semua"), &self.fonts.semi) + s(62);
-            self.pill(&c, rect(hero.right - s(168) - bw, y0 + s(33), bw, s(38)), "\u{E74D}", "Hapus semua", Hit::ClearHistory, false);
+            let bw = c.text_width(tr("Clear all"), &self.fonts.semi) + s(62);
+            self.pill(&c, rect(hero.right - s(168) - bw, y0 + s(33), bw, s(38)), "\u{E74D}", "Clear all", Hit::ClearHistory, false);
         } else if page == Page::Bookmarks {
-            let bw = c.text_width(tr("Tambah"), &self.fonts.semi) + s(62);
-            self.pill(&c, rect(hero.right - s(28) - bw, y0 + s(33), bw, s(38)), "\u{E710}", "Tambah", Hit::AddMark, true);
+            let bw = c.text_width(tr("Add"), &self.fonts.semi) + s(62);
+            self.pill(&c, rect(hero.right - s(28) - bw, y0 + s(33), bw, s(38)), "\u{E710}", "Add", Hit::AddMark, true);
         }
         let y1 = y0 + s(120);
         if n == 0 {
-            let m = if page == Page::History { tr("Belum ada riwayat") } else { tr("Belum ada bookmark. Klik bintang di kotak alamat untuk menambah.") };
+            let m = if page == Page::History { tr("No history yet") } else { tr("No bookmarks yet. Click the star in the address bar to add one.") };
             self.empty(&c, rect(x, y1, w, s(160)), glyph, m);
         }
         let first = ((area.top - y1) / rh).max(0) as usize;
@@ -2852,9 +2935,9 @@ impl App {
             }
             // Nhãn nguồn bên phải.
             let tag = match b.kind {
-                1 => tr("Bookmark"),
-                2 => tr("Riwayat"),
-                3 => tr("Tab yang terbuka"),
+                1 => tr("Bookmarks"),
+                2 => tr("History"),
+                3 => tr("Open tab"),
                 4 => "Google",
                 _ => "",
             };
@@ -2892,9 +2975,9 @@ impl App {
         buf.copy_to(dc, 0, 0);
     }
 
-    // ---- menu dan dialog ----
+    // ---- menu và hộp thoại ----
 
-    /// Ubah permintaan menu/dialog menjadi jendela buatan sendiri; sisanya dikembalikan ke antrean.
+    /// Biến yêu cầu menu/hộp thoại thành cửa sổ tự tạo; phần còn lại được trả về hàng đợi.
     pub(super) fn flush_modals(&mut self) {
         for m in std::mem::take(&mut self.modals) {
             let item = |glyph, text: &str, key, ev| Item { look: Look::Row, glyph, text: tr(text).into(), key, on: false, ev };
@@ -2903,32 +2986,32 @@ impl App {
             match m {
                 Modal::MainMenu => {
                     let asleep = self.tabs.iter().filter(|t| t.view.as_ref().is_some_and(|v| v.suspended)).count();
-                    let info = trf("{} MB terpakai  ·  {} tab, {} tidur", &[&self.mem_total(), &self.tabs.len(), &asleep]);
+                    let info = trf("{} MB used  ·  {} tabs, {} asleep", &[&self.mem_total(), &self.tabs.len(), &asleep]);
                     let t = &self.tabs[self.active];
                     let zoom = t.view.as_ref().filter(|_| t.page == Page::Web).map(|v| v.zoom_now());
                     let tile = |glyph, text: &str, c| Item { look: Look::Tile, ..cmd(glyph, text, "", c) };
                     let step = |glyph, text: &str, c| Item { look: Look::Zoom, ev: zoom.map(|_| Ev::Cmd(c)), ..item(glyph, text, "", None) };
                     let v = vec![
                         Item { look: Look::Banner, ..item("", &info, "", None) },
-                        tile("\u{E710}", "Tab baru", Cmd::NewTab),
-                        tile("\u{E916}", "Tab Sementara", Cmd::Burn),
-                        tile("\u{E727}", "Privat", Cmd::Private),
-                        tile("\u{E740}", "Layar penuh", Cmd::Fullscreen),
+                        tile("\u{E710}", "New tab", Cmd::NewTab),
+                        tile("\u{E916}", "Temporary tab", Cmd::Burn),
+                        tile("\u{E727}", "Private", Cmd::Private),
+                        tile("\u{E740}", "Full screen", Cmd::Fullscreen),
                         step("\u{E738}", "", Cmd::ZoomOut),
                         step("", &format!("{:.0}%", zoom.unwrap_or(1.0) * 100.0), Cmd::ZoomReset),
                         step("\u{E710}", "", Cmd::ZoomIn),
-                        cmd("\u{E81C}", "Riwayat", "Ctrl+H", Cmd::History),
-                        cmd("\u{E734}", "Bookmark", "Ctrl+Shift+O", Cmd::Bookmarks),
-                        cmd("\u{E896}", "Unduhan", "Ctrl+J", Cmd::Downloads),
-                        cmd("\u{EA86}", "Ekstensi", "", Cmd::Extensions),
-                        cmd("\u{E7A7}", "Buka lagi tab tertutup", "Ctrl+Shift+T", Cmd::Reopen),
-                        cmd("\u{E8A7}", "Video di jendela kecil", "Alt+P", Cmd::Pip),
-                        cmd("\u{E736}", "Mode Baca", "", Cmd::Reader),
-                        cmd("\u{F2B7}", if t.translated { "Tampilkan halaman asli" } else { "Terjemahkan halaman" }, "Alt+T", Cmd::Translate),
-                        cmd("\u{E749}", "Cetak", "Ctrl+P", Cmd::Print),
+                        cmd("\u{E81C}", "History", "Ctrl+H", Cmd::History),
+                        cmd("\u{E734}", "Bookmarks", "Ctrl+Shift+O", Cmd::Bookmarks),
+                        cmd("\u{E896}", "Downloads", "Ctrl+J", Cmd::Downloads),
+                        cmd("\u{EA86}", "Extensions", "", Cmd::Extensions),
+                        cmd("\u{E7A7}", "Reopen closed tab", "Ctrl+Shift+T", Cmd::Reopen),
+                        cmd("\u{E8A7}", "Picture-in-picture", "Alt+P", Cmd::Pip),
+                        cmd("\u{E736}", "Reader mode", "", Cmd::Reader),
+                        cmd("\u{F2B7}", if t.translated { "Show original" } else { "Translate page" }, "Alt+T", Cmd::Translate),
+                        cmd("\u{E749}", "Print", "Ctrl+P", Cmd::Print),
                         sep(),
                         cmd("\u{E71D}", "Ứng dụng web đã cài", "", Cmd::Apps),
-                        cmd("\u{E896}", "Cài đặt ứng dụng…", "", Cmd::InstallApp),
+                        cmd("\u{E896}", "Install app…", "", Cmd::InstallApp),
                         cmd("\u{E734}", if self.set.bookmark_bar { "Ẩn thanh dấu trang" } else { "Hiển thị thanh dấu trang" }, "Ctrl+Shift+B", Cmd::ToggleBar),
                         cmd("\u{E74D}", "Xóa dữ liệu duyệt web…", "", Cmd::ClearDataDlg),
                         cmd("\u{E72E}", "Mật khẩu", "", Cmd::Passwords),
@@ -2937,11 +3020,11 @@ impl App {
                         item("\u{E722}", "Chụp màn hình", "Ctrl+Shift+S", Some(Ev::ShotMenuOpen)),
                         cmd("\u{EA3B}", "Nhóm tab hiện tại", "Ctrl+Shift+G", Cmd::GroupTab),
                         sep(),
-                        cmd("\u{E950}", "Pemakaian memori", "", Cmd::Memory),
-                        item("\u{E771}", "Warna utama", "", Some(Ev::Section(0))),
-                        cmd("\u{E713}", "Pengaturan", "", Cmd::Settings),
-                        item("\u{E77B}", "Profil", "", Some(Ev::ProfileMenu)),
-                        cmd("\u{E7E8}", "Keluar", "", Cmd::Quit),
+                        cmd("\u{E950}", "Memory usage", "", Cmd::Memory),
+                        item("\u{E771}", "Accent color", "", Some(Ev::Section(0))),
+                        cmd("\u{E713}", "Settings", "", Cmd::Settings),
+                        item("\u{E77B}", "Profile", "", Some(Ev::ProfileMenu)),
+                        cmd("\u{E7E8}", "Exit", "", Cmd::Quit),
                     ];
                     self.open_menu(v, 324, 1, Some(Hit::Menu));
                 }
@@ -2949,15 +3032,15 @@ impl App {
                     let cur = self.current_profile();
                     let row = |name: String, on: bool, ev| Item { look: Look::Row, glyph: "\u{E77B}", text: name, key: "", on, ev: Some(ev) };
                     let mut v = vec![
-                        Item { look: Look::Banner, ..item("", "Tiap profil punya bookmark, riwayat, dan akun sendiri", "", None) },
-                        row(tr("Utama").to_string(), cur == "default", Ev::SwitchProfile("default".into())),
+                        Item { look: Look::Banner, ..item("", "Each profile has its own bookmarks, history, and account", "", None) },
+                        row(tr("Main").to_string(), cur == "default", Ev::SwitchProfile("default".into())),
                     ];
                     for p in crate::store::profiles() {
                         let on = cur == p;
                         v.push(row(p.clone(), on, Ev::SwitchProfile(p)));
                     }
                     v.push(sep());
-                    v.push(item("\u{E710}", "Profil baru…", "", Some(Ev::NewProfile)));
+                    v.push(item("\u{E710}", "New profile…", "", Some(Ev::NewProfile)));
                     self.open_menu(v, 260, 9, None);
                 }
                 Modal::ShieldPanel => {
@@ -2969,50 +3052,50 @@ impl App {
                     let row = |glyph, text: String, on: bool, action: u8| Item {
                         look: Look::Row, glyph, text, key: "", on, ev: Some(Ev::ShieldSite(action)),
                     };
-                    let state = |on: bool| if on { tr("Bật") } else { tr("Tắt") };
+                    let state = |on: bool| if on { tr("On") } else { tr("Turn off") };
                     let mut v = vec![
                         Item { look: Look::Banner, ..item("\u{EA18}",
-                            &trf("Aura Shields · {} · {} đã chặn", &[&host, &n]), "", None) },
-                        row("\u{E72E}", trf("Shields cho trang này: {}", &[&state(eff.0)]), eff.0, 0),
-                        row("\u{EA18}", trf("Chặn quảng cáo và theo dõi: {}", &[&state(eff.1)]), eff.1, 1),
-                        row("\u{E894}", trf("Chặn cookie bên thứ ba: {}", &[&state(eff.2)]), eff.2, 2),
-                        row("\u{E72E}", trf("Nâng cấp HTTPS: {}", &[&state(eff.3)]), eff.3, 3),
-                        row("\u{E77B}", trf("Chống nhận diện: {}", &[&if eff.4 == 1 { "Farbling" } else { "Chuẩn" }]), eff.4 == 1, 4),
+                            &trf("Aura Shields · {} · {} blocked", &[&host, &n]), "", None) },
+                        row("\u{E72E}", trf("Shields for this site: {}", &[&state(eff.0)]), eff.0, 0),
+                        row("\u{EA18}", trf("Block ads and trackers: {}", &[&state(eff.1)]), eff.1, 1),
+                        row("\u{E894}", trf("Block third-party cookies: {}", &[&state(eff.2)]), eff.2, 2),
+                        row("\u{E72E}", trf("Upgrade to HTTPS: {}", &[&state(eff.3)]), eff.3, 3),
+                        row("\u{E77B}", trf("Anti-fingerprinting: {}", &[&if eff.4 == 1 { "Farbling" } else { "Chuẩn" }]), eff.4 == 1, 4),
                         sep(),
                     ];
                     if has_override {
-                        v.push(row("\u{E72C}", tr("Đặt lại mặc định cho trang này").into(), false, 5));
+                        v.push(row("\u{E72C}", tr("Reset this site to defaults").into(), false, 5));
                     }
-                    v.push(item("\u{E713}", "Cài đặt Shields chung", "", Some(Ev::Section(3))));
+                    v.push(item("\u{E713}", "Global Shields settings", "", Some(Ev::Section(3))));
                     self.open_menu(v, 340, 15, Some(Hit::ShieldPanel));
                 }
                 Modal::Meter => {
                     let n = self.sleepable();
-                    let limit = if self.set.mem_limit == 0 { tr("tanpa batas").to_string() } else { trf("batas {} MB", &[&self.set.mem_limit]) };
+                    let limit = if self.set.mem_limit == 0 { tr("no limit").to_string() } else { trf("limit {} MB", &[&self.set.mem_limit]) };
                     let v = vec![
-                        item("", &trf("{} MB terpakai, {}", &[&self.mem_total(), &limit]), "", None),
+                        item("", &trf("{} MB used, {}", &[&self.mem_total(), &limit]), "", None),
                         sep(),
-                        item("\u{E708}", &if n > 0 { trf("Tidurkan {} tab lain", &[&n]) } else { "Tidurkan tab lain".into() }, "", Some(Ev::Douse)),
-                        cmd("\u{E950}", "Rincian memori", "", Cmd::Memory),
-                        item("\u{E713}", "Atur batas memori", "", Some(Ev::Section(2))),
+                        item("\u{E708}", &if n > 0 { trf("Sleep {} other tabs", &[&n]) } else { "Sleep other tabs".into() }, "", Some(Ev::Douse)),
+                        cmd("\u{E950}", "Memory details", "", Cmd::Memory),
+                        item("\u{E713}", "Set the memory limit", "", Some(Ev::Section(2))),
                     ];
                     self.open_menu(v, 280, 2, Some(Hit::Meter));
                 }
                 Modal::TabMenu(id, muted) => {
                     let mut v = vec![
-                        item("\u{E8C8}", "Duplikat tab", "", Some(Ev::Duplicate(id))),
-                        item(if muted { "\u{E767}" } else { "\u{E74F}" }, if muted { "Bunyikan tab" } else { "Bisukan tab" }, "", Some(Ev::Mute(id))),
+                        item("\u{E8C8}", "Duplicate tab", "", Some(Ev::Duplicate(id))),
+                        item(if muted { "\u{E767}" } else { "\u{E74F}" }, if muted { "Unmute tab" } else { "Mute tab" }, "", Some(Ev::Mute(id))),
                     ];
                     if self.index(id).is_some_and(|i| self.tabs[i].burn.is_some()) {
-                        v.push(item("\u{E916}", "Gia hạn thời gian tab tạm", "", Some(Ev::Refuel(id))));
+                        v.push(item("\u{E916}", "Extend temporary tab time", "", Some(Ev::Refuel(id))));
                     }
                     let pinned = self.index(id).is_some_and(|i| self.tabs[i].pinned);
-                    v.push(item(if pinned { "\u{E77A}" } else { "\u{E718}" }, if pinned { "Lepas sematan" } else { "Sematkan tab" }, "", Some(Ev::Pin(id))));
+                    v.push(item(if pinned { "\u{E77A}" } else { "\u{E718}" }, if pinned { "Unpin tab" } else { "Pin tab" }, "", Some(Ev::Pin(id))));
                     v.push(item("\u{EA3B}", "Nhóm tab", "Ctrl+Shift+G", Some(Ev::GroupMenu(id))));
                     v.push(item("\u{E734}", "Thêm dấu trang cho tab này", "Ctrl+D", Some(Ev::BookmarkTab(id))));
                     v.push(sep());
-                    v.push(item("\u{E711}", "Tutup tab", "Ctrl+W", Some(Ev::CloseTab(id))));
-                    v.push(item("\u{E8BB}", "Tutup tab lainnya", "", Some(Ev::CloseOthers(id))));
+                    v.push(item("\u{E711}", "Close tab", "Ctrl+W", Some(Ev::CloseTab(id))));
+                    v.push(item("\u{E8BB}", "Close other tabs", "", Some(Ev::CloseOthers(id))));
                     self.open_menu(v, 260, 3, None);
                 }
                 Modal::GroupMenu(id) => {
@@ -3054,8 +3137,8 @@ impl App {
                         item("\u{E8AC}", "Sửa…", "", Some(Ev::MarkEdit(i))),
                         item("\u{E8C6}", "Cắt", "Ctrl+X", Some(Ev::MarkClip(i, true))),
                         item("\u{E8C8}", "Sao chép", "Ctrl+C", Some(Ev::MarkClip(i, false))),
-                        Item { look: Look::Row, glyph: "\u{E77F}", text: tr("Dán").into(), key: "Ctrl+V", on: false, ev: paste },
-                        item("\u{E8DE}", "Pindahkan ke folder", "", Some(Ev::MoveMenu(i))),
+                        Item { look: Look::Row, glyph: "\u{E77F}", text: tr("Paste").into(), key: "Ctrl+V", on: false, ev: paste },
+                        item("\u{E8DE}", "Move to folder", "", Some(Ev::MoveMenu(i))),
                         sep(),
                         item("\u{E74D}", "Xóa", "", Some(Ev::DelBookmark(i))),
                         sep(),
@@ -3077,9 +3160,9 @@ impl App {
                     if !v.is_empty() {
                         v.push(sep());
                     }
-                    v.push(item("\u{E8F4}", "Folder baru…", "", Some(Ev::FolderNew(i))));
+                    v.push(item("\u{E8F4}", "New folder…", "", Some(Ev::FolderNew(i))));
                     if !here.is_empty() {
-                        v.push(item("\u{E711}", "Keluarkan dari folder", "", Some(Ev::MoveMark(i, String::new()))));
+                        v.push(item("\u{E711}", "Remove from folder", "", Some(Ev::MoveMark(i, String::new()))));
                     }
                     self.open_menu(v, 250, 9, None);
                 }
@@ -3089,11 +3172,11 @@ impl App {
                     let row = |glyph, text: String, ev| Item { look: Look::Row, glyph, text, key: "", on: false, ev: Some(ev) };
                     let mut v: Vec<Item> = all.iter().take(FOLDER_SHOW).map(|m| row("", m.title.clone(), Ev::OpenMark(m.url.clone()))).collect();
                     v.push(sep());
-                    v.push(row("\u{E8B7}", trf("Lihat semua ({})", &[&all.len()]), Ev::MarkDir(f.clone())));
+                    v.push(row("\u{E8B7}", trf("See all ({})", &[&all.len()]), Ev::MarkDir(f.clone())));
                     self.open_menu(v, 290, 10, Some(Hit::Folder(i)));
                 }
                 Modal::MoreMarks(n) => {
-                    // Sebanyak yang muat di layar; sisanya lewat halaman Bookmark.
+                    // Nhiều nhất mức vừa màn hình; phần còn lại qua trang Dấu trang.
                     let room = (unsafe { GetSystemMetrics(SM_CYFULLSCREEN) } / self.s(38) - 4).clamp(5, 30) as usize;
                     let row = |glyph, text: String, ev| Item { look: Look::Row, glyph, text, key: "", on: false, ev: Some(ev) };
                     let mut v: Vec<Item> = entries(&self.marks, "").into_iter().skip(n).take(room).filter_map(|e| match e {
@@ -3102,7 +3185,7 @@ impl App {
                         Entry::Up => None,
                     }).collect();
                     v.push(sep());
-                    v.push(cmd("\u{E734}", "Semua bookmark", "Ctrl+Shift+O", Cmd::Bookmarks));
+                    v.push(cmd("\u{E734}", "All bookmarks", "Ctrl+Shift+O", Cmd::Bookmarks));
                     self.open_menu(v, 300, 12, Some(Hit::MoreMarks(n)));
                 }
                 Modal::FolderMenu(i) => {
@@ -3118,7 +3201,7 @@ impl App {
                         item("\u{E8AC}", "Đổi tên…", "", Some(Ev::FolderRename(i))),
                         item("\u{E8C6}", "Cắt", "Ctrl+X", Some(Ev::FolderClip(f.clone(), true))),
                         item("\u{E8C8}", "Sao chép", "Ctrl+C", Some(Ev::FolderClip(f.clone(), false))),
-                        Item { look: Look::Row, glyph: "\u{E77F}", text: tr("Dán").into(), key: "Ctrl+V", on: false, ev: paste },
+                        Item { look: Look::Row, glyph: "\u{E77F}", text: tr("Paste").into(), key: "Ctrl+V", on: false, ev: paste },
                         sep(),
                         item("\u{E711}", "Đưa mọi dấu trang ra ngoài", "", Some(Ev::FolderFree(f.clone()))),
                         item("\u{E74D}", "Xóa", "", Some(Ev::FolderAsk(f.clone()))),
@@ -3133,7 +3216,7 @@ impl App {
                 }
                 Modal::AskFolder(f) => {
                     let n = self.marks.iter().filter(|m| m.folder == f).count();
-                    self.open_ask(trf("Hapus folder {} beserta {} bookmark di dalamnya? Tindakan ini tidak bisa dibatalkan.", &[&f, &n]), "Hapus", Some(Ev::FolderDel(f)), true)
+                    self.open_ask(trf("Delete the folder {} and the {} bookmarks in it? This cannot be undone.", &[&f, &n]), "Delete", Some(Ev::FolderDel(f)), true)
                 }
                 Modal::WallMenu => {
                     let cur = self.set.wallpaper.clone();
@@ -3141,14 +3224,14 @@ impl App {
                         .iter()
                         .enumerate()
                         .map(|(i, n)| {
-                            let w = format!("tema:{i}");
+                            let w = format!("theme:{i}");
                             Item { look: Look::Row, glyph: "\u{E91B}", text: tr(n).to_string(), key: "", on: cur == w, ev: Some(Ev::Wallpaper(w)) }
                         })
                         .collect();
-                    v.push(Item { look: Look::Row, glyph: "\u{E771}", text: tr("Chuyển sắc Pearl").into(), key: "", on: cur == "grad", ev: Some(Ev::Wallpaper("grad".into())) });
+                    v.push(Item { look: Look::Row, glyph: "\u{E771}", text: tr("Pearl gradient").into(), key: "", on: cur == "grad", ev: Some(Ev::Wallpaper("grad".into())) });
                     v.push(sep());
-                    v.push(Item { look: Look::Row, glyph: "\u{E8B9}", text: tr("Pilih gambar sendiri").into(), key: "", on: cur.starts_with("file:"), ev: Some(Ev::PickImage) });
-                    v.push(item("\u{E713}", "Pengaturan tampilan", "", Some(Ev::Section(0))));
+                    v.push(Item { look: Look::Row, glyph: "\u{E8B9}", text: tr("Choose your own image").into(), key: "", on: cur.starts_with("file:"), ev: Some(Ev::PickImage) });
+                    v.push(item("\u{E713}", "Appearance settings", "", Some(Ev::Section(0))));
                     self.open_menu(v, 250, 5, Some(Hit::Wall));
                 }
                 Modal::ImportMenu => {
@@ -3156,7 +3239,7 @@ impl App {
                     if !v.is_empty() {
                         v.push(sep());
                     }
-                    v.push(item("\u{E8E5}", "Dari berkas HTML…", "", Some(Ev::ImportFile)));
+                    v.push(item("\u{E8E5}", "From an HTML file…", "", Some(Ev::ImportFile)));
                     self.open_menu(v, 260, 6, Some(Hit::Set(BUTTON, 9)));
                 }
                 Modal::RowMenu(i) => {
@@ -3171,9 +3254,9 @@ impl App {
                     };
                     let Some(url) = url else { continue };
                     let del = if page == Page::Bookmarks { Ev::DelBookmark(i) } else { Ev::DelHistory(i) };
-                    let name = if page == Page::Bookmarks { "Hapus bookmark" } else { "Hapus dari riwayat" };
+                    let name = if page == Page::Bookmarks { "Delete bookmark" } else { "Remove from history" };
                     let v = vec![
-                        item("\u{E8A7}", "Buka di tab baru", "", Some(Ev::Go(url))),
+                        item("\u{E8A7}", "Open in a new tab", "", Some(Ev::Go(url))),
                         sep(),
                         item("\u{E74D}", name, "", Some(del)),
                     ];
@@ -3182,23 +3265,23 @@ impl App {
                 Modal::ExtMenu => {
                     let mut v: Vec<Item> = self.ext_items().into_iter().map(|(id, name, on)| Item { look: Look::Row, glyph: "\u{EA86}", text: name, key: if on { "" } else { "Off" }, on: false, ev: Some(Ev::Ext(ExtEv::Open(id))) }).collect();
                     v.push(sep());
-                    v.push(item("\u{E8E5}", "Muat dari berkas .crx", "", Some(Ev::LoadCrx)));
-                    v.push(cmd("\u{E713}", "Kelola ekstensi", "", Cmd::Extensions));
+                    v.push(item("\u{E8E5}", "Load from .crx file", "", Some(Ev::LoadCrx)));
+                    v.push(cmd("\u{E713}", "Manage extensions", "", Cmd::Extensions));
                     self.open_menu(v, 280, 7, Some(Hit::Ext(0, super::ext::PUZZLE)));
                 }
                 Modal::TranslateMenu => {
                     let t = &self.tabs[self.active];
                     let mut v = vec![if t.translating {
-                        item("\u{E711}", "Menerjemahkan… klik untuk batal", "", Some(Ev::TrRestore))
+                        item("\u{E711}", "Translating… click to cancel", "", Some(Ev::TrRestore))
                     } else if t.translated {
-                        item("\u{E72C}", "Tampilkan halaman asli", "Alt+T", Some(Ev::TrRestore))
+                        item("\u{E72C}", "Show original", "Alt+T", Some(Ev::TrRestore))
                     } else {
-                        item("\u{F2B7}", "Terjemahkan halaman", "Alt+T", Some(Ev::TrPage))
+                        item("\u{F2B7}", "Translate page", "Alt+T", Some(Ev::TrPage))
                     }];
                     let row = |glyph, text: &str, on, ev| Item { look: Look::Row, glyph, text: tr(text).into(), key: "", on, ev };
-                    v.push(row("\u{E8AC}", "Terjemahan cepat saat memilih teks", self.set.tr_quick, Some(Ev::TrQuick)));
+                    v.push(row("\u{E8AC}", "Quick translate on selection", self.set.tr_quick, Some(Ev::TrQuick)));
                     v.push(sep());
-                    v.push(row("", "Bahasa tujuan", false, None));
+                    v.push(row("", "Target language", false, None));
                     let now = crate::translate::valid_target(&self.set.tr_lang);
                     for (code, name) in crate::translate::TARGETS {
                         v.push(row("", name, now == code, Some(Ev::TrLang(code.into()))));
@@ -3210,10 +3293,10 @@ impl App {
                         let mut v = vec![Item { look: Look::Row, glyph: "\u{EA86}", text: name, key: "", on: false, ev: None }];
                         v.push(sep());
                         if on {
-                            v.push(item("\u{E8A7}", "Buka", "", Some(Ev::Ext(ExtEv::Open(id.clone())))));
+                            v.push(item("\u{E8A7}", "Open", "", Some(Ev::Ext(ExtEv::Open(id.clone())))));
                         }
-                        v.push(item("\u{E7E8}", if on { "Matikan" } else { "Nyalakan" }, "", Some(Ev::Ext(ExtEv::Switch(id.clone())))));
-                        v.push(item("\u{E718}", if pinned { "Lepas dari toolbar" } else { "Sematkan ke toolbar" }, "", Some(Ev::Ext(ExtEv::Pin(id.clone())))));
+                        v.push(item("\u{E7E8}", if on { "Turn off" } else { "Light it" }, "", Some(Ev::Ext(ExtEv::Switch(id.clone())))));
+                        v.push(item("\u{E718}", if pinned { "Unpin from toolbar" } else { "Pin to toolbar" }, "", Some(Ev::Ext(ExtEv::Pin(id.clone())))));
                         // Mục context "action" của tiện ích (chrome.contextMenus):
                         // máy web hiện menu trang, còn menu icon là của Aura.
                         if on {
@@ -3231,50 +3314,50 @@ impl App {
                             }
                         }
                         v.push(sep());
-                        v.push(item("\u{E74D}", "Hapus", "", Some(Ev::Ext(ExtEv::Confirm(id)))));
+                        v.push(item("\u{E74D}", "Delete", "", Some(Ev::Ext(ExtEv::Confirm(id)))));
                         self.open_menu(v, 240, 8, Some(Hit::Ext(i, super::ext::OPEN)));
                     }
                 }
                 Modal::AskExt(id, i) => {
-                    let mut t = format!("{}\n\n", trf("Pasang {}?", &[&i.name]));
+                    let mut t = format!("{}\n\n", trf("Install {}?", &[&i.name]));
                     if i.access.is_empty() {
-                        t.push_str(tr("Ekstensi ini tidak meminta izin khusus."));
+                        t.push_str(tr("This extension asks for no special permissions."));
                     } else {
-                        t.push_str(tr("Ekstensi ini bisa:"));
+                        t.push_str(tr("This extension can:"));
                         i.access.iter().for_each(|a| t.push_str(&format!("\n·  {a}")));
                     }
-                    self.open_ask(t, "Pasang", Some(Ev::Ext(ExtEv::Install(id))), true)
+                    self.open_ask(t, "Install", Some(Ev::Ext(ExtEv::Install(id))), true)
                 }
                 Modal::AskEngineRestart => self.open_ask(
-                    "Setelan ini berlaku setelah mesin web dinyalakan ulang. Semua tab akan dimuat ulang. Lanjutkan sekarang?".into(),
-                    "Nyalakan ulang",
+                    "This setting takes effect after the web engine restarts. All tabs will reload. Continue now?".into(),
+                    "Restart",
                     Some(Ev::Ext(ExtEv::Restart)),
                     true,
                 ),
                 Modal::AskExtRestart(name) => self.open_ask(
-                    trf("{} perlu menyalakan ulang mesin web supaya bisa mengatur suara tab. Semua tab akan dimuat ulang. Lanjutkan sekarang?", &[&name]),
-                    "Nyalakan ulang",
+                    trf("{} needs to restart the web engine before it can control tab audio. All tabs will reload. Continue now?", &[&name]),
+                    "Restart",
                     Some(Ev::Ext(ExtEv::Restart)),
                     true,
                 ),
                 Modal::AskExtGone(id) => {
                     let name = self.ext_items().into_iter().find(|e| e.0 == id).map(|e| e.1).unwrap_or_default();
-                    self.open_ask(trf("Hapus {}? Pengaturan ekstensi ini ikut terhapus.", &[&name]), "Hapus", Some(Ev::Ext(ExtEv::Remove(id))), true)
+                    self.open_ask(trf("Remove {}? Its settings will be deleted too.", &[&name]), "Delete", Some(Ev::Ext(ExtEv::Remove(id))), true)
                 }
-                Modal::AskExtReload(text) => self.open_ask(text, "Nyalakan ulang", Some(Ev::Ext(ExtEv::Restart)), true),
-                Modal::Msg(t) => self.open_ask(t, "Oke", None, false),
+                Modal::AskExtReload(text) => self.open_ask(text, "Restart", Some(Ev::Ext(ExtEv::Restart)), true),
+                Modal::Msg(t) => self.open_ask(t, "OK", None, false),
                 Modal::ConfirmClose(id) => {
-                    self.open_ask("Tab ini masih mengunduh berkas. Tutup dan batalkan unduhannya?".into(), "Tutup tab", Some(Ev::ForceClose(id)), true)
+                    self.open_ask("This tab is still downloading a file. Close it and cancel the download?".into(), "Close tab", Some(Ev::ForceClose(id)), true)
                 }
                 Modal::ConfirmQuit => {
-                    self.open_ask("Masih ada unduhan yang berjalan. Keluar dan batalkan unduhannya?".into(), "Keluar", Some(Ev::ForceQuit), true)
+                    self.open_ask("Downloads are still running. Exit and cancel them?".into(), "Exit", Some(Ev::ForceQuit), true)
                 }
                 Modal::ConfirmClearHistory => {
-                    self.open_ask("Hapus semua riwayat? Tindakan ini tidak bisa dibatalkan.".into(), "Hapus", Some(Ev::ClearHistory), true)
+                    self.open_ask("Clear all history? This cannot be undone.".into(), "Delete", Some(Ev::ClearHistory), true)
                 }
                 Modal::ConfirmClearData => self.open_ask(
-                    "Hapus semua cookie, cache, data situs, dan password tersimpan? Kamu akan keluar dari semua akun di Aura.".into(),
-                    "Hapus",
+                    "Delete all cookies, cache, site data, and saved passwords? You will be signed out of every account in Aura.".into(),
+                    "Delete",
                     Some(Ev::ClearData),
                     true,
                 ),
@@ -3324,7 +3407,7 @@ impl App {
                     let v = vec![
                         item("\u{E710}", "Thêm trang…", "", Some(Ev::AddPageHere(dir.clone()))),
                         item("\u{E8F4}", "Thêm thư mục…", "", Some(Ev::AddFolderHere(dir.clone()))),
-                        Item { look: Look::Row, glyph: "\u{E77F}", text: tr("Dán").into(), key: "Ctrl+V", on: false, ev: paste },
+                        Item { look: Look::Row, glyph: "\u{E77F}", text: tr("Paste").into(), key: "Ctrl+V", on: false, ev: paste },
                         sep(),
                         item("\u{E8CB}", "Sắp xếp theo tên", "", Some(Ev::MarkSort(dir))),
                         cmd("\u{E734}", "Mở trình quản lý dấu trang", "Ctrl+Shift+O", Cmd::Bookmarks),
@@ -3346,7 +3429,7 @@ impl App {
     }
 
     fn open_menu(&mut self, v: Vec<Item>, width: i32, tag: u8, anchor: Option<Hit>) {
-        // Klik kedua pada tombol yang sama menutup menu, bukan membukanya lagi.
+        // Lần nhấp thứ hai vào cùng một nút đóng menu, không mở lại nó.
         if self.pop_closed.is_some_and(|(t, at)| t == tag && at.elapsed() < Duration::from_millis(250)) {
             self.pop_closed = None;
             return;
@@ -3380,7 +3463,7 @@ impl App {
         self.show_pop(Pop { kind: Kind::Menu(v), sel: -1, tag, w, h, born: Instant::now(), anchor: POINT::default() }, p);
     }
 
-    /// Letak setiap butir menu.
+    /// Vị trí của từng mục menu.
     fn menu_rects(&self, v: &[Item], w: i32) -> Vec<RECT> {
         let s = |n: i32| self.s(n);
         let mut y = s(6);
@@ -3398,7 +3481,7 @@ impl App {
                     let cw = (w - s(12) - (n - 1) * s(6)) / n;
                     (rect(s(6) + at * (cw + s(6)), y, cw, s(70)), s(78))
                 }
-                // tulisan "Zoom" di kiri, tombol-tombol di kanan
+                // chữ "Zoom" ở bên trái, các nút ở bên phải
                 Look::Zoom => (rect(w - s(18) - (n - at) * s(54), y + s(7), s(52), s(30)), s(50)),
             };
             out.push(r);
@@ -3409,7 +3492,7 @@ impl App {
         out
     }
 
-    /// Dialog tambah bookmark manual: dua kotak EDIT asli di atas jendela menu.
+    /// Hộp thoại thêm dấu trang thủ công: hai ô EDIT thật trên cửa sổ menu.
     pub(super) fn open_add_mark(&mut self) {
         let folder = if self.tabs[self.active].page == Page::Bookmarks { self.open_dir().to_string() } else { String::new() };
         self.open_add_mark_in(&folder, false);
@@ -3545,7 +3628,7 @@ impl App {
         v
     }
 
-    /// Nama profil yang sedang berjalan ("default" = Utama).
+    /// Tên hồ sơ đang chạy ("default" = hồ sơ chính).
     pub(super) fn current_profile(&self) -> String {
         if self.dir.parent().and_then(|p| p.file_name()).and_then(|n| n.to_str()) == Some("profiles") {
             self.dir.file_name().and_then(|n| n.to_str()).unwrap_or("default").to_string()
@@ -3554,7 +3637,7 @@ impl App {
         }
     }
 
-    /// Chạy Aura cho hồ sơ khác (jendela terpisah). Instance baru membuat foldernya sendiri.
+    /// Chạy Aura cho hồ sơ khác (cửa sổ riêng). Instance mới tự tạo thư mục của nó.
     pub(super) fn switch_profile(&self, name: &str) {
         if name == self.current_profile() {
             return;
@@ -3568,13 +3651,13 @@ impl App {
         self.open_name(PROFILE_NEW, "");
     }
 
-    /// Dialog ganti nama grup tab.
+    /// Hộp thoại đổi tên nhóm tab.
     pub(super) fn open_rename(&mut self, group: u8) {
         let Some(name) = self.groups.get(group as usize - 1).map(|g| g.name.clone()) else { return };
         self.open_name(group, &name);
     }
 
-    /// Dialog satu kotak isian: nama grup, profil, atau folder bookmark, sesuai penandanya.
+    /// Hộp thoại một ô nhập: tên nhóm, hồ sơ, hoặc thư mục dấu trang, theo dấu hiệu của nó.
     pub(super) fn open_name(&mut self, group: u8, text: &str) {
         let (w, h) = (self.s(430), self.s(156));
         let mut r = RECT::default();
@@ -3599,7 +3682,7 @@ impl App {
         let _ = unsafe { SetFocus(Some(edit)) };
     }
 
-    /// Dialog sửa danh sách trang được phép của một tiện ích.
+    /// Hộp thoại sửa danh sách trang được phép của một tiện ích.
     pub(super) fn open_ext_sites(&mut self, id: &str, text: &str) {
         let (w, h) = (self.s(480), self.s(186));
         let mut r = RECT::default();
@@ -3784,7 +3867,7 @@ impl App {
         let mut r = RECT::default();
         let _ = unsafe { GetWindowRect(self.hwnd, &mut r) };
         let p = POINT { x: (r.left + r.right - w) / 2, y: (r.top + r.bottom - h) / 2 };
-        // Tindakan yang menghapus sesuatu: fokus awal ada di Batal.
+        // Hành động xóa một thứ gì đó: tiêu điểm ban đầu ở Hủy.
         let sel = if cancel { 0 } else { 1 };
         self.show_pop(Pop { kind: Kind::Ask(text, ok, ev, cancel), sel, tag: 0, w, h, born: Instant::now(), anchor: POINT::default() }, p);
     }
@@ -3795,7 +3878,7 @@ impl App {
         if pop.anchor.x == 0 && pop.anchor.y == 0 {
             pop.anchor = p;
         }
-        // Dialog dengan kotak EDIT jangan ditangkap tetikusnya, supaya kotaknya bisa diklik.
+        // Hộp thoại có ô EDIT đừng bắt chuột của nó, để ô có thể được nhấp.
         let grab = !matches!(pop.kind, Kind::AddMark { .. } | Kind::Rename { .. } | Kind::ExtSites { .. } | Kind::Form { .. });
         self.hide_suggest();
         self.pop = Some(pop);
@@ -3816,7 +3899,7 @@ impl App {
         }
     }
 
-    /// Yang terbuka adalah dialog pertanyaan, bukan menu.
+    /// Thứ đang mở là hộp thoại câu hỏi, không phải menu.
     pub(super) fn asking(&self) -> bool {
         matches!(self.pop, Some(Pop { kind: Kind::Ask(..) | Kind::Form { .. }, .. }))
     }
@@ -3909,7 +3992,7 @@ impl App {
     }
 
     fn pop_choose(&mut self, at: i32) {
-        // Tombol zoom boleh diklik berkali-kali: menunya tetap terbuka.
+        // Nút zoom có thể nhấp nhiều lần: menu của nó vẫn mở.
         if let Some(Kind::Menu(v)) = self.pop.as_ref().map(|p| &p.kind) {
             if let Some(Item { look: Look::Zoom, ev: Some(Ev::Cmd(c)), .. }) = v.get(at as usize) {
                 let c = *c;
@@ -4383,11 +4466,11 @@ impl App {
             }
             Kind::Rename { group, .. } => {
                 let (head, label, ok) = match *group {
-                    PROFILE_NEW => (tr("Profil baru"), tr("Nama profil"), tr("Buat")),
-                    FOLDER_NEW => (tr("Folder baru"), tr("Nama folder"), tr("Buat")),
-                    FOLDER_NAME => (tr("Ganti nama folder"), tr("Nama folder"), tr("Simpan")),
-                    FOLDER_CREATE => (tr("Thư mục mới"), tr("Tên thư mục"), tr("Tạo")),
-                    _ => (tr("Ganti nama grup"), tr("Nama grup"), tr("Simpan")),
+                    PROFILE_NEW => (tr("New profile"), tr("Profile name"), tr("Create")),
+                    FOLDER_NEW => (tr("New folder"), tr("Folder name"), tr("Create")),
+                    FOLDER_NAME => (tr("Rename folder"), tr("Folder name"), tr("Save")),
+                    FOLDER_CREATE => (tr("New folder"), tr("Folder name"), tr("Create")),
+                    _ => (tr("Rename group"), tr("Group name"), tr("Save")),
                 };
                 c.round(&rect(s(20), s(2), s(44), s(3)), s(2), op(self.ac()));
                 c.text(head, &rect(s(20), s(9), p.w - s(40), s(24)), &self.fonts.title, k.text, LEFT);
@@ -4403,13 +4486,13 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(if i == 1 { ok } else { tr("Batal") }, &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
+                    c.text(if i == 1 { ok } else { tr("Cancel") }, &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::ExtSites { .. } => {
                 c.round(&rect(s(20), s(2), s(44), s(3)), s(2), op(self.ac()));
-                c.text(tr("Situs yang diizinkan"), &rect(s(20), s(9), p.w - s(40), s(24)), &self.fonts.title, k.text, LEFT);
-                c.text(tr("Pisahkan dengan koma. Contoh: example.com, *.contoh.id"), &rect(s(22), s(38), p.w - s(40), s(20)), &self.fonts.small, k.dim, LEFT);
+                c.text(tr("Allowed sites"), &rect(s(20), s(9), p.w - s(40), s(24)), &self.fonts.title, k.text, LEFT);
+                c.text(tr("Separate with commas. Example: example.com, *.contoh.id"), &rect(s(22), s(38), p.w - s(40), s(20)), &self.fonts.small, k.dim, LEFT);
                 let b = self.ask_buttons(p);
                 for i in 0..2 {
                     let on = p.sel == i as i32;
@@ -4421,18 +4504,18 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(tr(if i == 1 { "Simpan" } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
+                    c.text(tr(if i == 1 { "Save" } else { "Cancel" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::AddMark { edit, folder, .. } => {
                 c.round(&rect(s(20), s(2), s(44), s(3)), s(2), op(self.ac()));
-                let head = if edit.is_some() { tr("Sửa dấu trang") } else { tr("Tambah bookmark") };
+                let head = if edit.is_some() { tr("Edit bookmark") } else { tr("Add bookmark") };
                 c.text(head, &rect(s(20), s(9), p.w - s(40), s(24)), &self.fonts.title, k.text, LEFT);
                 if !folder.is_empty() {
-                    c.text(&format!("{}: {folder}", tr("Thư mục")), &rect(s(20), s(150), p.w - s(40), s(18)), &self.fonts.small, k.dim, LEFT);
+                    c.text(&format!("{}: {folder}", tr("Folder")), &rect(s(20), s(150), p.w - s(40), s(18)), &self.fonts.small, k.dim, LEFT);
                 }
-                c.text(tr("Nama"), &rect(s(22), s(34), p.w - s(40), s(16)), &self.fonts.small, k.dim, LEFT);
-                c.text(tr("Alamat"), &rect(s(22), s(104), p.w - s(40), s(16)), &self.fonts.small, k.dim, LEFT);
+                c.text(tr("Name"), &rect(s(22), s(34), p.w - s(40), s(16)), &self.fonts.small, k.dim, LEFT);
+                c.text(tr("Address"), &rect(s(22), s(104), p.w - s(40), s(16)), &self.fonts.small, k.dim, LEFT);
                 let b = self.ask_buttons(p);
                 for i in 0..2 {
                     let on = p.sel == i as i32;
@@ -4444,7 +4527,7 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(tr(if i == 1 { "Simpan" } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
+                    c.text(tr(if i == 1 { "Save" } else { "Cancel" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
             Kind::Form { title, sub, fields, buttons, .. } => {
@@ -4515,10 +4598,10 @@ impl App {
             }
             Kind::ClearData => {
                 c.round(&rect(s(20), s(2), s(44), s(3)), s(2), op(self.ac()));
-                c.text(tr("Xóa dữ liệu duyệt web"), &rect(s(20), s(12), p.w - s(40), s(30)), &self.fonts.title, k.text, LEFT);
-                c.text(tr("Khoảng thời gian"), &rect(s(22), s(52), p.w - s(40), s(20)), &self.fonts.small, k.dim, LEFT);
+                c.text(tr("Clear browsing data"), &rect(s(20), s(12), p.w - s(40), s(30)), &self.fonts.title, k.text, LEFT);
+                c.text(tr("Time range"), &rect(s(22), s(52), p.w - s(40), s(20)), &self.fonts.small, k.dim, LEFT);
                 let rs = self.clear_rects(p);
-                for (i, label) in ["Giờ qua", "24 giờ qua", "7 ngày qua", "4 tuần qua", "Tất cả"].iter().enumerate() {
+                for (i, label) in ["Last hour", "Last 24 hours", "Last 7 days", "Last 4 weeks", "All time"].iter().enumerate() {
                     let r = rs[i];
                     let on = self.clear_range as usize == i;
                     if p.sel == i as i32 {
@@ -4527,14 +4610,14 @@ impl App {
                     c.round(&r, s(10), op(if on { self.ac() } else { k.hover }));
                     c.text(tr(label), &r, &self.fonts.small, if on { self.on_ac() } else { k.text }, CENTER);
                 }
-                c.text(tr("Dữ liệu sẽ xóa"), &rect(s(22), s(140), p.w - s(40), s(20)), &self.fonts.small, k.dim, LEFT);
+                c.text(tr("Data to clear"), &rect(s(22), s(140), p.w - s(40), s(20)), &self.fonts.small, k.dim, LEFT);
                 let cats = [
-                    ("Lịch sử duyệt web", "Trang đã xem trong khoảng thời gian đã chọn"),
-                    ("Cookie và dữ liệu trang", "Anh sẽ đăng xuất khỏi các trang trong khoảng này"),
-                    ("Tệp và hình ảnh trong bộ nhớ đệm", "Giải phóng dung lượng, trang tải lại chậm hơn lần đầu"),
-                    ("Lịch sử tải xuống", "Chỉ xóa danh sách, tệp đã tải vẫn còn"),
-                    ("Mật khẩu đã lưu", "Chỉ xóa khi chọn Tất cả"),
-                    ("Dữ liệu tự điền biểu mẫu", "Thông tin biểu mẫu trang web đã ghi nhớ"),
+                    ("Browsing history", "Trang đã xem trong khoảng thời gian đã chọn"),
+                    ("Cookies and site data", "Anh sẽ đăng xuất khỏi các trang trong khoảng này"),
+                    ("Cached files and images", "Giải phóng dung lượng, trang tải lại chậm hơn lần đầu"),
+                    ("Download history", "Chỉ xóa danh sách, tệp đã tải vẫn còn"),
+                    ("Saved passwords", "Chỉ xóa khi chọn Tất cả"),
+                    ("Autofill form data", "Thông tin biểu mẫu trang web đã ghi nhớ"),
                 ];
                 for (i, (title, sub)) in cats.iter().enumerate() {
                     let r = rs[5 + i];
@@ -4551,7 +4634,7 @@ impl App {
                     c.text(tr(title), &rect(r.left + s(42), r.top + s(1), r.right - r.left - s(50), s(20)), &self.fonts.bold, fg, LEFT);
                     c.text(tr(sub), &rect(r.left + s(42), r.top + s(20), r.right - r.left - s(50), s(18)), &self.fonts.small, k.dim, LEFT);
                 }
-                for (i, label) in [(11usize, "Batal"), (12usize, "Xóa dữ liệu")] {
+                for (i, label) in [(11usize, "Cancel"), (12usize, "Clear data")] {
                     let r = rs[i];
                     if p.sel == i as i32 {
                         c.round(&inset(&r, -s(3)), s(22), 0x60 << 24 | self.ac() & 0xffffff);
@@ -4578,7 +4661,7 @@ impl App {
                     } else {
                         c.round(&b[i], s(19), op(k.hover));
                     }
-                    c.text(tr(if i == 1 { ok } else { "Batal" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
+                    c.text(tr(if i == 1 { ok } else { "Cancel" }), &b[i], &self.fonts.semi, if i == 1 { self.on_ac() } else { k.text }, CENTER);
                 }
             }
         }

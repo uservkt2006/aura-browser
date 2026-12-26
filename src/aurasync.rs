@@ -418,7 +418,7 @@ mod tests {
     }
 
     #[test]
-    fn ma_dong_bo() {
+    fn sync_code() {
         let code = encode_code(&[0u8; 20]);
         assert_eq!(code, "AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA");
         assert_eq!(normalize_code(&code.to_lowercase().replace('-', " ")).as_deref(), Some(code.as_str()));
